@@ -1,0 +1,107 @@
+iberian-lynx                 cells     24 unpaintable 0 | habitat 4 bands, recall 79%, 6.6x range | sightings 2 | n:precipitation 550>1200 e:none s:footprint 30>19 w:sea
+snow-leopard                 cells     90 unpaintable 0 | habitat 4 bands, recall 79%, 8.0x range | sightings 3 | n:footprint 7>4 e:elevation 3000>2600 s:elevation 4000>2500 w:elevation 2400>1100
+giant-panda                  cells     41 unpaintable 0 | habitat 4 bands, recall 76%, 39.8x range | sightings 2 | n:vegetation 0.6>0.55 e:none s:vegetation 0.6>0.75 w:elevation 450>950
+jaguar                       cells    232 unpaintable 0 | habitat 4 bands, recall 73%, 9.3x range | sightings 3 | n:none e:none s:none w:none
+polar-bear                   cells    644 unpaintable 0 | habitat 3 bands, recall 60%, 6.3x range | sightings 3 | n:chlorophyll 0.58>0.32 e:none s:none w:none
+koala                        cells    169 unpaintable 0 | habitat 4 bands, recall 76%, 5.2x range | sightings 3 | n:footprint 12>7 e:sea s:sea w:vegetation 0.35>0.25
+mountain-gorilla             cells      7 unpaintable 0 | habitat 4 bands, recall 100%, 15.7x range | sightings 1 | n:footprint 13>8 e:vegetation 0.65>0.45 s:vegetation 0.65>0.45 w:footprint 16>5
+cheetah                      cells    209 unpaintable 0 | habitat 4 bands, recall 76%, 6.6x range | sightings 3 | n:none e:none s:elevation 1200>900 w:none
+capybara                     cells    583 unpaintable 0 | habitat 4 bands, recall 77%, 3.9x range | sightings 3 | n:sea e:sea s:sea w:vegetation 0.7>0.55
+tasmanian-devil              cells     16 unpaintable 0 | habitat 4 bands, recall 63%, 8.3x range | sightings 2 | n:footprint 8>14 e:sea s:sea w:sea
+bengal-tiger                 cells     54 unpaintable 0 | habitat 4 bands, recall 76%, 21.5x range | sightings 2 | n:elevation 300>4500 e:none s:precipitation 1900>1500 w:precipitation 1100>800
+african-bush-elephant        cells    346 unpaintable 0 | habitat 4 bands, recall 71%, 4.6x range | sightings 3 | n:none e:none s:none w:none
+red-panda                    cells     35 unpaintable 0 | habitat 4 bands, recall 74%, 55.6x range | sightings 2 | n:precipitation 2400>850 e:none s:precipitation 2200>1600 w:precipitation 1300>950
+platypus                     cells    109 unpaintable 0 | habitat 4 bands, recall 79%, 9.2x range | sightings 3 | n:sea e:sea s:sea w:vegetation 0.45>0.35
+red-kangaroo                 cells    424 unpaintable 0 | habitat 4 bands, recall 81%, 1.6x range | sightings 3 | n:precipitation 550>800 e:vegetation 0.35>0.5 s:sea w:sea
+okapi                        cells     15 unpaintable 0 | habitat 4 bands, recall 73%, 75.9x range | sightings 2 | n:none e:none s:none w:none
+ring-tailed-lemur            cells     23 unpaintable 0 | habitat 4 bands, recall 83%, 40.3x range | sightings 2 | n:sea e:sea s:sea w:sea
+blue-whale                   cells    865 unpaintable 0 | habitat 3 bands, recall 69%, 21.4x range | sightings 3 | n:none e:none s:none w:none
+bornean-orangutan            cells     43 unpaintable 0 | habitat 4 bands, recall 77%, 6.5x range | sightings 2 | n:sea e:sea s:sea w:sea
+sea-otter                    cells    125 unpaintable 0 | habitat 3 bands, recall 49%, 6.9x range | sightings 3 | n:land e:land s:depth 650>3900 w:depth 1100>3300
+saiga-antelope               cells     72 unpaintable 0 | habitat 4 bands, recall 88%, 5.4x range | sightings 3 | n:footprint 7>11 e:none s:none w:footprint 11>13
+ethiopian-wolf               cells     10 unpaintable 0 | habitat 4 bands, recall 100%, 35.9x range | sightings 1 | n:precipitation 1700>950 e:precipitation 1700>950 s:precipitation 2300>1900 w:vegetation 0.45>0.65
+fossa                        cells     47 unpaintable 0 | habitat 4 bands, recall 77%, 44.3x range | sightings 2 | n:sea e:sea s:sea w:sea
+sunda-pangolin               cells    199 unpaintable 0 | habitat 4 bands, recall 79%, 7.2x range | sightings 3 | n:elevation 750>1500 e:sea s:sea w:sea
+giant-anteater               cells    285 unpaintable 0 | habitat 4 bands, recall 75%, 6.5x range | sightings 3 | n:none e:none s:none w:none
+quokka                       cells     10 unpaintable 0 | habitat 4 bands, recall 90%, 17.1x range | sightings 1 | n:vegetation 0.55>0.3 e:vegetation 0.55>0.4 s:sea w:sea
+chimpanzee                   cells    125 unpaintable 0 | habitat 4 bands, recall 74%, 12.4x range | sightings 3 | n:vegetation 0.7>0.5 e:vegetation 0.6>0.55 s:none w:sea
+walrus                       cells    486 unpaintable 0 | habitat 3 bands, recall 58%, 4.0x range | sightings 3 | n:depth 100>1600 e:none s:none w:none
+narwhal                      cells    194 unpaintable 0 | habitat 3 bands, recall 37%, 11.3x range | sightings 3 | n:none e:none s:none w:none
+european-bison               cells    124 unpaintable 0 | habitat 4 bands, recall 77%, 2.1x range | sightings 0 | n:footprint 17>12 e:none s:none w:none
+american-bison               cells    361 unpaintable 0 | habitat 4 bands, recall 75%, 5.2x range | sightings 3 | n:none e:none s:none w:none
+sloth-bear                   cells     57 unpaintable 0 | habitat 4 bands, recall 79%, 14.7x range | sightings 2 | n:footprint 19>11 e:footprint 20>15 s:none w:precipitation 1100>850
+spectacled-bear              cells     82 unpaintable 0 | habitat 4 bands, recall 78%, 5.9x range | sightings 3 | n:precipitation 3300>1600 e:precipitation 2800>2200 s:precipitation 2100>650 w:sea
+gray-wolf                    cells   4879 unpaintable 0 | habitat 4 bands, recall 73%, 1.7x range | sightings 3 | n:footprint 8>6 e:sea s:sea w:sea
+wild-yak                     cells     27 unpaintable 0 | habitat 4 bands, recall 85%, 139.8x range | sightings 2 | n:elevation 4600>3100 e:none s:footprint 2>5 w:none
+dugong                       cells    151 unpaintable 0 | habitat 3 bands, recall 51%, 10.7x range | sightings 3 | n:chlorophyll 0.58>0.18 e:depth 1100>3400 s:none w:chlorophyll 0.58>0.21
+maned-wolf                   cells    164 unpaintable 0 | habitat 4 bands, recall 74%, 3.1x range | sightings 3 | n:footprint 10>7 e:none s:none w:footprint 7>4
+musk-ox                      cells    199 unpaintable 0 | habitat 4 bands, recall 80%, 14.1x range | sightings 3 | n:sea e:none s:none w:sea
+aye-aye                      cells     25 unpaintable 0 | habitat 4 bands, recall 76%, 27.4x range | sightings 2 | n:sea e:sea s:sea w:elevation 850>350
+emperor-penguin              cells   1660 unpaintable 0 | habitat 3 bands, recall 77%, 3.1x range | sightings 3 | n:none e:none s:land w:none
+andean-condor                cells    284 unpaintable 0 | habitat 4 bands, recall 72%, 16.6x range | sightings 3 | n:elevation 2100>300 e:elevation 1100>300 s:sea w:sea
+california-condor            cells     26 unpaintable 0 | habitat 4 bands, recall 73%, 52.2x range | sightings 2 | n:none e:vegetation 0.3>0.2 s:sea w:sea
+harpy-eagle                  cells    270 unpaintable 0 | habitat 4 bands, recall 75%, 5.2x range | sightings 3 | n:precipitation 2400>2200 e:sea s:none w:footprint 5>7
+shoebill                     cells     31 unpaintable 0 | habitat 4 bands, recall 71%, 14.4x range | sightings 2 | n:vegetation 0.6>0.45 e:footprint 11>16 s:precipitation 2000>1700 w:footprint 15>5
+southern-cassowary           cells     34 unpaintable 0 | habitat 4 bands, recall 74%, 39.6x range | sightings 2 | n:sea e:sea s:vegetation 0.55>0.4 w:precipitation 1300>1000
+north-island-brown-kiwi      cells     21 unpaintable 0 | habitat 4 bands, recall 67%, 3.0x range | sightings 2 | n:sea e:sea s:sea w:sea
+kakapo                       cells     26 unpaintable 0 | habitat 4 bands, recall 77%, 20.7x range | sightings 2 | n:sea e:sea s:sea w:sea
+atlantic-puffin              cells   1084 unpaintable 0 | habitat 3 bands, recall 67%, 3.0x range | sightings 3 | n:depth 600>1300 e:none s:depth 1000>2500 w:none
+resplendent-quetzal          cells     34 unpaintable 0 | habitat 4 bands, recall 68%, 21.1x range | sightings 2 | n:sea e:sea s:sea w:sea
+hoatzin                      cells    362 unpaintable 0 | habitat 4 bands, recall 74%, 3.2x range | sightings 3 | n:none e:precipitation 1700>1400 s:vegetation 0.75>0.55 w:none
+western-capercaillie         cells    662 unpaintable 0 | habitat 4 bands, recall 71%, 2.3x range | sightings 3 | n:footprint 9>6 e:none s:vegetation 0.5>0.4 w:sea
+peregrine-falcon             cells   6495 unpaintable 0 | habitat 4 bands, recall 75%, 1.4x range | sightings 3 | n:none e:sea s:sea w:sea
+snowy-owl                    cells   1121 unpaintable 0 | habitat 4 bands, recall 75%, 4.6x range | sightings 3 | n:footprint 5>2 e:none s:none w:none
+kea                          cells     24 unpaintable 0 | habitat 4 bands, recall 75%, 17.4x range | sightings 2 | n:sea e:sea s:sea w:sea
+wandering-albatross          cells  10006 unpaintable 0 | habitat 3 bands, recall 77%, 1.1x range | sightings 3 | n:none s:none
+secretary-bird               cells    328 unpaintable 0 | habitat 4 bands, recall 74%, 3.3x range | sightings 3 | n:precipitation 1000>1300 e:elevation 1100>500 s:sea w:footprint 15>12
+bald-eagle                   cells   2183 unpaintable 0 | habitat 4 bands, recall 72%, 2.6x range | sightings 3 | n:none e:sea s:sea w:sea
+king-penguin                 cells   1465 unpaintable 0 | habitat 3 bands, recall 80%, 2.8x range | sightings 3 | n:none e:none s:none w:none
+bearded-vulture              cells    663 unpaintable 0 | habitat 4 bands, recall 73%, 10.0x range | sightings 3 | n:elevation 1400>900 e:elevation 1700>550 s:elevation 1300>800 w:precipitation 950>600
+toco-toucan                  cells    404 unpaintable 0 | habitat 4 bands, recall 75%, 3.2x range | sightings 3 | n:precipitation 1800>2000 e:none s:none w:none
+scarlet-macaw                cells    582 unpaintable 0 | habitat 4 bands, recall 75%, 2.3x range | sightings 3 | n:sea e:none s:vegetation 0.75>0.65 w:vegetation 0.75>0.5
+superb-lyrebird              cells     52 unpaintable 0 | habitat 4 bands, recall 69%, 11.0x range | sightings 2 | n:vegetation 0.5>0.4 e:sea s:sea w:vegetation 0.5>0.4
+greater-flamingo             cells   1009 unpaintable 0 | habitat 4 bands, recall 66%, 2.4x range | sightings 3 | n:none e:footprint 16>12 s:none w:none
+magnificent-frigatebird      cells    805 unpaintable 0 | habitat 3 bands, recall 53%, 3.8x range | sightings 3 | n:none e:chlorophyll 1.9>0.19 s:depth 800>2800 w:chlorophyll 0.8>0.26
+komodo-dragon                cells      3 unpaintable 0 | habitat 4 bands, recall 100%, 82.0x range | sightings 1 | n:sea e:sea s:sea w:sea
+marine-iguana                cells     12 unpaintable 0 | habitat 3 bands, recall 75%, 2.3x range | sightings 1 | n:leavesCoast e:leavesCoast s:leavesCoast w:leavesCoast
+galapagos-giant-tortoise     cells      8 unpaintable 0 | habitat 3 bands, recall 100%, 27.0x range | sightings 1 | n:sea e:sea s:sea w:sea
+leatherback-sea-turtle       cells   2503 unpaintable 0 | habitat 3 bands, recall 72%, 6.4x range | sightings 3 | n:none e:none s:none w:depth 1100>2200
+nile-crocodile               cells    322 unpaintable 0 | habitat 4 bands, recall 76%, 5.7x range | sightings 3 | n:none e:none s:none w:none
+saltwater-crocodile          cells    109 unpaintable 0 | habitat 4 bands, recall 75%, 8.8x range | sightings 3 | n:none e:none s:precipitation 1000>650 w:precipitation 1200>1000
+tuatara                      cells     10 unpaintable 0 | habitat 4 bands, recall 100%, 18.8x range | sightings 1 | n:sea e:sea s:precipitation 1700>1200 w:sea
+gila-monster                 cells     39 unpaintable 0 | habitat 4 bands, recall 79%, 15.1x range | sightings 2 | n:elevation 1400>2000 e:elevation 1400>2100 s:none w:none
+green-sea-turtle             cells   2595 unpaintable 0 | habitat 3 bands, recall 70%, 3.9x range | sightings 3 | n:depth 2200>3100 e:depth 1600>3500 s:depth 3000>3600 w:chlorophyll 0.5>0.33
+king-cobra                   cells    251 unpaintable 0 | habitat 4 bands, recall 79%, 8.3x range | sightings 3 | n:precipitation 1900>700 e:sea s:sea w:precipitation 1700>1100
+green-anaconda               cells    171 unpaintable 0 | habitat 4 bands, recall 77%, 8.8x range | sightings 3 | n:none e:none s:none w:none
+panther-chameleon            cells     25 unpaintable 0 | habitat 4 bands, recall 84%, 36.5x range | sightings 2 | n:sea e:sea s:sea w:sea
+thorny-devil                 cells    233 unpaintable 0 | habitat 4 bands, recall 79%, 1.7x range | sightings 3 | n:vegetation 0.2>0.3 e:none s:sea w:sea
+axolotl                      cells      4 unpaintable 0 | habitat 4 bands, recall 100%, 7.3x range | sightings 1 | n:footprint 23>10 e:sea s:sea w:elevation 2200>1800
+golden-poison-frog           cells      4 unpaintable 0 | habitat 4 bands, recall 100%, 55.5x range | sightings 1 | n:none e:elevation 550>1200 s:precipitation 2600>2000 w:sea
+chinese-giant-salamander     cells     24 unpaintable 0 | habitat 4 bands, recall 83%, 16.2x range | sightings 2 | n:precipitation 1400>800 e:none s:footprint 14>16 w:elevation 1100>2100
+red-eyed-tree-frog           cells     40 unpaintable 0 | habitat 4 bands, recall 75%, 24.9x range | sightings 2 | n:sea e:sea s:sea w:elevation 700>1600
+hellbender                   cells     75 unpaintable 0 | habitat 4 bands, recall 77%, 1.7x range | sightings 3 | n:vegetation 0.6>0.5 e:footprint 17>22 s:none w:vegetation 0.6>0.5
+olm                          cells     16 unpaintable 0 | habitat 4 bands, recall 75%, 22.1x range | sightings 2 | n:footprint 18>26 e:precipitation 1100>750 s:none w:none
+fire-salamander              cells    372 unpaintable 0 | habitat 4 bands, recall 74%, 2.4x range | sightings 3 | n:none e:vegetation 0.6>0.5 s:sea w:sea
+darwins-frog                 cells     35 unpaintable 0 | habitat 4 bands, recall 71%, 30.7x range | sightings 2 | n:elevation 850>1800 e:precipitation 1100>400 s:none w:sea
+panamanian-golden-frog       cells      6 unpaintable 0 | habitat 4 bands, recall 100%, 547.8x range | sightings 1 | n:sea e:footprint 17>15 s:sea w:footprint 13>10
+whale-shark                  cells   1022 unpaintable 0 | habitat 3 bands, recall 74%, 7.7x range | sightings 3 | n:none e:depth 650>2200 s:none w:none
+great-white-shark            cells    400 unpaintable 0 | habitat 3 bands, recall 63%, 12.5x range | sightings 3 | n:depth 1900>2800 e:depth 650>2300 s:depth 500>2700 w:depth 1000>3000
+giant-oceanic-manta-ray      cells    245 unpaintable 0 | habitat 3 bands, recall 74%, 22.5x range | sightings 3 | n:depth 1900>3100 e:depth 1400>3200 s:depth 2200>3200 w:depth 2000>3200
+ocean-sunfish                cells    808 unpaintable 0 | habitat 3 bands, recall 63%, 8.2x range | sightings 3 | n:none e:depth 950>2100 s:depth 2100>3300 w:none
+atlantic-bluefin-tuna        cells    758 unpaintable 0 | habitat 3 bands, recall 73%, 25.2x range | sightings 3 | n:none e:none s:none w:land
+greenland-shark              cells    334 unpaintable 0 | habitat 3 bands, recall 63%, 5.1x range | sightings 3 | n:depth 900>3600 e:none s:depth 550>1700 w:none
+european-eel                 cells    597 unpaintable 0 | habitat 4 bands, recall 75%, 4.2x range | sightings 3 | n:sea e:none s:sea w:sea
+electric-eel                 cells    236 unpaintable 0 | habitat 4 bands, recall 80%, 3.9x range | sightings 3 | n:sea e:none s:precipitation 2100>1800 w:none
+monarch-butterfly            cells   1594 unpaintable 0 | habitat 4 bands, recall 75%, 3.5x range | sightings 3 | n:footprint 9>3 e:sea s:sea w:sea
+apollo-butterfly             cells    309 unpaintable 0 | habitat 4 bands, recall 70%, 6.6x range | sightings 3 | n:footprint 15>10 e:none s:vegetation 0.35>0.3 w:none
+rosalia-longicorn            cells    248 unpaintable 0 | habitat 4 bands, recall 77%, 5.5x range | sightings 3 | n:none e:vegetation 0.5>0.4 s:vegetation 0.45>0.4 w:none
+rusty-patched-bumblebee      cells    155 unpaintable 0 | habitat 4 bands, recall 72%, 1.6x range | sightings 3 | n:footprint 17>4 e:sea s:footprint 22>18 w:footprint 19>17
+periodical-cicada            cells    110 unpaintable 0 | habitat 4 bands, recall 76%, 1.8x range | sightings 3 | n:footprint 25>17 e:none s:footprint 21>17 w:footprint 22>20
+richmond-birdwing            cells      9 unpaintable 0 | habitat 4 bands, recall 100%, 39.1x range | sightings 1 | n:sea e:sea s:sea w:vegetation 0.65>0.4
+trip openOcean: polar-bear, blue-whale, sea-otter, walrus, narwhal, emperor-penguin, atlantic-puffin, wandering-albatross, king-penguin, leatherback-sea-turtle, green-sea-turtle, whale-shark
+trip highCountry: wild-yak, snow-leopard, axolotl, ethiopian-wolf, red-panda, bearded-vulture, spectacled-bear, mountain-gorilla
+trip coldLands: musk-ox, wild-yak, snow-leopard, bald-eagle, western-capercaillie, snowy-owl, american-bison, saiga-antelope
+trip dryLands: thorny-devil, gila-monster, red-kangaroo, galapagos-giant-tortoise, saiga-antelope, california-condor, musk-ox, iberian-lynx
+trip rainforests: golden-poison-frog, bornean-orangutan, spectacled-bear, panamanian-golden-frog, sunda-pangolin, electric-eel, hoatzin, scarlet-macaw
+trip islands: kakapo, kea, north-island-brown-kiwi, tuatara, komodo-dragon, marine-iguana, galapagos-giant-tortoise, ring-tailed-lemur, aye-aye, fossa, panther-chameleon, tasmanian-devil, bornean-orangutan
+trip onTheBrink: bornean-orangutan, sunda-pangolin, california-condor, kakapo, galapagos-giant-tortoise, axolotl, chinese-giant-salamander, panamanian-golden-frog, european-eel, rusty-patched-bumblebee

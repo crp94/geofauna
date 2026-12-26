@@ -391,7 +391,7 @@ export const amphibians: RawSpeciesEntry[] = [
     family: "Salamandridae",
     realm: "Terrestrial",
     difficulty: "iconic",
-    iucnStatus: "LC",
+    iucnStatus: "VU",
     populationTrend: "stable",
     populationEstimate:
       "No global count exists; widespread and locally abundant across suitable damp forest habitat, though some populations at the northwestern edge of its range have been extirpated within a few years of a lethal salamander-killing fungus arriving",

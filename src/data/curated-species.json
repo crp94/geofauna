@@ -124,19 +124,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.7926358912886697,
-        "attainableIoU": 0.8426358912886698,
-        "baselines": {
-          "bbox": 0.38175163062376855,
-          "continent": 0.01936188409145188,
-          "centroid250": 0.7926358912886697,
-          "centroid500": 0.3495326878590397,
-          "centroid1000": 0.13213112188553722,
-          "centroid2000": 0.033897914929191475
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2435261&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -330,19 +317,6 @@
           "licenseDisclosure": "Density aggregate license composition: 26% CC0, 37% CC BY, 36% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.102629057269503,
-        "attainableIoU": 0.31317149985581244,
-        "baselines": {
-          "bbox": 0.016330607870567105,
-          "continent": 0.00015902339027765375,
-          "centroid250": 0,
-          "centroid500": 0,
-          "centroid1000": 0.102629057269503,
-          "centroid2000": 0.06869957843050505
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -539,19 +513,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.15726042485900696,
-        "attainableIoU": 0.2757032418010951,
-        "baselines": {
-          "bbox": 0.005735427747900211,
-          "continent": 0.00027363838364746843,
-          "centroid250": 0.01700673330710361,
-          "centroid500": 0.15726042485900696,
-          "centroid1000": 0.12361597471454012,
-          "centroid2000": 0.04135403648298093
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2433399&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -725,19 +686,6 @@
           "licenseDisclosure": "Density aggregate license composition: 93% CC0, 3% CC BY, 4% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.14697831845969814,
-        "attainableIoU": 0.4849330985906145,
-        "baselines": {
-          "bbox": 0.05492419742080678,
-          "continent": 0.10335287196813135,
-          "centroid250": 0,
-          "centroid500": 0.02494480228587466,
-          "centroid1000": 0.14697831845969814,
-          "centroid2000": 0.11491470357373267
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -1060,19 +1008,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.17479850956842063,
-        "attainableIoU": 0.35644623243194773,
-        "baselines": {
-          "bbox": 0.003065693685394931,
-          "continent": 0.03457731491119629,
-          "centroid250": 0.021911161276243263,
-          "centroid500": 0.0633211030854052,
-          "centroid1000": 0.10348761750736284,
-          "centroid2000": 0.17479850956842063
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2433451&has_coordinate=true&has_geospatial_issue=false&limit=300",
@@ -1211,19 +1146,6 @@
           "licenseDisclosure": "Density aggregate license composition: 0% CC0, 91% CC BY, 8% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.5178065741035921,
-        "attainableIoU": 0.6330085460246561,
-        "baselines": {
-          "bbox": 0.28695155999297906,
-          "continent": 0.12666102555687034,
-          "centroid250": 0.07522284929189324,
-          "centroid500": 0.20743549409196543,
-          "centroid1000": 0.5178065741035921,
-          "centroid2000": 0.3332512852625251
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -1373,19 +1295,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.2941682482469359,
-        "attainableIoU": 0.34416824824693587,
-        "baselines": {
-          "bbox": 0.166731966692431,
-          "continent": 0.0023664375866795204,
-          "centroid250": 0.2941682482469359,
-          "centroid500": 0.10775369197235436,
-          "centroid1000": 0.02742141031038394,
-          "centroid2000": 0.007597733827938001
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=4267319&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -1525,19 +1434,6 @@
           "licenseDisclosure": "Density aggregate license composition: 9% CC0, 54% CC BY, 37% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.196125867486851,
-        "attainableIoU": 0.5356594537472709,
-        "baselines": {
-          "bbox": 0.05028674874094142,
-          "continent": 0.06470752673383555,
-          "centroid250": 0.0426182080358737,
-          "centroid500": 0.11987938986811583,
-          "centroid1000": 0.16545757016271093,
-          "centroid2000": 0.196125867486851
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -1752,19 +1648,6 @@
           "licenseDisclosure": "Density aggregate license composition: 4% CC0, 26% CC BY, 70% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.3398105571773452,
-        "attainableIoU": 0.6166345561732819,
-        "baselines": {
-          "bbox": 0.15958360649192718,
-          "continent": 0.3398105571773452,
-          "centroid250": 0.0034409978344507423,
-          "centroid500": 0.06775928344386106,
-          "centroid1000": 0.20565819431073157,
-          "centroid2000": 0.3130407110134486
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -2044,19 +1927,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.85,
-        "attainableIoU": 0.9,
-        "baselines": {
-          "bbox": 0.38180496558093846,
-          "continent": 0.010326042636401748,
-          "centroid250": 1,
-          "centroid500": 0.6543151794201871,
-          "centroid1000": 0.18460879869407576,
-          "centroid2000": 0.047380993179795494
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2435451&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -2225,19 +2095,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.22892846665338326,
-        "attainableIoU": 0.38970658883819276,
-        "baselines": {
-          "bbox": 0.10064781846100222,
-          "continent": 0,
-          "centroid250": 0.22892846665338326,
-          "centroid500": 0.22778006649795568,
-          "centroid1000": 0.16417494303838448,
-          "centroid2000": 0.07512437705341173
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=7059276&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -2391,19 +2248,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.3055208362958707,
-        "attainableIoU": 0.6088847046467194,
-        "baselines": {
-          "bbox": 0.13324515229353395,
-          "continent": 0.11138219867812028,
-          "centroid250": 0.005628452041205033,
-          "centroid500": 0.03823946093734501,
-          "centroid1000": 0.2071669410605998,
-          "centroid2000": 0.3055208362958707
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2435350&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -2549,19 +2393,6 @@
           "licenseDisclosure": "Density aggregate license composition: 39% CC0, 39% CC BY, 22% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.1312110636900951,
-        "attainableIoU": 0.22966303723205106,
-        "baselines": {
-          "bbox": 0.005474146882679612,
-          "continent": 0.0002932718295441702,
-          "centroid250": 0,
-          "centroid500": 0.1312110636900951,
-          "centroid1000": 0.07084657642852733,
-          "centroid2000": 0.03189105796896198
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -2797,19 +2628,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.38141351754970176,
-        "attainableIoU": 0.5320019713979929,
-        "baselines": {
-          "bbox": 0.22957367713988894,
-          "continent": 0.07956638542077986,
-          "centroid250": 0.0668599518616554,
-          "centroid500": 0.21938906239030345,
-          "centroid1000": 0.38141351754970176,
-          "centroid2000": 0.23218261832331086
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2433376&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -2990,19 +2808,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.5390806008742507,
-        "attainableIoU": 0.7518565090330148,
-        "baselines": {
-          "bbox": 0.4369442250900651,
-          "continent": 0.32804961458659976,
-          "centroid250": 0.04724619849382208,
-          "centroid500": 0.16999579584676358,
-          "centroid1000": 0.5246731451020292,
-          "centroid2000": 0.5390806008742507
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=12019022&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -3182,19 +2987,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.02292866585791234,
-        "attainableIoU": 0.24357120363511767,
-        "baselines": {
-          "bbox": 0.0019509049035874588,
-          "continent": 0.004050732703569037,
-          "centroid250": 0,
-          "centroid500": 0,
-          "centroid1000": 0.02292866585791234,
-          "centroid2000": 0.012356659743752548
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2441207&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -3362,19 +3154,6 @@
           "licenseDisclosure": "Density aggregate license composition: 20% CC0, 33% CC BY, 47% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.47539925749102724,
-        "attainableIoU": 0.5253992574910272,
-        "baselines": {
-          "bbox": 0.1892182221010864,
-          "continent": 0.007217110494474742,
-          "centroid250": 0.3445177262687212,
-          "centroid500": 0.47539925749102724,
-          "centroid1000": 0.31017053822678275,
-          "centroid2000": 0.07887915098653898
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -3598,19 +3377,6 @@
           "licenseDisclosure": "Density aggregate license composition: 34% CC0, 24% CC BY, 42% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.04167419149785503,
-        "attainableIoU": 0.4644089284404905,
-        "baselines": {
-          "bbox": 0.0014719275841335198,
-          "continent": 0.029943910872617056,
-          "centroid250": 0,
-          "centroid500": 0,
-          "centroid1000": 0,
-          "centroid2000": 0.04167419149785503
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -3877,19 +3643,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.515109970489353,
-        "attainableIoU": 0.5651099704893531,
-        "baselines": {
-          "bbox": 0.2760380025932448,
-          "continent": 0,
-          "centroid250": 0.31138015946425696,
-          "centroid500": 0.515109970489353,
-          "centroid1000": 0.36470717667905556,
-          "centroid2000": 0.11810292736759823
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=5219532&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -4138,19 +3891,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.11786628334795064,
-        "attainableIoU": 0.33922497436730603,
-        "baselines": {
-          "bbox": 0.00651226436276794,
-          "continent": 0.021859392377693597,
-          "centroid250": 0,
-          "centroid500": 0,
-          "centroid1000": 0.11786628334795064,
-          "centroid2000": 0.07567684408685466
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2433670&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -4308,19 +4048,6 @@
           "licenseDisclosure": "Density aggregate license composition: 16% CC0, 39% CC BY, 45% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.1387788817206172,
-        "attainableIoU": 0.3573264642831072,
-        "baselines": {
-          "bbox": 0.13596627041682902,
-          "continent": 0,
-          "centroid250": 0.052341609371795626,
-          "centroid500": 0.13754995310593818,
-          "centroid1000": 0.1387788817206172,
-          "centroid2000": 0.044432725011136306
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -4492,19 +4219,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.2925222412986166,
-        "attainableIoU": 0.35770042316896616,
-        "baselines": {
-          "bbox": 0.16699458234305561,
-          "continent": 0.0033324779857867247,
-          "centroid250": 0.2925222412986166,
-          "centroid500": 0.14493322655434263,
-          "centroid1000": 0.04070986661349514,
-          "centroid2000": 0.012632178177804782
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=5219143&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -4659,19 +4373,6 @@
           "licenseDisclosure": "Density aggregate license composition: 19% CC0, 43% CC BY, 38% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.48617901494058224,
-        "attainableIoU": 0.5361790149405823,
-        "baselines": {
-          "bbox": 0.003826701988179074,
-          "continent": 0.014273832595087778,
-          "centroid250": 0.2694673929676269,
-          "centroid500": 0.48617901494058224,
-          "centroid1000": 0.47651686452287,
-          "centroid2000": 0.13847306861715142
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -4848,19 +4549,6 @@
           "licenseDisclosure": "Density aggregate license composition: 25% CC0, 55% CC BY, 19% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.4569669040172612,
-        "attainableIoU": 0.541282170000977,
-        "baselines": {
-          "bbox": 0.1918121929508988,
-          "continent": 0,
-          "centroid250": 0,
-          "centroid500": 0.0629558973224623,
-          "centroid1000": 0.37909144377315657,
-          "centroid2000": 0.4569669040172612
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -5109,19 +4797,6 @@
           "licenseDisclosure": "Density aggregate license composition: 5% CC0, 21% CC BY, 74% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.20158016373836082,
-        "attainableIoU": 0.5653575228922882,
-        "baselines": {
-          "bbox": 0.17307465276416065,
-          "continent": 0.1734743140518243,
-          "centroid250": 0,
-          "centroid500": 0.011899222402256675,
-          "centroid1000": 0.06636979200957653,
-          "centroid2000": 0.20158016373836082
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -5461,19 +5136,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.5960214804986279,
-        "attainableIoU": 0.646021480498628,
-        "baselines": {
-          "bbox": 0.2376391531206264,
-          "continent": 0.007210606485303425,
-          "centroid250": 0.5960214804986279,
-          "centroid500": 0.28971091032844704,
-          "centroid1000": 0.09330939828058273,
-          "centroid2000": 0.029968509617838854
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2440110&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -5719,19 +5381,6 @@
           "licenseDisclosure": "Density aggregate license composition: 50% CC0, 23% CC BY, 27% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.14621103334595767,
-        "attainableIoU": 0.5143558051250535,
-        "baselines": {
-          "bbox": 0.0990567474795265,
-          "continent": 0.04201046117199707,
-          "centroid250": 0.06998997739913378,
-          "centroid500": 0.14621103334595767,
-          "centroid1000": 0.14477943989111625,
-          "centroid2000": 0.08357824062731478
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -5986,19 +5635,6 @@
           "licenseDisclosure": "Density aggregate license composition: 9% CC0, 14% CC BY, 77% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.051835364607616764,
-        "attainableIoU": 0.37188130246638357,
-        "baselines": {
-          "bbox": 0.028033169625583894,
-          "continent": 0.018181056550515256,
-          "centroid250": 0,
-          "centroid500": 0,
-          "centroid1000": 0.0006009803576510619,
-          "centroid2000": 0.051835364607616764
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -6259,19 +5895,6 @@
           "licenseDisclosure": "Density aggregate license composition: 26% CC0, 32% CC BY, 42% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.20676160828590376,
-        "attainableIoU": 0.2567616082859038,
-        "baselines": {
-          "bbox": 0.02295328510226661,
-          "continent": 0.013122235069551737,
-          "centroid250": 0.004995261598075538,
-          "centroid500": 0.03973535764161325,
-          "centroid1000": 0.20676160828590376,
-          "centroid2000": 0.06767105685659137
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -6557,19 +6180,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.26313235243656324,
-        "attainableIoU": 0.3910835336368349,
-        "baselines": {
-          "bbox": 0.1263049292073286,
-          "continent": 0.07771072113839932,
-          "centroid250": 0.08495093590007304,
-          "centroid500": 0.24132126557468817,
-          "centroid1000": 0.26313235243656324,
-          "centroid2000": 0.09302938022854192
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2441184&has_coordinate=true&has_geospatial_issue=false&limit=100",
@@ -6701,19 +6311,6 @@
           "licenseDisclosure": "Density aggregate license composition: 29% CC0, 12% CC BY, 59% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.43664604706707183,
-        "attainableIoU": 0.4866460470670718,
-        "baselines": {
-          "bbox": 0.14473844082145815,
-          "continent": 0.10959369830383307,
-          "centroid250": 0.05103661116945507,
-          "centroid500": 0.17566992431346762,
-          "centroid1000": 0.43664604706707183,
-          "centroid2000": 0.23229855058157783
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -6848,19 +6445,6 @@
           "licenseDisclosure": "Density aggregate license composition: 25% CC0, 31% CC BY, 45% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.21416135906023376,
-        "attainableIoU": 0.3882205359857529,
-        "baselines": {
-          "bbox": 0.1334986898181047,
-          "continent": 0,
-          "centroid250": 0.0869539256232094,
-          "centroid500": 0.20415484224455013,
-          "centroid1000": 0.21416135906023376,
-          "centroid2000": 0.10478680477680766
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -7121,19 +6705,6 @@
           "licenseDisclosure": "Density aggregate license composition: 6% CC0, 23% CC BY, 71% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.24796532316042288,
-        "attainableIoU": 0.5441317045503665,
-        "baselines": {
-          "bbox": 0.18285333579613405,
-          "continent": 0.05147339308164622,
-          "centroid250": 0.020975447080281085,
-          "centroid500": 0.18783852756193017,
-          "centroid1000": 0.24796532316042288,
-          "centroid2000": 0.13757421915460608
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -7401,19 +6972,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.24712565893563804,
-        "attainableIoU": 0.6275413890904513,
-        "baselines": {
-          "bbox": 0.10625958667291639,
-          "continent": 0.24712565893563804,
-          "centroid250": 0,
-          "centroid500": 0,
-          "centroid1000": 0,
-          "centroid2000": 0.009957631238587986
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=5219173&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -7678,19 +7236,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.1163233114416155,
-        "attainableIoU": 0.22838109885569133,
-        "baselines": {
-          "bbox": 0.010579229455980377,
-          "continent": 0.00022286799292612052,
-          "centroid250": 0.06759626461421199,
-          "centroid500": 0.1163233114416155,
-          "centroid1000": 0.07276684712994513,
-          "centroid2000": 0.020092095098520345
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=5787030&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -7838,19 +7383,6 @@
           "licenseDisclosure": "Density aggregate license composition: 1% CC0, 60% CC BY, 39% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.18232353093956238,
-        "attainableIoU": 0.4413820167429171,
-        "baselines": {
-          "bbox": 0.08425256176357789,
-          "continent": 0.09225337892383985,
-          "centroid250": 0.031177029119409894,
-          "centroid500": 0.05356152300588605,
-          "centroid1000": 0.18232353093956238,
-          "centroid2000": 0.1462388020222043
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -8084,19 +7616,6 @@
           "licenseDisclosure": "Density aggregate license composition: 8% CC0, 50% CC BY, 42% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.4743387532251972,
-        "attainableIoU": 0.5575545494470281,
-        "baselines": {
-          "bbox": 0.2320276786269106,
-          "continent": 0.09632995647285461,
-          "centroid250": 0.09698261472660463,
-          "centroid500": 0.30169353430444545,
-          "centroid1000": 0.4743387532251972,
-          "centroid2000": 0.19952052323899833
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -8371,19 +7890,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.08137384849184873,
-        "attainableIoU": 0.2283574532056767,
-        "baselines": {
-          "bbox": 0.03957557974950012,
-          "continent": 0.020462325446419523,
-          "centroid250": 0.018228225157049787,
-          "centroid500": 0.060711167350921316,
-          "centroid1000": 0.07558133533806406,
-          "centroid2000": 0.08137384849184873
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2441108&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -8538,19 +8044,6 @@
           "licenseDisclosure": "Density aggregate license composition: 22% CC0, 49% CC BY, 29% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.5723795242061926,
-        "attainableIoU": 0.6223795242061927,
-        "baselines": {
-          "bbox": 0.2608873158932059,
-          "continent": 0.008084255344180636,
-          "centroid250": 0.42837763761163616,
-          "centroid500": 0.5723795242061926,
-          "centroid1000": 0.3370342190407863,
-          "centroid2000": 0.0980113530672747
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -8727,19 +8220,6 @@
           "licenseDisclosure": "Density aggregate license composition: 0% CC0, 99% CC BY, 0% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.46491763289073174,
-        "attainableIoU": 0.6962464072726076,
-        "baselines": {
-          "bbox": 0.0019432251033048781,
-          "continent": 0,
-          "centroid250": 0.0014456953792801124,
-          "centroid500": 0.01456038966406999,
-          "centroid1000": 0.10400096219882056,
-          "centroid2000": 0.46491763289073174
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -8923,19 +8403,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.34678019641980895,
-        "attainableIoU": 0.5789885998867257,
-        "baselines": {
-          "bbox": 0.18972183039643667,
-          "continent": 0.1538444298191802,
-          "centroid250": 0,
-          "centroid500": 0.084412425218494,
-          "centroid1000": 0.34678019641980895,
-          "centroid2000": 0.23932868346240904
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2481907&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -9093,19 +8560,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.23285425196889833,
-        "attainableIoU": 0.2989452137441141,
-        "baselines": {
-          "bbox": 0.11596928850743257,
-          "continent": 0.009091166250216496,
-          "centroid250": 0.12916631942039208,
-          "centroid500": 0.23285425196889833,
-          "centroid1000": 0.1222426138567171,
-          "centroid2000": 0.03857719585704732
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2481920&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -9251,19 +8705,6 @@
           "licenseDisclosure": "Density aggregate license composition: 2% CC0, 89% CC BY, 9% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.27088114161099736,
-        "attainableIoU": 0.5037589747572252,
-        "baselines": {
-          "bbox": 0.11524208309893931,
-          "continent": 0.15976050174017942,
-          "centroid250": 0.0035584718148202804,
-          "centroid500": 0.0279561120385023,
-          "centroid1000": 0.15174907109905447,
-          "centroid2000": 0.27088114161099736
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -9416,19 +8857,6 @@
           "licenseDisclosure": "Density aggregate license composition: 4% CC0, 81% CC BY, 15% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.33437781856565424,
-        "attainableIoU": 0.4312549113486907,
-        "baselines": {
-          "bbox": 0.16911706165843216,
-          "continent": 0.010442040209408969,
-          "centroid250": 0.33437781856565424,
-          "centroid500": 0.3155147421996697,
-          "centroid1000": 0.11126126591690365,
-          "centroid2000": 0.03456923395602756
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -9586,19 +9014,6 @@
           "licenseDisclosure": "Density aggregate license composition: 4% CC0, 72% CC BY, 24% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.21973776480349422,
-        "attainableIoU": 0.34396558981383124,
-        "baselines": {
-          "bbox": 0.057183224321296,
-          "continent": 0,
-          "centroid250": 0.04647899579036579,
-          "centroid500": 0.21973776480349422,
-          "centroid1000": 0.1538103233394393,
-          "centroid2000": 0.07452219502322284
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -9770,19 +9185,6 @@
           "licenseDisclosure": "Density aggregate license composition: 1% CC0, 90% CC BY, 9% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.6804990186313412,
-        "attainableIoU": 0.7304990186313413,
-        "baselines": {
-          "bbox": 0.2993532132225161,
-          "continent": 0.014296535151338562,
-          "centroid250": 0.6804990186313412,
-          "centroid500": 0.6214912565440905,
-          "centroid1000": 0.41017143327281125,
-          "centroid2000": 0.3587157847917919
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -9958,19 +9360,6 @@
           "licenseDisclosure": "Density aggregate license composition: 30% CC0, 59% CC BY, 11% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.42435476732328803,
-        "attainableIoU": 0.474354767323288,
-        "baselines": {
-          "bbox": 0.12955975621991997,
-          "continent": 0.016572696299258165,
-          "centroid250": 0.24401271547074432,
-          "centroid500": 0.4066534189107762,
-          "centroid1000": 0.42435476732328803,
-          "centroid2000": 0.3363468934672778
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -10173,19 +9562,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.28406260074819206,
-        "attainableIoU": 0.5570794379698694,
-        "baselines": {
-          "bbox": 0.15503292009349928,
-          "continent": 0.08681782774147973,
-          "centroid250": 0,
-          "centroid500": 0.0058389372657452025,
-          "centroid1000": 0.08666178605441809,
-          "centroid2000": 0.28406260074819206
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2481353&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -10380,19 +9756,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.38133497945401995,
-        "attainableIoU": 0.49261605572007566,
-        "baselines": {
-          "bbox": 0.2018967107611344,
-          "continent": 0.014306068042328124,
-          "centroid250": 0.17887978973817578,
-          "centroid500": 0.38133497945401995,
-          "centroid1000": 0.3610367780270705,
-          "centroid2000": 0.09580892477013955
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2496723&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -10536,19 +9899,6 @@
           "licenseDisclosure": "Density aggregate license composition: 1% CC0, 91% CC BY, 7% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.40844100371506986,
-        "attainableIoU": 0.6455109352127788,
-        "baselines": {
-          "bbox": 0.34466759341163233,
-          "continent": 0.22708124707405833,
-          "centroid250": 0.013551476584889158,
-          "centroid500": 0.09025785824087691,
-          "centroid1000": 0.3112006018119103,
-          "centroid2000": 0.40844100371506986
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -10729,19 +10079,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.40392975064263004,
-        "attainableIoU": 0.5532226950588077,
-        "baselines": {
-          "bbox": 0.20957200774143103,
-          "continent": 0.03992894859877105,
-          "centroid250": 0.04243822564484276,
-          "centroid500": 0.1413826317832012,
-          "centroid1000": 0.39173310364458486,
-          "centroid2000": 0.40392975064263004
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2473577&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -10899,19 +10236,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.14227389418248923,
-        "attainableIoU": 0.6412658311383749,
-        "baselines": {
-          "bbox": 0.14227389418248923,
-          "continent": 0.13718103206374388,
-          "centroid250": 0,
-          "centroid500": 0,
-          "centroid1000": 0,
-          "centroid2000": 0.030605544242773994
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2481047&has_coordinate=true&has_geospatial_issue=false&limit=100",
@@ -11064,19 +10388,6 @@
           "licenseDisclosure": "Density aggregate license composition: 3% CC0, 93% CC BY, 4% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.37401562846032577,
-        "attainableIoU": 0.5434718381718401,
-        "baselines": {
-          "bbox": 0.08051864550760375,
-          "continent": 0.254183813941444,
-          "centroid250": 0,
-          "centroid500": 0.004061205305405731,
-          "centroid1000": 0.08472072978362596,
-          "centroid2000": 0.37401562846032577
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -11242,19 +10553,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.7282254322828923,
-        "attainableIoU": 0.7782254322828923,
-        "baselines": {
-          "bbox": 0.2655350417139087,
-          "continent": 0.01501232737883584,
-          "centroid250": 0.5762664353066075,
-          "centroid500": 0.7282254322828923,
-          "centroid1000": 0.398998499104987,
-          "centroid2000": 0.2749258055118248
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2479593&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -11408,19 +10706,6 @@
           "licenseDisclosure": "Density aggregate license composition: 0% CC0, 92% CC BY, 8% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.02,
-        "attainableIoU": 0.882409810956227,
-        "baselines": {
-          "bbox": 0.004278559221133229,
-          "continent": 0,
-          "centroid250": 0,
-          "centroid500": 0,
-          "centroid1000": 0,
-          "centroid2000": 0.008281584494519153
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -11577,19 +10862,6 @@
           "licenseDisclosure": "Density aggregate license composition: 1% CC0, 89% CC BY, 11% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.3920750965583697,
-        "attainableIoU": 0.7071138415680231,
-        "baselines": {
-          "bbox": 0.23323567093234324,
-          "continent": 0.102032929141574,
-          "centroid250": 0.05596577103910016,
-          "centroid500": 0.2006052683151894,
-          "centroid1000": 0.3920750965583697,
-          "centroid2000": 0.34257429182622473
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -11761,19 +11033,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.6033571712807402,
-        "attainableIoU": 0.7822805244887826,
-        "baselines": {
-          "bbox": 0.2212649433447217,
-          "continent": 0.6033571712807402,
-          "centroid250": 0.010776561902244358,
-          "centroid500": 0.04483397381237219,
-          "centroid1000": 0.18102404000042016,
-          "centroid2000": 0.582271140426427
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2480446&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -11927,19 +11186,6 @@
           "licenseDisclosure": "Density aggregate license composition: 0% CC0, 99% CC BY, 1% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.21455279526440735,
-        "attainableIoU": 0.6977682339600637,
-        "baselines": {
-          "bbox": 0.21455279526440735,
-          "continent": 0,
-          "centroid250": 0,
-          "centroid500": 0,
-          "centroid1000": 0.0010120060795731703,
-          "centroid2000": 0.14525087351522015
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -12106,19 +11352,6 @@
           "licenseDisclosure": "Density aggregate license composition: 0% CC0, 67% CC BY, 32% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.10588757223850359,
-        "attainableIoU": 0.5040362447399676,
-        "baselines": {
-          "bbox": 0.05147812859609792,
-          "continent": 0.02080912189785288,
-          "centroid250": 0,
-          "centroid500": 0.004101147380068367,
-          "centroid1000": 0.060252018339119806,
-          "centroid2000": 0.10588757223850359
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -12322,19 +11555,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.46601206577740134,
-        "attainableIoU": 0.6463597074631281,
-        "baselines": {
-          "bbox": 0.2972240488239425,
-          "continent": 0.24317178869609785,
-          "centroid250": 0.04006933689809973,
-          "centroid500": 0.14984676472752032,
-          "centroid1000": 0.46601206577740134,
-          "centroid2000": 0.40477300308500536
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2478765&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -12489,19 +11709,6 @@
           "licenseDisclosure": "Density aggregate license composition: 0% CC0, 94% CC BY, 6% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.6128593054745564,
-        "attainableIoU": 0.7142195202299747,
-        "baselines": {
-          "bbox": 0.08498142604654275,
-          "continent": 0.3233197361233337,
-          "centroid250": 0.020701003068402918,
-          "centroid500": 0.07576239163295521,
-          "centroid1000": 0.3090356013367607,
-          "centroid2000": 0.6128593054745564
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -12670,19 +11877,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.5049857153602114,
-        "attainableIoU": 0.5549857153602115,
-        "baselines": {
-          "bbox": 0.24553009721183605,
-          "continent": 0.03704219788921035,
-          "centroid250": 0.36705739960272776,
-          "centroid500": 0.5049857153602114,
-          "centroid1000": 0.28221826891261675,
-          "centroid2000": 0.12271746177559952
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2488980&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -12848,19 +12042,6 @@
           "licenseDisclosure": "Density aggregate license composition: 0% CC0, 82% CC BY, 18% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.19630875868411998,
-        "attainableIoU": 0.539375280881868,
-        "baselines": {
-          "bbox": 0.06903526411370504,
-          "continent": 0.09437433748677948,
-          "centroid250": 0.005191434581293865,
-          "centroid500": 0.022314460081496946,
-          "centroid1000": 0.06356485460474584,
-          "centroid2000": 0.19630875868411998
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -13036,19 +12217,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.44357937057965396,
-        "attainableIoU": 0.5949500981734183,
-        "baselines": {
-          "bbox": 0.1027749565102621,
-          "continent": 0.1487566657788183,
-          "centroid250": 0.011538105020782553,
-          "centroid500": 0.05575345251186069,
-          "centroid1000": 0.2315000271021182,
-          "centroid2000": 0.44357937057965396
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2480189&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -13208,19 +12376,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.33397051361092506,
-        "attainableIoU": 0.38397051361092505,
-        "baselines": {
-          "bbox": 0.2000203093746254,
-          "continent": 0,
-          "centroid250": 0.33397051361092506,
-          "centroid500": 0.12487814185364701,
-          "centroid1000": 0.03607291920684564,
-          "centroid2000": 0.006795162447046321
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2470854&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -13379,19 +12534,6 @@
           "licenseDisclosure": "Density aggregate license composition: 11% CC0, 16% CC BY, 73% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.40008124657394556,
-        "attainableIoU": 0.461610570502235,
-        "baselines": {
-          "bbox": 0.40008124657394556,
-          "continent": 0,
-          "centroid250": 0,
-          "centroid500": 0,
-          "centroid1000": 0,
-          "centroid2000": 0
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -13560,19 +12702,6 @@
           "licenseDisclosure": "Density aggregate license composition: 27% CC0, 10% CC BY, 63% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.40008124657394556,
-        "attainableIoU": 0.461610570502235,
-        "baselines": {
-          "bbox": 0.40008124657394556,
-          "continent": 0,
-          "centroid250": 0,
-          "centroid500": 0,
-          "centroid1000": 0,
-          "centroid2000": 0
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -13749,19 +12878,6 @@
           "licenseDisclosure": "Density aggregate license composition: 6% CC0, 62% CC BY, 31% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.07786428050680397,
-        "attainableIoU": 0.5934052862929783,
-        "baselines": {
-          "bbox": 0.07786428050680397,
-          "continent": 0,
-          "centroid250": 0,
-          "centroid500": 0,
-          "centroid1000": 0.005757406105643512,
-          "centroid2000": 0.00975902812313242
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -14180,19 +13296,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.2713681280429826,
-        "attainableIoU": 0.5752569869975951,
-        "baselines": {
-          "bbox": 0.08814050773573467,
-          "continent": 0.10475884611422415,
-          "centroid250": 0,
-          "centroid500": 0.03275684908586856,
-          "centroid1000": 0.18509999349678152,
-          "centroid2000": 0.2713681280429826
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2441341&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -14442,19 +13545,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.18300294104221196,
-        "attainableIoU": 0.4544953177221914,
-        "baselines": {
-          "bbox": 0.03006560839938751,
-          "continent": 0,
-          "centroid250": 0.024779544792967595,
-          "centroid500": 0.14893377580597644,
-          "centroid1000": 0.18300294104221196,
-          "centroid2000": 0.10813589456906032
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2441333&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -14620,19 +13710,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.37152718136055873,
-        "attainableIoU": 0.4215271813605587,
-        "baselines": {
-          "bbox": 0.18498929778794218,
-          "continent": 0.006770273330915945,
-          "centroid250": 0.37152718136055873,
-          "centroid500": 0.27882008910368056,
-          "centroid1000": 0.18469712203724564,
-          "centroid2000": 0.1698736012219762
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=5227650&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -14796,19 +13873,6 @@
           "licenseDisclosure": "Density aggregate license composition: 33% CC0, 11% CC BY, 56% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.45096738917328383,
-        "attainableIoU": 0.5009673891732839,
-        "baselines": {
-          "bbox": 0.2781419628928949,
-          "continent": 0.014285188601574577,
-          "centroid250": 0.45096738917328383,
-          "centroid500": 0.4028161435689479,
-          "centroid1000": 0.16173298764563032,
-          "centroid2000": 0.05568170295261186
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -15164,19 +14228,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.05184967666312025,
-        "attainableIoU": 0.5821210016446752,
-        "baselines": {
-          "bbox": 0,
-          "continent": 0.05184967666312025,
-          "centroid250": 0,
-          "centroid500": 0,
-          "centroid1000": 0,
-          "centroid2000": 0
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2442225&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -15363,19 +14414,6 @@
           "licenseDisclosure": "Density aggregate license composition: 52% CC0, 23% CC BY, 25% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.4679329946531851,
-        "attainableIoU": 0.5378903171595384,
-        "baselines": {
-          "bbox": 0.16760470527544888,
-          "continent": 0,
-          "centroid250": 0.03885928638121428,
-          "centroid500": 0.22802122067141095,
-          "centroid1000": 0.4679329946531851,
-          "centroid2000": 0.30256289384786406
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -15630,19 +14668,6 @@
           "licenseDisclosure": "Density aggregate license composition: 20% CC0, 20% CC BY, 60% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.15085517302092824,
-        "attainableIoU": 0.46739846634869614,
-        "baselines": {
-          "bbox": 0.06616907773198157,
-          "continent": 0.1032153798150274,
-          "centroid250": 0.005462411738439019,
-          "centroid500": 0.03616974201642088,
-          "centroid1000": 0.1252060623713919,
-          "centroid2000": 0.15085517302092824
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -16048,19 +15073,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.03031467732936465,
-        "attainableIoU": 0.371325520881846,
-        "baselines": {
-          "bbox": 0.003404160525864243,
-          "continent": 0.006477695430536729,
-          "centroid250": 0,
-          "centroid500": 0,
-          "centroid1000": 0,
-          "centroid2000": 0.03031467732936465
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=5221988&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -16399,19 +15411,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.5271804044562309,
-        "attainableIoU": 0.6558343106080055,
-        "baselines": {
-          "bbox": 0.42428878818374843,
-          "continent": 0.18054299629132609,
-          "centroid250": 0.08599666558357037,
-          "centroid500": 0.28783033543011177,
-          "centroid1000": 0.5271804044562309,
-          "centroid2000": 0.37753850633557123
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2466435&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -16705,19 +15704,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.2504256457933902,
-        "attainableIoU": 0.33319105718489295,
-        "baselines": {
-          "bbox": 0.2003481460044658,
-          "continent": 0.001632543721790298,
-          "centroid250": 0.2504256457933902,
-          "centroid500": 0.07152301759240187,
-          "centroid1000": 0.028759327482741816,
-          "centroid2000": 0.008929482173392437
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2431950&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -16924,19 +15910,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.02,
-        "attainableIoU": 0.22238467573215726,
-        "baselines": {
-          "bbox": 0.007320046833443462,
-          "continent": 0.0025159077686400227,
-          "centroid250": 0,
-          "centroid500": 0,
-          "centroid1000": 0.012146489525081846,
-          "centroid2000": 0.0045144168210199485
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=5218020&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -17096,19 +16069,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.19439845905984152,
-        "attainableIoU": 0.24439845905984153,
-        "baselines": {
-          "bbox": 0.08489225422598802,
-          "continent": 0,
-          "centroid250": 0.1344188754206062,
-          "centroid500": 0.19439845905984152,
-          "centroid1000": 0.08223187581993972,
-          "centroid2000": 0.026116007583742253
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2432037&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -17248,19 +16208,6 @@
           "licenseDisclosure": "Density aggregate license composition: 18% CC0, 16% CC BY, 67% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.44323345752751964,
-        "attainableIoU": 0.4932334575275196,
-        "baselines": {
-          "bbox": 0.1469199305088398,
-          "continent": 0.01687698209700286,
-          "centroid250": 0.2730392479447519,
-          "centroid500": 0.44323345752751964,
-          "centroid1000": 0.38305200412610907,
-          "centroid2000": 0.11146659617423552
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -17552,19 +16499,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.5022456206221241,
-        "attainableIoU": 0.5522456206221241,
-        "baselines": {
-          "bbox": 0.23961236295475957,
-          "continent": 0.025665538643701205,
-          "centroid250": 0.22135614832143968,
-          "centroid500": 0.5022456206221241,
-          "centroid1000": 0.2533174833358876,
-          "centroid2000": 0.08605281229318262
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2432031&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -17801,19 +16735,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.42705316312697206,
-        "attainableIoU": 0.47705316312697205,
-        "baselines": {
-          "bbox": 0.13688738642186993,
-          "continent": 0.011510279894076164,
-          "centroid250": 0.42705316312697206,
-          "centroid500": 0.17044502706100367,
-          "centroid1000": 0.05057580840945125,
-          "centroid2000": 0.014514296104431036
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2432042&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -17889,7 +16810,7 @@
     "family": "Salamandridae",
     "realm": "Terrestrial",
     "difficulty": "iconic",
-    "iucnStatus": "LC",
+    "iucnStatus": "VU",
     "populationTrend": "stable",
     "populationEstimate": "No global count exists; widespread and locally abundant across suitable damp forest habitat, though some populations at the northwestern edge of its range have been extirpated within a few years of a lethal salamander-killing fungus arriving",
     "populationHistory": [],
@@ -17977,19 +16898,6 @@
           "licenseDisclosure": "Density aggregate license composition: 6% CC0, 62% CC BY, 32% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.5867030656956359,
-        "attainableIoU": 0.7027072942899251,
-        "baselines": {
-          "bbox": 0.47491411905522607,
-          "continent": 0.268249843495969,
-          "centroid250": 0.06170212361778021,
-          "centroid500": 0.20882155424183074,
-          "centroid1000": 0.5867030656956359,
-          "centroid2000": 0.36731555491426177
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -18154,19 +17062,6 @@
           "licenseDisclosure": "Density aggregate license composition: 29% CC0, 40% CC BY, 31% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.46393730415374057,
-        "attainableIoU": 0.5139373041537406,
-        "baselines": {
-          "bbox": 0.2751414774642041,
-          "continent": 0.017038969934140193,
-          "centroid250": 0.42255312736620687,
-          "centroid500": 0.46393730415374057,
-          "centroid1000": 0.1934808261490334,
-          "centroid2000": 0.07727083086554463
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -18373,19 +17268,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.059278800130027995,
-        "attainableIoU": 0.24875766302642813,
-        "baselines": {
-          "bbox": 0.006977733045523689,
-          "continent": 0.0024963311986292325,
-          "centroid250": 0,
-          "centroid500": 0.02674102715166891,
-          "centroid1000": 0.059278800130027995,
-          "centroid2000": 0.013603163287988475
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=5216695&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -18570,19 +17452,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.039682850049647646,
-        "attainableIoU": 0.6099957621021431,
-        "baselines": {
-          "bbox": 0.03928409716284683,
-          "continent": 0.039682850049647646,
-          "centroid250": 0,
-          "centroid500": 0,
-          "centroid1000": 0.005254496772652017,
-          "centroid2000": 0.011848109676919702
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2417522&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -18766,19 +17635,6 @@
           "licenseDisclosure": "Density aggregate license composition: 4% CC0, 83% CC BY, 13% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.12781572511999448,
-        "attainableIoU": 0.40024962290248967,
-        "baselines": {
-          "bbox": 0.011559480361862379,
-          "continent": 0.05404233298942433,
-          "centroid250": 0,
-          "centroid500": 0.01791863040139113,
-          "centroid1000": 0.07839728679000989,
-          "centroid2000": 0.12781572511999448
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -19031,19 +17887,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.034407859472763036,
-        "attainableIoU": 0.3852629969044388,
-        "baselines": {
-          "bbox": 0.008652537600017695,
-          "continent": 0.014356660070527438,
-          "centroid250": 0,
-          "centroid500": 0,
-          "centroid1000": 0,
-          "centroid2000": 0.034407859472763036
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=9548142&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -19283,19 +18126,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.03240078122408317,
-        "attainableIoU": 0.5000391836084681,
-        "baselines": {
-          "bbox": 0.020575995185959768,
-          "continent": 0.03240078122408317,
-          "centroid250": 0,
-          "centroid500": 0,
-          "centroid1000": 0,
-          "centroid2000": 0.01572394863400289
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=5213725&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -19512,19 +18342,6 @@
           "licenseDisclosure": "Density aggregate license composition: 60% CC0, 32% CC BY, 8% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.2536740714840188,
-        "attainableIoU": 0.5850707552015514,
-        "baselines": {
-          "bbox": 0.13043117795255318,
-          "continent": 0.020696251511913635,
-          "centroid250": 0.0037013157189236283,
-          "centroid500": 0.02660291332866417,
-          "centroid1000": 0.10903140512392544,
-          "centroid2000": 0.2536740714840188
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -19902,19 +18719,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.08948562889250325,
-        "attainableIoU": 0.32796849382824933,
-        "baselines": {
-          "bbox": 0.044739650179491164,
-          "continent": 0,
-          "centroid250": 0,
-          "centroid500": 0,
-          "centroid1000": 0.08948562889250325,
-          "centroid2000": 0.0818134420528954
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=2421162&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -20278,19 +19082,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.5406475503626138,
-        "attainableIoU": 0.6024895075014483,
-        "baselines": {
-          "bbox": 0.3040997100020199,
-          "continent": 0.3834655141074635,
-          "centroid250": 0.04162696684568866,
-          "centroid500": 0.16384515984780817,
-          "centroid1000": 0.48611515934006666,
-          "centroid2000": 0.5406475503626138
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=5212973&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -20544,19 +19335,6 @@
           "licenseDisclosure": "Density aggregate license composition: 19% CC0, 47% CC BY, 34% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.31938934847095557,
-        "attainableIoU": 0.5599391226996051,
-        "baselines": {
-          "bbox": 0.26092566978868154,
-          "continent": 0.14895850490602275,
-          "centroid250": 0.024470019920037875,
-          "centroid500": 0.10435213197711875,
-          "centroid1000": 0.31938934847095557,
-          "centroid2000": 0.2941961948905936
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -20954,19 +19732,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.5441211774062499,
-        "attainableIoU": 0.6635705492375503,
-        "baselines": {
-          "bbox": 0.04211755894188639,
-          "continent": 0.41304237300536384,
-          "centroid250": 0.011090611989118686,
-          "centroid500": 0.0500483542630232,
-          "centroid1000": 0.17752162340115807,
-          "centroid2000": 0.5441211774062499
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=5133088&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -21107,19 +19872,6 @@
           "licenseDisclosure": "Density aggregate license composition: 29% CC0, 54% CC BY, 17% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.16552426820873303,
-        "attainableIoU": 0.42168033081269285,
-        "baselines": {
-          "bbox": 0.11682101859910533,
-          "continent": 0.16552426820873303,
-          "centroid250": 0,
-          "centroid500": 0.02028757062034448,
-          "centroid1000": 0.10294701639893923,
-          "centroid2000": 0.16027700180108606
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -21288,19 +20040,6 @@
           "licenseDisclosure": "Density aggregate license composition: 2% CC0, 61% CC BY, 36% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.4941904652272855,
-        "attainableIoU": 0.5739755628406987,
-        "baselines": {
-          "bbox": 0.1825369699064187,
-          "continent": 0.1682106333204466,
-          "centroid250": 0.08411203159329138,
-          "centroid500": 0.30161396519668165,
-          "centroid1000": 0.4941904652272855,
-          "centroid2000": 0.2086493052090664
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -21749,19 +20488,6 @@
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
       },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.44273294388374795,
-        "attainableIoU": 0.6170699053975949,
-        "baselines": {
-          "bbox": 0.3273319180478654,
-          "continent": 0.05004926935379675,
-          "centroid250": 0.1353491061316173,
-          "centroid500": 0.40091073526948384,
-          "centroid1000": 0.44273294388374795,
-          "centroid2000": 0.160632160769397
-        }
-      },
       "evidence": {
         "sourceName": "GBIF occurrence API",
         "sourceUrl": "https://api.gbif.org/v1/occurrence/search?taxon_key=1340481&has_coordinate=true&has_geospatial_issue=false&limit=300&offset=0&license=CC0_1_0&license=CC_BY_4_0",
@@ -21917,19 +20643,6 @@
           "licenseDisclosure": "Density aggregate license composition: 13% CC0, 18% CC BY, 69% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.5428692231697718,
-        "attainableIoU": 0.6057180921751593,
-        "baselines": {
-          "bbox": 0.37854344401893175,
-          "continent": 0.03667487475785521,
-          "centroid250": 0.18113077058878352,
-          "centroid500": 0.5428692231697718,
-          "centroid1000": 0.37027887226479045,
-          "centroid2000": 0.1253018321887712
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",
@@ -22115,19 +20828,6 @@
           "licenseDisclosure": "Density aggregate license composition: 16% CC0, 26% CC BY, 58% CC BY-NC, 0% other/unspecified. GBIF's density-tile API cannot filter by license server-side, so per-cell presence facts are derived from all openly and non-commercially licensed records; the product is presence/absence per 1° cell, not redistributed record-level data. range.evidence independently cross-checks mask agreement using a separate, server-side CC0/CC BY-only occurrence snapshot."
         },
         "citation": "GBIF.org (2026-08-24) GBIF Occurrence Data accessed via GBIF Maps API v2"
-      },
-      "calibration": {
-        "version": 1,
-        "baselineIoU": 0.3697108249711511,
-        "attainableIoU": 0.4197108249711511,
-        "baselines": {
-          "bbox": 0.11212848773402519,
-          "continent": 0.006845721520808602,
-          "centroid250": 0.3697108249711511,
-          "centroid500": 0.15770883899572144,
-          "centroid1000": 0.06145696183474686,
-          "centroid2000": 0.021663433284469027
-        }
       },
       "evidence": {
         "sourceName": "GBIF occurrence API",

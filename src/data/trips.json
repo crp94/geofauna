@@ -1,0 +1,83 @@
+{
+ "openOcean": [
+  "polar-bear",
+  "blue-whale",
+  "sea-otter",
+  "walrus",
+  "narwhal",
+  "emperor-penguin",
+  "atlantic-puffin",
+  "wandering-albatross",
+  "king-penguin",
+  "leatherback-sea-turtle",
+  "green-sea-turtle",
+  "whale-shark"
+ ],
+ "highCountry": [
+  "wild-yak",
+  "snow-leopard",
+  "axolotl",
+  "ethiopian-wolf",
+  "red-panda",
+  "bearded-vulture",
+  "spectacled-bear",
+  "mountain-gorilla"
+ ],
+ "coldLands": [
+  "musk-ox",
+  "wild-yak",
+  "snow-leopard",
+  "bald-eagle",
+  "western-capercaillie",
+  "snowy-owl",
+  "american-bison",
+  "saiga-antelope"
+ ],
+ "dryLands": [
+  "thorny-devil",
+  "gila-monster",
+  "red-kangaroo",
+  "galapagos-giant-tortoise",
+  "saiga-antelope",
+  "california-condor",
+  "musk-ox",
+  "iberian-lynx"
+ ],
+ "rainforests": [
+  "golden-poison-frog",
+  "bornean-orangutan",
+  "spectacled-bear",
+  "panamanian-golden-frog",
+  "sunda-pangolin",
+  "electric-eel",
+  "hoatzin",
+  "scarlet-macaw"
+ ],
+ "islands": [
+  "kakapo",
+  "kea",
+  "north-island-brown-kiwi",
+  "tuatara",
+  "komodo-dragon",
+  "marine-iguana",
+  "galapagos-giant-tortoise",
+  "ring-tailed-lemur",
+  "aye-aye",
+  "fossa",
+  "panther-chameleon",
+  "tasmanian-devil",
+  "bornean-orangutan"
+ ],
+ "onTheBrink": [
+  "bornean-orangutan",
+  "sunda-pangolin",
+  "california-condor",
+  "kakapo",
+  "galapagos-giant-tortoise",
+  "axolotl",
+  "chinese-giant-salamander",
+  "panamanian-golden-frog",
+  "european-eel",
+  "rusty-patched-bumblebee"
+ ]
+}

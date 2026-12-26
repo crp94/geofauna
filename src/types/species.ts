@@ -1,3 +1,5 @@
+import type { EnvLayerKey, HabitatBand } from "../lib/envGrid";
+
 export type IUCNStatus = "LC" | "NT" | "VU" | "EN" | "CR" | "EW" | "EX";
 
 export type TaxonClass =
@@ -51,26 +53,6 @@ export type SpeciesRange = {
   elevationRange?: string;
   provenance: RangeProvenance;
   evidence?: RangeEvidence;
-  calibration?: ScoreCalibration;
-};
-
-/**
- * Per-species difficulty calibration anchors, computed at build time against
- * closed-form trivial-strategy baselines (see src/lib/calibration.ts). Absent
- * for species not yet migrated onto the GBIF-derived pipeline.
- */
-export type ScoreCalibration = {
-  version: 1;
-  baselineIoU: number; // 0-1 fraction; best trivial-strategy IoU (mid-C target)
-  attainableIoU: number; // 0-1 fraction; truth dilated by one fine-brush halo (S target)
-  baselines: {
-    bbox: number;
-    continent: number;
-    centroid250: number;
-    centroid500: number;
-    centroid1000: number;
-    centroid2000: number;
-  };
 };
 
 /**
@@ -143,6 +125,29 @@ export type Species = {
   inaturalistUrl?: string;
 };
 
+/** What changes just beyond one side of the range: a barrier, a measured layer, or nothing clear. */
+export type EdgeNote = {
+  side: "north" | "east" | "south" | "west";
+  kind: "sea" | "land" | "leavesCoast" | "layer" | "none";
+  layer?: EnvLayerKey;
+  from?: number;
+  to?: number;
+};
+
+/** A species as the game loads it: catalogue entry plus evidence for the surveys and the reveal. */
+export type PlaySpecies = Omit<Species, "populationHistory"> & {
+  habitat: HabitatBand[];
+  /** Cell centres holding openly licensed GBIF records inside the playable extent. */
+  sightings: Array<[lon: number, lat: number]>;
+  edges: EdgeNote[];
+};
+
+/** The light catalogue entry used by lists; carries no range. */
+export type SpeciesSummary = Pick<
+  Species,
+  "id" | "commonName" | "scientificName" | "taxonClass" | "order" | "realm" | "difficulty" | "iucnStatus"
+> & { image: Pick<SpeciesImage, "url" | "alt"> };
+
 export type ScoreResult = {
   score: number; // 0 - 1000
   grade: "S" | "A" | "B" | "C" | "D";
@@ -156,8 +161,10 @@ export type ScoreResult = {
   truePositiveAreaKm2: number;
   falsePositiveAreaKm2: number;
   falseNegativeAreaKm2: number;
-  calibratedIou?: number; // 0 - 100%, present only when calibrationApplied
-  calibrationApplied?: boolean;
+  /** 2 = distance-tolerant scoring over up to three surveys. Absent on results stored before that. */
+  scoringVersion?: 2;
+  /** Accuracy of each survey, 0 - 1000, in the order they were filed. */
+  surveyScores?: number[];
 };
 
 export type GameMode = "daily" | "unlimited";
@@ -182,4 +189,7 @@ export type GameStats = {
   dailyHistory: Record<string, DailyProgress>;
   practiceGames?: number;
   practiceAverageScore?: number;
+  /** Results filed before scoring version 2, kept apart because the numbers are not comparable. */
+  legacy?: { gamesCompleted: number; averageScore: number; gradeCounts: Record<"S" | "A" | "B" | "C" | "D", number> };
+  scoringVersion?: 2;
 };

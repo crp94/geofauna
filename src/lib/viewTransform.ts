@@ -88,27 +88,27 @@ export interface ClampViewOptions {
   maxK?: number;
 }
 
-/** Minimum fraction of the (smaller of sphere-extent/viewport) that must stay on-screen per axis. */
-const MIN_OVERLAP_FRACTION = 0.25;
+/** Empty margin allowed past the globe's edge once zoomed in, as a fraction of the viewport. */
+const EDGE_SLACK = 0.12;
 
+/**
+ * Keeps the globe in its frame along one axis: centred while it fits, and
+ * covering the frame (bar a small margin) once it is larger.
+ */
 function clampAxis(t: number, k: number, a0: number, a1: number, viewport: number): number {
-  const lo = a0 <= a1 ? a0 : a1;
-  const hi = a0 <= a1 ? a1 : a0;
-  const span = (hi - lo) * k;
-  const minOverlap = MIN_OVERLAP_FRACTION * Math.min(span, viewport);
-  // Sphere screen extent is [k*lo + t, k*hi + t]; it must overlap
-  // [0, viewport] by at least `minOverlap`.
-  const lowerBound = minOverlap - k * hi;
-  const upperBound = viewport - minOverlap - k * lo;
-  if (lowerBound > upperBound) return (lowerBound + upperBound) / 2;
-  return Math.min(upperBound, Math.max(lowerBound, t));
+  const lo = Math.min(a0, a1) * k;
+  const hi = Math.max(a0, a1) * k;
+  const span = hi - lo;
+  if (span <= viewport) return (viewport - lo - hi) / 2;
+  const slack = EDGE_SLACK * viewport * Math.min(1, span / viewport - 1);
+  return Math.min(slack - lo, Math.max(viewport - slack - hi, t));
 }
 
 /**
- * Clamps zoom to [minK, maxK] (default [1, 32]) and clamps pan so the
- * projected sphere bounding box (`sphereBounds`, in base coordinates)
- * keeps at least 25% overlap with the viewport in each axis -- the map
- * can never be panned or zoomed entirely off-screen.
+ * Clamps zoom to [minK, maxK] (default [1, 32]) about the viewport centre, then
+ * clamps pan so the globe (`sphereBounds`, in base coordinates) stays in frame.
+ * Prefer `zoomClamped` for gestures: it also keeps the pointer anchored when
+ * the zoom limit is reached.
  */
 export function clampView(
   vt: ViewTransform,
@@ -120,12 +120,48 @@ export function clampView(
   const minK = opts?.minK ?? 1;
   const maxK = opts?.maxK ?? 32;
   const k = Math.min(maxK, Math.max(minK, vt.k));
+  const { tx, ty } = k === vt.k ? vt : zoomAtPoint(vt, k / vt.k, width / 2, height / 2);
   const [x0, y0, x1, y1] = sphereBounds;
   return {
     k,
-    tx: clampAxis(vt.tx, k, x0, x1, width),
-    ty: clampAxis(vt.ty, k, y0, y1, height),
+    tx: clampAxis(tx, k, x0, x1, width),
+    ty: clampAxis(ty, k, y0, y1, height),
   };
+}
+
+export const MIN_ZOOM = 1;
+export const MAX_ZOOM = 32;
+
+/** Zoom about a point without drifting sideways once a zoom limit is reached. */
+export function zoomClamped(
+  vt: ViewTransform,
+  factor: number,
+  cx: number,
+  cy: number,
+  width: number,
+  height: number,
+  sphereBounds: [number, number, number, number]
+): ViewTransform {
+  const k = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, vt.k * factor));
+  return clampView(zoomAtPoint(vt, k / vt.k, cx, cy), width, height, sphereBounds);
+}
+
+/** The view that frames a box given in base coordinates, with some air around it. */
+export function fitBox(
+  box: [number, number, number, number],
+  width: number,
+  height: number,
+  sphereBounds: [number, number, number, number],
+  maxK = 7
+): ViewTransform {
+  const [x0, y0, x1, y1] = box;
+  const k = Math.min(maxK, Math.max(1, 0.72 * Math.min(width / Math.max(1, x1 - x0), height / Math.max(1, y1 - y0))));
+  return clampView(
+    { k, tx: width / 2 - (k * (x0 + x1)) / 2, ty: height / 2 - (k * (y0 + y1)) / 2 },
+    width,
+    height,
+    sphereBounds
+  );
 }
 
 /**

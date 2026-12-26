@@ -1,0 +1,84 @@
+{
+  "source": "WorldTensor",
+  "doi": "10.1038/s41597-026-07913-w",
+  "dataDoi": "10.5281/zenodo.19047618",
+  "license": "CC BY 4.0",
+  "years": [
+    2015,
+    2023
+  ],
+  "layers": [
+    {
+      "key": "temperature",
+      "realm": "land",
+      "variable": "climate/t2m_mean",
+      "units": "°C",
+      "min": -40,
+      "max": 35,
+      "log": false
+    },
+    {
+      "key": "precipitation",
+      "realm": "land",
+      "variable": "climate/tp_sum",
+      "units": "mm/yr",
+      "min": 0,
+      "max": 5000,
+      "log": false
+    },
+    {
+      "key": "elevation",
+      "realm": "land",
+      "variable": "static/topography/elevation_mean",
+      "units": "m",
+      "min": 0,
+      "max": 5400,
+      "log": false
+    },
+    {
+      "key": "vegetation",
+      "realm": "land",
+      "variable": "vegetation/ndvi_mean",
+      "units": "NDVI",
+      "min": 0,
+      "max": 0.9,
+      "log": false
+    },
+    {
+      "key": "footprint",
+      "realm": "land",
+      "variable": "human_systems/human_footprint",
+      "units": "index",
+      "min": 0,
+      "max": 45,
+      "log": false
+    },
+    {
+      "key": "seaTemperature",
+      "realm": "sea",
+      "variable": "climate/sst_mean",
+      "units": "°C",
+      "min": -2,
+      "max": 32,
+      "log": false
+    },
+    {
+      "key": "depth",
+      "realm": "sea",
+      "variable": "static/bathymetry/bathymetry_elevation",
+      "units": "m",
+      "min": 0,
+      "max": 7600,
+      "log": false
+    },
+    {
+      "key": "chlorophyll",
+      "realm": "sea",
+      "variable": "ocean/chl_mean",
+      "units": "mg/m³",
+      "min": 0.01,
+      "max": 30,
+      "log": true
+    }
+  ]
+}

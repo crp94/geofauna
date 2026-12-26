@@ -1,11 +1,9 @@
 import assert from "node:assert/strict";
 import {
-  calibrateIou,
-  isValidCalibration,
   computeAreaWeightedIoU,
   dilateMask,
   areaWeightedCentroid,
-} from "../lib/calibration";
+} from "../lib/maskMath";
 import { evaluatePrediction } from "../lib/scoring";
 import {
   GRID_WIDTH,
@@ -13,7 +11,6 @@ import {
   lonLatToGrid,
   gridToLonLat,
 } from "../lib/maskCompression";
-import { ScoreCalibration } from "../types/species";
 
 // Deterministic seeded LCG (Numerical Recipes constants) — no Math.random,
 // so fuzz failures reproduce exactly across runs.
@@ -22,22 +19,6 @@ function makeLcg(seed: number): () => number {
   return () => {
     state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
     return state / 4294967296;
-  };
-}
-
-function makeCalibration(baselineIoU: number, attainableIoU: number): ScoreCalibration {
-  return {
-    version: 1,
-    baselineIoU,
-    attainableIoU,
-    baselines: {
-      bbox: baselineIoU,
-      continent: baselineIoU,
-      centroid250: baselineIoU,
-      centroid500: baselineIoU,
-      centroid1000: baselineIoU,
-      centroid2000: baselineIoU,
-    },
   };
 }
 
@@ -52,53 +33,6 @@ function countOnes(mask: Uint8Array): number {
   for (let i = 0; i < mask.length; i += 1) count += mask[i];
   return count;
 }
-
-// --- Fixed points for a valid calibration (b=0.2, a=0.7) ---
-const fixedCal = makeCalibration(0.2, 0.7);
-const FIXED_TOL = 1e-9;
-assert.ok(Math.abs(calibrateIou(0, fixedCal) - 0) < FIXED_TOL, "cal(0) must be 0");
-assert.ok(Math.abs(calibrateIou(0.2, fixedCal) - 0.35) < FIXED_TOL, "cal(b) must be 0.35");
-assert.ok(Math.abs(calibrateIou(0.7, fixedCal) - 0.9) < FIXED_TOL, "cal(a) must be 0.90");
-assert.ok(Math.abs(calibrateIou(1, fixedCal) - 1) < FIXED_TOL, "cal(1) must be 1");
-
-// --- Monotonic non-decreasing over [0,1] for 50 fuzzed valid anchor pairs ---
-const rand = makeLcg(20260824);
-for (let trial = 0; trial < 50; trial += 1) {
-  const b = 0.02 + rand() * 0.78; // within [0.02, 0.80]
-  const maxA = 0.98;
-  const a = Math.min(maxA, b + 0.05 + rand() * Math.max(0, maxA - b - 0.05));
-  const fuzzCal = makeCalibration(b, a);
-  assert.ok(isValidCalibration(fuzzCal), `generated fuzz calibration must be valid (b=${b}, a=${a})`);
-
-  let prev = -Infinity;
-  for (let i = 0; i <= 200; i += 1) {
-    const u = i / 200;
-    const v = calibrateIou(u, fuzzCal);
-    assert.ok(
-      v >= prev - 1e-12,
-      `calibrateIou must be non-decreasing at u=${u} for b=${b}, a=${a} (got ${v} after ${prev})`
-    );
-    prev = v;
-  }
-}
-
-// --- Identity fallback when calibration is undefined/invalid ---
-assert.equal(calibrateIou(0.42, undefined), 0.42, "undefined calibration must be identity");
-assert.equal(
-  calibrateIou(0.42, makeCalibration(0.5, 0.4)),
-  0.42,
-  "an inverted anchor pair (b >= a) must be identity"
-);
-assert.equal(
-  calibrateIou(0.42, { ...makeCalibration(0.2, 0.7), version: 2 as unknown as 1 }),
-  0.42,
-  "version !== 1 must be identity"
-);
-assert.equal(
-  calibrateIou(0.42, makeCalibration(NaN, 0.7)),
-  0.42,
-  "a NaN baseline must be identity"
-);
 
 // --- computeAreaWeightedIoU agrees with evaluatePrediction().iou/100 ---
 const iouCases: Array<[Uint8Array, Uint8Array]> = [
@@ -204,4 +138,4 @@ if (antimeridianCentroid) {
   );
 }
 
-console.log("Calibration checks passed.");
+console.log("Mask-math checks passed.");

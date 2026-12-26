@@ -6,21 +6,32 @@ import {
   gridToLonLat,
   haversineDistanceKm,
 } from "./maskCompression";
-import { calibrateIou, isValidCalibration } from "./calibration";
-import { ScoreCalibration, ScoreResult } from "../types/species";
+import { ScoreResult } from "../types/species";
+
+/** Errors closer than this to the true edge count only in proportion to their distance. */
+export const TOLERANCE_KM = 300;
+/** Turns tolerant overlap into points; below 1 so partial finds feel like progress. */
+const SCORE_EXPONENT = 0.7;
+
+export type Grade = ScoreResult["grade"];
+
+export function gradeFor(score: number): Grade {
+  if (score >= 900) return "S";
+  if (score >= 750) return "A";
+  if (score >= 550) return "B";
+  if (score >= 350) return "C";
+  return "D";
+}
 
 /**
- * Evaluates a prediction against the current playable range mask.
- * All overlap metrics are integrated on a sphere using exact 1° cell areas.
- * A bounded, symmetric geodesic proximity measure is reported for feedback and
- * contributes only 15% of the score, so painting a nearby continent cannot
- * substitute for matching the range.
+ * Evaluates a prediction against the playable range mask.
+ *
+ * The score is a distance-tolerant overlap: a wrongly painted or missed cell
+ * costs min(1, distance to the range edge / 300 km) of its area, so a border
+ * drawn 100 km off costs a third of what a wrong region does. One rule for
+ * every species; plain IoU, precision and recall are reported alongside.
  */
-export function evaluatePrediction(
-  predictedMask: Uint8Array,
-  groundTruthMask: Uint8Array,
-  calibration?: ScoreCalibration
-): ScoreResult {
+export function evaluatePrediction(predictedMask: Uint8Array, groundTruthMask: Uint8Array): ScoreResult {
   let tpArea = 0;
   let fpArea = 0;
   let fnArea = 0;
@@ -62,62 +73,14 @@ export function evaluatePrediction(
   const precision = predTotalArea > 0 ? (tpArea / predTotalArea) * 100 : 0;
   const recall = gtTotalArea > 0 ? (tpArea / gtTotalArea) * 100 : 0;
 
-  const proximity = calculateSymmetricProximity(predictedMask, groundTruthMask, fpArea, fnArea);
-
-  // Composite Score (0 - 1000 points)
-  // IoU is the primary signal. Precision and recall discourage both overpainting
-  // and underpainting; proximity gives a deliberately small near-miss allowance.
-  // The weights sum to 1 for a perfect prediction, so 1000 / S is attainable.
-  const calibrationValid = isValidCalibration(calibration);
-  let rawScore = 0;
-  let calibratedIou: number | undefined;
-  let calibrationApplied = false;
-  if (predTotalArea === 0) {
-    rawScore = 0;
-  } else {
-    const iouFraction = iou / 100;
-    const precisionFraction = precision / 100;
-    const recallFraction = recall / 100;
-    // IoU already penalises omission and overreach. Keeping it dominant makes
-    // the score interpretable; the distance term only rewards genuinely close
-    // boundaries and is never enough to raise a zero-overlap guess above D.
-    if (calibrationValid) {
-      // Difficulty-calibrated path: raw IoU is remapped through the
-      // per-species anchors before entering the composite, so the same
-      // grade thresholds mean the same thing for an endemic and a continental
-      // range. Byte-identical to the uncalibrated path when omitted/invalid.
-      const calFraction = calibrateIou(iouFraction, calibration);
-      rawScore = Math.min(
-        1000,
-        Math.max(0, Math.round((0.85 * calFraction + 0.15 * proximity.score / 100) * 1000))
-      );
-      calibratedIou = Math.round(calFraction * 1000) / 10;
-      calibrationApplied = true;
-    } else {
-      rawScore = Math.min(
-        1000,
-        Math.max(0, Math.round((0.85 * iouFraction + 0.15 * proximity.score / 100) * 1000))
-      );
-    }
-  }
-
-  // Determine Letter Grade
-  let grade: "S" | "A" | "B" | "C" | "D" = "D";
-  if (rawScore >= 900) {
-    grade = "S";
-  } else if (rawScore >= 750) {
-    grade = "A";
-  } else if (rawScore >= 550) {
-    grade = "B";
-  } else if (rawScore >= 350) {
-    grade = "C";
-  } else {
-    grade = "D";
-  }
+  const proximity = measureMisses(predictedMask, groundTruthMask, fpArea, fnArea);
+  const denominator = tpArea + proximity.tolerantErrorArea;
+  const tolerantOverlap = predTotalArea > 0 && denominator > 0 ? tpArea / denominator : 0;
+  const rawScore = Math.min(1000, Math.max(0, Math.round(1000 * tolerantOverlap ** SCORE_EXPONENT)));
 
   return {
     score: rawScore,
-    grade,
+    grade: gradeFor(rawScore),
     iou: Math.round(iou * 10) / 10,
     dice: Math.round(dice * 10) / 10,
     precision: Math.round(precision * 10) / 10,
@@ -128,8 +91,7 @@ export function evaluatePrediction(
     truePositiveAreaKm2: Math.round(tpArea),
     falsePositiveAreaKm2: Math.round(fpArea),
     falseNegativeAreaKm2: Math.round(fnArea),
-    calibratedIou,
-    calibrationApplied,
+    scoringVersion: 2,
   };
 }
 
@@ -176,13 +138,13 @@ class MinHeap {
   }
 }
 
-function calculateSymmetricProximity(
+function measureMisses(
   predictedMask: Uint8Array,
   groundTruthMask: Uint8Array,
   fpArea: number,
   fnArea: number
-): { score: number; meanDistanceKm: number } {
-  if (fpArea === 0 && fnArea === 0) return { score: 100, meanDistanceKm: 0 };
+): { score: number; meanDistanceKm: number; tolerantErrorArea: number } {
+  if (fpArea === 0 && fnArea === 0) return { score: 100, meanDistanceKm: 0, tolerantErrorArea: 0 };
   // A one-sided mismatch (fpArea>0 xor fnArea>0) is NOT degenerate: both
   // distance transforms remain well-defined as long as their respective
   // seed mask (groundTruthMask for FP lookups, predictedMask for FN
@@ -196,7 +158,7 @@ function calculateSymmetricProximity(
   const groundTruthEmpty = groundTruthMask.every((v) => v === 0);
   const predictedEmpty = predictedMask.every((v) => v === 0);
   if ((fpArea > 0 && groundTruthEmpty) || (fnArea > 0 && predictedEmpty)) {
-    return { score: 0, meanDistanceKm: MAX_PROXIMITY_DISTANCE_KM };
+    return { score: 0, meanDistanceKm: MAX_PROXIMITY_DISTANCE_KM, tolerantErrorArea: fpArea + fnArea };
   }
 
   const distanceToTruth = distanceTransform(groundTruthMask);
@@ -204,6 +166,7 @@ function calculateSymmetricProximity(
   let weightedCloseness = 0;
   let weightedDistance = 0;
   let mismatchArea = 0;
+  let tolerantErrorArea = 0;
 
   for (let y = 0; y < GRID_HEIGHT; y++) {
     const area = getCellAreaKm2(y);
@@ -220,12 +183,14 @@ function calculateSymmetricProximity(
       weightedDistance += boundedDistance * area;
       weightedCloseness += Math.exp(-boundedDistance / PROXIMITY_DECAY_KM) * area;
       mismatchArea += area;
+      tolerantErrorArea += Math.min(1, distance / TOLERANCE_KM) * area;
     }
   }
 
   return {
     score: mismatchArea > 0 ? (weightedCloseness / mismatchArea) * 100 : 0,
     meanDistanceKm: mismatchArea > 0 ? weightedDistance / mismatchArea : MAX_PROXIMITY_DISTANCE_KM,
+    tolerantErrorArea,
   };
 }
 

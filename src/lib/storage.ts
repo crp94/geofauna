@@ -1,4 +1,6 @@
 import { DailyProgress, GameStats, Language, ScoreResult } from "../types/species";
+import { toLocalDateKey } from "./dailySchedule";
+import type { Survey } from "./survey";
 
 // v2: date keys switched from UTC (toISOString) to local-calendar dates.
 // Bumping the storage key gives every player a clean, consistent reset
@@ -7,32 +9,25 @@ import { DailyProgress, GameStats, Language, ScoreResult } from "../types/specie
 const STATS_KEY = "geofauna_stats_v2";
 const LANG_KEY = "geofauna_lang_v1";
 
-export function getStoredLanguage(): Language {
-  if (typeof window === "undefined") return "en";
-
-  // Check URL search params first (?lang=en | ?lang=es | ?lang=it)
+/** Storage can be full or blocked; the round must go on either way. */
+function write(key: string, value: string): void {
   try {
-    const params = new URLSearchParams(window.location.search);
-    const paramLang = params.get("lang");
-    if (paramLang === "es" || paramLang === "it" || paramLang === "en") {
-      localStorage.setItem(LANG_KEY, paramLang);
-      return paramLang;
-    }
+    localStorage.setItem(key, value);
   } catch {}
+}
 
-  // Check saved localStorage preference
-  const saved = localStorage.getItem(LANG_KEY);
-  if (saved === "es" || saved === "it" || saved === "en") {
-    return saved;
+/** The language the player last chose, or null if they never chose one. */
+export function getStoredLanguage(): Language | null {
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    return saved === "es" || saved === "it" || saved === "en" ? saved : null;
+  } catch {
+    return null;
   }
-
-  // Default to English
-  return "en";
 }
 
 export function setStoredLanguage(lang: Language): void {
-  if (typeof window === "undefined") return;
-  localStorage.setItem(LANG_KEY, lang);
+  write(LANG_KEY, lang);
 }
 
 /** SSR-safe empty stats. Use as the initial React state so the first client
@@ -51,6 +46,25 @@ export function getDefaultStats(): GameStats {
   };
 }
 
+/**
+ * Scoring changed with version 2. Streaks, games played and daily history carry
+ * on; the old average and grades move to `legacy` instead of being mixed with
+ * numbers that mean something else.
+ */
+export function upgradeStats(stats: GameStats): GameStats {
+  if (stats.scoringVersion === 2) return stats;
+  const { averageScore, gradeCounts, gamesCompleted } = stats;
+  return {
+    ...stats,
+    scoringVersion: 2,
+    legacy: gamesCompleted > 0 ? { gamesCompleted, averageScore, gradeCounts } : undefined,
+    averageScore: 0,
+    gradeCounts: getDefaultStats().gradeCounts,
+    practiceGames: undefined,
+    practiceAverageScore: undefined,
+  };
+}
+
 export function getStoredStats(): GameStats {
   const defaultStats = getDefaultStats();
 
@@ -59,20 +73,10 @@ export function getStoredStats(): GameStats {
   try {
     const raw = localStorage.getItem(STATS_KEY);
     if (!raw) return defaultStats;
-    const parsed = JSON.parse(raw);
-    return { ...defaultStats, ...parsed };
+    return upgradeStats({ ...defaultStats, ...JSON.parse(raw) });
   } catch {
     return defaultStats;
   }
-}
-
-/** Local (not UTC) calendar date as "YYYY-MM-DD", so the streak/date math
- * follows the player's own midnight rather than UTC's. */
-function toLocalDateKey(date: Date): string {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
 }
 
 function yesterdayLocalDateKey(from: Date = new Date()): string {
@@ -88,6 +92,11 @@ export function recordGameResult(
   isDaily: boolean = true
 ): GameStats {
   const stats = getStoredStats();
+  // A second tab, or a reload at the wrong moment, must not count a day twice.
+  if (isDaily && stats.dailyHistory[dateKey]?.completed) return stats;
+
+  // Read before the history below changes: a first guide is built from that history.
+  const guide = getFieldGuide();
 
   // Update main counters for ALL completed games (daily AND unlimited)
   stats.gamesPlayed += 1;
@@ -95,8 +104,8 @@ export function recordGameResult(
   stats.gradeCounts[scoreResult.grade] = (stats.gradeCounts[scoreResult.grade] || 0) + 1;
 
   // Recalculate average score
-  const totalScore = stats.averageScore * (stats.gamesCompleted - 1) + scoreResult.score;
-  stats.averageScore = Math.round(totalScore / stats.gamesCompleted);
+  const counted = stats.gamesCompleted - (stats.legacy?.gamesCompleted ?? 0);
+  stats.averageScore = Math.round((stats.averageScore * (counted - 1) + scoreResult.score) / counted);
 
   // Unlimited-mode ("practice") plays get supplementary tracking
   if (!isDaily) {
@@ -133,9 +142,9 @@ export function recordGameResult(
     };
   }
 
-  if (typeof window !== "undefined") {
-    localStorage.setItem(STATS_KEY, JSON.stringify(stats));
-  }
+  write(STATS_KEY, JSON.stringify(stats));
+  addToGuide(guide, speciesId, scoreResult, Date.now());
+  write(GUIDE_KEY, JSON.stringify(guide));
 
   return stats;
 }
@@ -143,4 +152,66 @@ export function recordGameResult(
 export function getDailyProgress(dateKey: string): DailyProgress | null {
   const stats = getStoredStats();
   return stats.dailyHistory[dateKey] || null;
+}
+
+// --- Expedition in progress -------------------------------------------------
+// Filed surveys are kept, so reloading the page cannot win back a survey.
+
+const ROUND_KEY = "geofauna_round_v1";
+
+export interface StoredRound {
+  dateKey: string;
+  speciesId: string;
+  surveys: Survey[];
+  maskRle: string;
+}
+
+export function getStoredRound(dateKey: string, speciesId: string): StoredRound | null {
+  try {
+    const round = JSON.parse(localStorage.getItem(ROUND_KEY) ?? "null") as StoredRound | null;
+    return round && round.dateKey === dateKey && round.speciesId === speciesId && Array.isArray(round.surveys) ? round : null;
+  } catch {
+    return null;
+  }
+}
+
+export function storeRound(round: StoredRound): void {
+  write(ROUND_KEY, JSON.stringify(round));
+}
+
+// --- Field guide --------------------------------------------------------------
+
+const GUIDE_KEY = "geofauna_guide_v1";
+
+export interface GuideEntry {
+  best: number;
+  grade: ScoreResult["grade"];
+  plays: number;
+  firstSeen: number;
+}
+export type FieldGuide = Record<string, GuideEntry>;
+
+/** The player's collection. The first call builds it from the daily history they already have. */
+export function getFieldGuide(): FieldGuide {
+  try {
+    const raw = localStorage.getItem(GUIDE_KEY);
+    if (raw) return JSON.parse(raw) as FieldGuide;
+  } catch {
+    return {};
+  }
+  const guide: FieldGuide = {};
+  for (const day of Object.values(getStoredStats().dailyHistory)) {
+    if (day.completed && day.scoreResult) addToGuide(guide, day.speciesId, day.scoreResult, day.timestamp);
+  }
+  return guide;
+}
+
+function addToGuide(guide: FieldGuide, speciesId: string, result: ScoreResult, when: number): void {
+  const entry = guide[speciesId];
+  guide[speciesId] = {
+    best: Math.max(entry?.best ?? 0, result.score),
+    grade: !entry || result.score > entry.best ? result.grade : entry.grade,
+    plays: (entry?.plays ?? 0) + 1,
+    firstSeen: Math.min(entry?.firstSeen ?? when, when),
+  };
 }
