@@ -84,6 +84,12 @@ function yesterdayLocalDateKey(from: Date = new Date()): string {
   return toLocalDateKey(yesterday);
 }
 
+/** The streak to show: a stored streak has lapsed once a whole day was missed. */
+export function liveStreak(stats: GameStats, now: Date = new Date()): number {
+  const alive = [toLocalDateKey(now), yesterdayLocalDateKey(now)].some((day) => stats.dailyHistory[day]?.completed);
+  return alive ? stats.currentStreak : 0;
+}
+
 export function recordGameResult(
   dateKey: string,
   speciesId: string,

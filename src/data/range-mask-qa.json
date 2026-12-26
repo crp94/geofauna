@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-24T17:42:53.035Z",
+  "generatedAt": "2026-12-26T11:30:03.777Z",
   "totalSpecies": 100,
   "hardFailCount": 0,
-  "warnCount": 21,
-  "waivedCount": 7,
+  "warnCount": 24,
+  "waivedCount": 9,
   "species": {
     "iberian-lynx": {
       "id": "iberian-lynx",
@@ -27,36 +27,46 @@
       "id": "snow-leopard",
       "realm": "Terrestrial",
       "metrics": {
-        "cellCount": 90,
-        "areaKm2": 865624,
-        "componentCount": 9,
-        "evidenceAgreement": 0.7727272727272727,
-        "evidenceCellsInsideMask": 17,
+        "cellCount": 89,
+        "areaKm2": 855558,
+        "componentCount": 8,
+        "evidenceAgreement": 0.7272727272727273,
+        "evidenceCellsInsideMask": 16,
         "evidenceCellsTotal": 22,
-        "previousAreaKm2": 865624,
+        "previousAreaKm2": 855558,
         "areaRatio": 1,
         "realmViolationCells": 0
       },
       "hardFailures": [],
-      "warnings": [],
+      "warnings": [
+        {
+          "metric": "evidence-agreement",
+          "detail": "72.7% of open-license evidence cells (16/22) fall inside the mask (warn floor 75%)."
+        }
+      ],
       "waived": []
     },
     "giant-panda": {
       "id": "giant-panda",
       "realm": "Terrestrial",
       "metrics": {
-        "cellCount": 41,
-        "areaKm2": 442879,
-        "componentCount": 10,
-        "evidenceAgreement": 0.7777777777777778,
-        "evidenceCellsInsideMask": 7,
+        "cellCount": 39,
+        "areaKm2": 425676,
+        "componentCount": 8,
+        "evidenceAgreement": 0.5555555555555556,
+        "evidenceCellsInsideMask": 5,
         "evidenceCellsTotal": 9,
-        "previousAreaKm2": 442879,
+        "previousAreaKm2": 425676,
         "areaRatio": 1,
         "realmViolationCells": 0
       },
       "hardFailures": [],
-      "warnings": [],
+      "warnings": [
+        {
+          "metric": "evidence-agreement",
+          "detail": "55.6% of open-license evidence cells (5/9) fall inside the mask (warn floor 75%)."
+        }
+      ],
       "waived": []
     },
     "jaguar": {
@@ -153,13 +163,13 @@
       "id": "capybara",
       "realm": "Freshwater",
       "metrics": {
-        "cellCount": 583,
-        "areaKm2": 6761460,
-        "componentCount": 13,
-        "evidenceAgreement": 0.9358288770053476,
-        "evidenceCellsInsideMask": 175,
+        "cellCount": 574,
+        "areaKm2": 6664001,
+        "componentCount": 12,
+        "evidenceAgreement": 0.93048128342246,
+        "evidenceCellsInsideMask": 174,
         "evidenceCellsTotal": 187,
-        "previousAreaKm2": 6761460,
+        "previousAreaKm2": 6664001,
         "areaRatio": 1,
         "realmViolationCells": 0
       },
@@ -225,13 +235,13 @@
       "id": "red-panda",
       "realm": "Terrestrial",
       "metrics": {
-        "cellCount": 35,
-        "areaKm2": 381105,
-        "componentCount": 12,
-        "evidenceAgreement": 0.5714285714285714,
-        "evidenceCellsInsideMask": 16,
+        "cellCount": 33,
+        "areaKm2": 362686,
+        "componentCount": 10,
+        "evidenceAgreement": 0.5,
+        "evidenceCellsInsideMask": 14,
         "evidenceCellsTotal": 28,
-        "previousAreaKm2": 381105,
+        "previousAreaKm2": 362686,
         "areaRatio": 1,
         "realmViolationCells": 0
       },
@@ -239,7 +249,7 @@
       "warnings": [
         {
           "metric": "evidence-agreement",
-          "detail": "57.1% of open-license evidence cells (16/28) fall inside the mask (warn floor 75%)."
+          "detail": "50.0% of open-license evidence cells (14/28) fall inside the mask (warn floor 75%)."
         }
       ],
       "waived": []
@@ -284,18 +294,23 @@
       "id": "okapi",
       "realm": "Terrestrial",
       "metrics": {
-        "cellCount": 15,
-        "areaKm2": 176119,
-        "componentCount": 6,
-        "evidenceAgreement": 1,
-        "evidenceCellsInsideMask": 8,
+        "cellCount": 12,
+        "areaKm2": 148225,
+        "componentCount": 3,
+        "evidenceAgreement": 0.625,
+        "evidenceCellsInsideMask": 5,
         "evidenceCellsTotal": 8,
-        "previousAreaKm2": 176119,
+        "previousAreaKm2": 148225,
         "areaRatio": 1,
         "realmViolationCells": 0
       },
       "hardFailures": [],
-      "warnings": [],
+      "warnings": [
+        {
+          "metric": "evidence-agreement",
+          "detail": "62.5% of open-license evidence cells (5/8) fall inside the mask (warn floor 75%)."
+        }
+      ],
       "waived": []
     },
     "ring-tailed-lemur": {
@@ -432,24 +447,25 @@
       "id": "fossa",
       "realm": "Terrestrial",
       "metrics": {
-        "cellCount": 47,
-        "areaKm2": 539928,
-        "componentCount": 3,
-        "evidenceAgreement": 0.6363636363636364,
-        "evidenceCellsInsideMask": 7,
+        "cellCount": 45,
+        "areaKm2": 522165,
+        "componentCount": 1,
+        "evidenceAgreement": 0.45454545454545453,
+        "evidenceCellsInsideMask": 5,
         "evidenceCellsTotal": 11,
-        "previousAreaKm2": 539928,
+        "previousAreaKm2": 522165,
         "areaRatio": 1,
         "realmViolationCells": 0
       },
       "hardFailures": [],
-      "warnings": [
+      "warnings": [],
+      "waived": [
         {
           "metric": "evidence-agreement",
-          "detail": "63.6% of open-license evidence cells (7/11) fall inside the mask (warn floor 75%)."
+          "detail": "Only 45.5% of open-license evidence cells (5/11) fall inside the mask (hard floor 50%).",
+          "reason": "The evidence sample has 11 cells. Four of the six outside the mask are zoo or museum records in Germany and the United States; the other two are isolated cells in Madagascar."
         }
-      ],
-      "waived": []
+      ]
     },
     "sunda-pangolin": {
       "id": "sunda-pangolin",
@@ -655,31 +671,13 @@
       "id": "gray-wolf",
       "realm": "Terrestrial",
       "metrics": {
-        "cellCount": 4879,
-        "areaKm2": 45961879,
-        "componentCount": 52,
-        "evidenceAgreement": 0.9325153374233128,
-        "evidenceCellsInsideMask": 304,
+        "cellCount": 3310,
+        "areaKm2": 28355257,
+        "componentCount": 28,
+        "evidenceAgreement": 0.6748466257668712,
+        "evidenceCellsInsideMask": 220,
         "evidenceCellsTotal": 326,
-        "previousAreaKm2": 45961879,
-        "areaRatio": 1,
-        "realmViolationCells": 0
-      },
-      "hardFailures": [],
-      "warnings": [],
-      "waived": []
-    },
-    "wild-yak": {
-      "id": "wild-yak",
-      "realm": "Terrestrial",
-      "metrics": {
-        "cellCount": 27,
-        "areaKm2": 264101,
-        "componentCount": 8,
-        "evidenceAgreement": 0.6666666666666666,
-        "evidenceCellsInsideMask": 2,
-        "evidenceCellsTotal": 3,
-        "previousAreaKm2": 264101,
+        "previousAreaKm2": 28355257,
         "areaRatio": 1,
         "realmViolationCells": 0
       },
@@ -687,10 +685,34 @@
       "warnings": [
         {
           "metric": "evidence-agreement",
-          "detail": "66.7% of open-license evidence cells (2/3) fall inside the mask (warn floor 75%)."
+          "detail": "67.5% of open-license evidence cells (220/326) fall inside the mask (warn floor 75%)."
         }
       ],
       "waived": []
+    },
+    "wild-yak": {
+      "id": "wild-yak",
+      "realm": "Terrestrial",
+      "metrics": {
+        "cellCount": 24,
+        "areaKm2": 241776,
+        "componentCount": 5,
+        "evidenceAgreement": 0,
+        "evidenceCellsInsideMask": 0,
+        "evidenceCellsTotal": 3,
+        "previousAreaKm2": 241776,
+        "areaRatio": 1,
+        "realmViolationCells": 0
+      },
+      "hardFailures": [],
+      "warnings": [],
+      "waived": [
+        {
+          "metric": "evidence-agreement",
+          "detail": "Only 0.0% of open-license evidence cells (0/3) fall inside the mask (hard floor 50%).",
+          "reason": "The evidence sample has only 3 cells: two are the London and Stockholm records removed here, and the third (88.5E, 31.5N) is a real plateau cell that the pipeline's distance pruning drops."
+        }
+      ]
     },
     "dugong": {
       "id": "dugong",
@@ -1084,13 +1106,13 @@
       "id": "bald-eagle",
       "realm": "Terrestrial",
       "metrics": {
-        "cellCount": 2183,
-        "areaKm2": 17301799,
-        "componentCount": 11,
+        "cellCount": 2175,
+        "areaKm2": 17239891,
+        "componentCount": 10,
         "evidenceAgreement": 0.9859154929577465,
         "evidenceCellsInsideMask": 280,
         "evidenceCellsTotal": 284,
-        "previousAreaKm2": 17301799,
+        "previousAreaKm2": 17239891,
         "areaRatio": 1,
         "realmViolationCells": 0
       },
@@ -1156,13 +1178,13 @@
       "id": "scarlet-macaw",
       "realm": "Terrestrial",
       "metrics": {
-        "cellCount": 582,
-        "areaKm2": 7103739,
-        "componentCount": 5,
+        "cellCount": 577,
+        "areaKm2": 7065428,
+        "componentCount": 4,
         "evidenceAgreement": 0.9672131147540983,
         "evidenceCellsInsideMask": 59,
         "evidenceCellsTotal": 61,
-        "previousAreaKm2": 7103739,
+        "previousAreaKm2": 7065428,
         "areaRatio": 1,
         "realmViolationCells": 0
       },
@@ -1441,13 +1463,13 @@
       "id": "green-anaconda",
       "realm": "Freshwater",
       "metrics": {
-        "cellCount": 171,
-        "areaKm2": 2074024,
-        "componentCount": 10,
-        "evidenceAgreement": 0.6448598130841121,
-        "evidenceCellsInsideMask": 69,
+        "cellCount": 166,
+        "areaKm2": 2019698,
+        "componentCount": 9,
+        "evidenceAgreement": 0.616822429906542,
+        "evidenceCellsInsideMask": 66,
         "evidenceCellsTotal": 107,
-        "previousAreaKm2": 2074024,
+        "previousAreaKm2": 2019698,
         "areaRatio": 1,
         "realmViolationCells": 0
       },
@@ -1455,7 +1477,7 @@
       "warnings": [
         {
           "metric": "evidence-agreement",
-          "detail": "64.5% of open-license evidence cells (69/107) fall inside the mask (warn floor 75%)."
+          "detail": "61.7% of open-license evidence cells (66/107) fall inside the mask (warn floor 75%)."
         }
       ],
       "waived": []
@@ -1464,13 +1486,13 @@
       "id": "panther-chameleon",
       "realm": "Terrestrial",
       "metrics": {
-        "cellCount": 25,
-        "areaKm2": 292138,
-        "componentCount": 2,
-        "evidenceAgreement": 0.625,
-        "evidenceCellsInsideMask": 15,
+        "cellCount": 20,
+        "areaKm2": 237208,
+        "componentCount": 1,
+        "evidenceAgreement": 0.5833333333333334,
+        "evidenceCellsInsideMask": 14,
         "evidenceCellsTotal": 24,
-        "previousAreaKm2": 292138,
+        "previousAreaKm2": 237208,
         "areaRatio": 1,
         "realmViolationCells": 0
       },
@@ -1478,7 +1500,7 @@
       "warnings": [
         {
           "metric": "evidence-agreement",
-          "detail": "62.5% of open-license evidence cells (15/24) fall inside the mask (warn floor 75%)."
+          "detail": "58.3% of open-license evidence cells (14/24) fall inside the mask (warn floor 75%)."
         }
       ],
       "waived": []
@@ -1529,18 +1551,23 @@
       "id": "golden-poison-frog",
       "realm": "Terrestrial",
       "metrics": {
-        "cellCount": 4,
-        "areaKm2": 49094,
-        "componentCount": 3,
-        "evidenceAgreement": 1,
-        "evidenceCellsInsideMask": 3,
+        "cellCount": 3,
+        "areaKm2": 36978,
+        "componentCount": 2,
+        "evidenceAgreement": 0.6666666666666666,
+        "evidenceCellsInsideMask": 2,
         "evidenceCellsTotal": 3,
-        "previousAreaKm2": 49094,
+        "previousAreaKm2": 36978,
         "areaRatio": 1,
         "realmViolationCells": 0
       },
       "hardFailures": [],
-      "warnings": [],
+      "warnings": [
+        {
+          "metric": "evidence-agreement",
+          "detail": "66.7% of open-license evidence cells (2/3) fall inside the mask (warn floor 75%)."
+        }
+      ],
       "waived": []
     },
     "chinese-giant-salamander": {
@@ -1666,13 +1693,13 @@
       "id": "panamanian-golden-frog",
       "realm": "Terrestrial",
       "metrics": {
-        "cellCount": 6,
-        "areaKm2": 71174,
-        "componentCount": 2,
+        "cellCount": 5,
+        "areaKm2": 61108,
+        "componentCount": 1,
         "evidenceAgreement": 1,
         "evidenceCellsInsideMask": 4,
         "evidenceCellsTotal": 4,
-        "previousAreaKm2": 71174,
+        "previousAreaKm2": 61108,
         "areaRatio": 1,
         "realmViolationCells": 0
       },

@@ -139,7 +139,7 @@ export const Header: React.FC<HeaderProps> = ({
               className="flex items-center gap-1.5 rounded-[3px] px-2.5 py-1.5 sm:px-3 text-ink-500 transition-all hover:text-ink-900"
             >
               <BookOpen className="h-3.5 w-3.5" />
-              <span>{getTranslation(lang, "fieldGuide")}</span>
+              <span>{getTranslation(lang, "navGuide")}</span>
             </Link>
           </div>
 

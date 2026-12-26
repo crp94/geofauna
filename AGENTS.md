@@ -6,10 +6,10 @@ GeoFauna is a naturalist-journal-styled daily species-range game (Next.js 14 App
 
 ```
 src/
-  app/                     Next.js routes (page.tsx, archive/, species/[slug]/, about/, api/*)
-  components/              React components (MapCanvas, MapToolbar, SpeciesHero, ConservationCard, modals, ui/)
+  app/                     Next.js routes: (en)/ at the root, [lang]/ for es and it, api/*. Pages are thin; the UI is in views/
+  components/              React components (MapCanvas, MapToolbar, SpeciesCard, EvidenceBoard, ResultPanel, ConservationCard, modals, ui/)
   lib/                     App logic: theme.ts (design tokens), i18n.ts (all UI strings),
-                            scoring.ts, calibration.ts, viewTransform.ts, mapRenderer.ts,
+                            scoring.ts, survey.ts, dailySchedule.ts, envGrid.ts, maskMath.ts, viewTransform.ts, mapRenderer.ts,
                             maskCompression.ts, projection.ts, dailyStats.ts, server/
   data/                    Build output + fetched data: curated-species.json (generated),
                             gbif-density/, gbif-occurrence-evidence.json (generated)
@@ -38,9 +38,11 @@ Range masks are never hand-drawn. They are derived by the pipeline below from GB
 | `data:images` | One-time sharp re-encode of species photography (resize + mozjpeg) |
 | `data:curate` | Assembles `src/data/curated-species.json` from `speciesData/` + derived masks |
 | `data:all` | Runs the full pipeline in order: resolve → fetch → occurrences → masks → qa → curate |
+| `data:play` | Per-species play files (`src/data/species/`), paintable masks, habitat clues, range edges, trips, `public/ranges/*.png`. `-- --no-images` skips the pictures |
+| `data:env` | Rebuilds `public/data/env-grid.bin` from WorldTensor (needs `uv`) |
 | `test:logic` | `verifyGameLogic.ts` — scoring/game-logic assertions |
 | `test:units` | `verifyViewTransform.ts`, `verifyCalibration.ts`, `verifyGridOps.ts`, `verifyDailyStats.ts` |
-| `check` | `data:curate && typecheck && test:logic` — run this before considering any change done |
+| `check` | `data:curate`, `data:play`, `typecheck` and all test scripts — run this before considering any change done |
 
 All tests are plain `tsx` assert-scripts (no test framework) — a failing assertion throws and exits non-zero. When you add pipeline or logic behavior, add or extend a `verify*.ts` script and wire it into `test:units` or `check` rather than inventing a new ad hoc check path.
 
@@ -70,6 +72,7 @@ npm run data:gbif:fetch
 npm run data:gbif:masks
 npm run data:gbif:qa
 npm run data:curate
+npm run data:play
 ```
 
 (Or `npm run data:all` to also refresh the licence-filtered evidence snapshot in the same pass.)
@@ -95,3 +98,11 @@ npm run data:curate
 - Do not add dark-theme classes or styling — GeoFauna is a light "naturalist expedition journal" theme only; there is no dark mode.
 - Do not credit an image without verifying its license on the live Commons page first (see verification steps above) — an unverified or misattributed credit is worse than no image.
 - Do not call playable range masks "IUCN data," "range maps," or "official distributions" anywhere in code, copy, or commit messages — they are occurrence-derived extents. This is a scientific-honesty requirement, not a style preference.
+
+## Daily schedule and saved data
+
+- **Never edit an existing era in `src/lib/dailySchedule.ts`.** New or removed species go in a new era that starts on a future day, so past and current dailies stay the same.
+- A new species also needs its threat headings in `speciesData/threatLabels.ts` (es/it); `data:play` fails without them.
+- Saved stats and rounds are read by `src/lib/storage.ts`. Migrate old shapes there, and never drop a key players already have.
+- Changing the score formula means raising `scoringVersion` and keeping earlier averages apart, as `upgradeStats` does.
+- GBIF keeps zoo, museum and escaped-pet records under the wild species. Look for lone cells on another continent in `public/ranges/` before accepting a mask.

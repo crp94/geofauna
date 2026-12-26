@@ -1,8 +1,9 @@
 capybara (Freshwater)
-cells=583 area=6761460km² components=13
+cells=574 area=6664001km² components=12
 params: yearMin=1970 threshold=2 closingRadius=1
-evidence agreement: 93.6% (175/187 evidence cells inside mask)
-area ratio vs previous shipped mask: 1.00 (previous=6761460km²)
+overrides applied: remove
+evidence agreement: 93.0% (174/187 evidence cells inside mask)
+area ratio vs previous shipped mask: 1.00 (previous=6664001km²)
 realm-consistency violations: 0
 
 Legend: # = mask only, . = evidence only, O = both, (blank) = neither
@@ -20,8 +21,8 @@ Legend: # = mask only, . = evidence only, O = both, (blank) = neither
                                                                                           
                                                                                           
                   .                                                                       
-                        #                                                                 
-                        O                                                                 
+                                                                                          
+                        .                                                                 
                                                                                           
                                                                                           
                                                                                           

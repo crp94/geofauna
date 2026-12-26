@@ -282,7 +282,7 @@
     "inaturalistUrl": "https://www.inaturalist.org/taxa/74831",
     "range": {
       "bounds": [
-        -107.5,
+        66.5,
         26.5,
         105.5,
         51.5
@@ -291,8 +291,8 @@
         360,
         180
       ],
-      "rleMask": "0:14311,1,356,4,720,1,10,1,348,1,10,1,348,2,9,1,350,1,5,4,332,1,26,2,325,9,354,6,354,4,356,4,350,1,4,3,356,4,359,1,22,1,155,1,181,1,15,1,5,3,335,3,14,7,336,4,15,4,339,2,15,2,343,1,14,1,346,1,721,3,360,3,42211",
-      "areaApproxKm2": 865624,
+      "rleMask": "0:14311,1,356,4,720,1,10,1,348,1,10,1,348,2,9,1,350,1,5,4,332,1,26,2,325,9,354,6,354,4,356,4,350,1,4,3,356,4,359,1,22,1,337,1,15,1,5,3,335,3,14,7,336,4,15,4,339,2,15,2,343,1,14,1,346,1,721,3,360,3,42211",
+      "areaApproxKm2": 855558,
       "nativeContinents": [],
       "nativeBiomes": [],
       "provenance": {
@@ -309,7 +309,7 @@
           "usedAllYearsFallback": "true",
           "threshold": 1,
           "closingRadius": 1,
-          "overrides": "none",
+          "overrides": "remove",
           "licenseCc0Pct": "26%",
           "licenseCcByPct": "37%",
           "licenseCcByNcPct": "36%",
@@ -324,7 +324,7 @@
         "retrievedAt": "2026-08-24T15:49:22.184Z",
         "recordCount": 106,
         "occupiedCellCount": 22,
-        "occupiedCellsInsideLearningExtent": 17,
+        "occupiedCellsInsideLearningExtent": 16,
         "licenseSummary": "Only CC0 and CC BY records retained (server-side license=CC0_1_0/CC_BY_4_0 filter); CC BY-NC and unlicensed records excluded.",
         "methodology": "Up to 5 page(s) of 300 API results each (stopping early once a page is not full); filters: server-side open license only, no GBIF geospatial issue, ≤25 km stated uncertainty when supplied, no fossil records, no records marked introduced. Fetched across 1 page(s). This is an evidence footprint, not a range map.",
         "datasets": [
@@ -477,17 +477,17 @@
     "inaturalistUrl": "https://www.inaturalist.org/taxa/41659",
     "range": {
       "bounds": [
-        -97.5,
+        98.5,
         18.5,
         119.5,
-        53.5
+        39.5
       ],
       "gridDimensions": [
         360,
         180
       ],
-      "rleMask": "0:13513,1,4929,1,200,1,1802,4,351,4,356,3,13,1,340,6,357,1,359,1,6,1,1074,1,368,1,354,1,356,7,353,5,355,1,359,1,39314",
-      "areaApproxKm2": 442879,
+      "rleMask": "0:18644,1,1802,4,351,4,356,3,13,1,340,6,357,1,359,1,6,1,1074,1,368,1,354,1,356,7,353,5,355,1,359,1,39314",
+      "areaApproxKm2": 425676,
       "nativeContinents": [],
       "nativeBiomes": [],
       "provenance": {
@@ -504,7 +504,7 @@
           "usedAllYearsFallback": "true",
           "threshold": 1,
           "closingRadius": 1,
-          "overrides": "none",
+          "overrides": "remove",
           "licenseCc0Pct": "36%",
           "licenseCcByPct": "49%",
           "licenseCcByNcPct": "15%",
@@ -519,7 +519,7 @@
         "retrievedAt": "2026-08-24T15:49:22.973Z",
         "recordCount": 24,
         "occupiedCellCount": 9,
-        "occupiedCellsInsideLearningExtent": 7,
+        "occupiedCellsInsideLearningExtent": 5,
         "licenseSummary": "Only CC0 and CC BY records retained (server-side license=CC0_1_0/CC_BY_4_0 filter); CC BY-NC and unlicensed records excluded.",
         "methodology": "Up to 5 page(s) of 300 API results each (stopping early once a page is not full); filters: server-side open license only, no GBIF geospatial issue, ≤25 km stated uncertainty when supplied, no fossil records, no records marked introduced. Fetched across 1 page(s). This is an evidence footprint, not a range map.",
         "datasets": [
@@ -1613,17 +1613,17 @@
     "inaturalistUrl": "https://www.inaturalist.org/taxa/74442",
     "range": {
       "bounds": [
-        -83.5,
+        -78.5,
         -39.5,
         -33.5,
-        31.5
+        12.5
       ],
       "gridDimensions": [
         360,
         180
       ],
-      "rleMask": "0:21337,2,358,2,358,3,358,1,359,1,5408,1,356,4,356,8,351,11,350,10,350,10,6,1,343,8,8,1,3,4,335,6,11,8,335,6,11,2,3,3,335,5,11,2,4,3,335,4,355,3,357,3,26,3,328,3,26,4,327,3,3,1,15,2,5,1,330,8,9,1,5,3,334,8,15,1,337,1,30,4,6,1,318,1,26,1,13,1,345,1,13,2,330,1,13,1,13,1,319,1,7,5,4,4,4,2,12,1,328,6,3,5,4,2,9,3,324,18,15,2,325,11,4,3,7,1,7,1,328,9,4,3,3,1,3,1,5,1,332,7,4,7,3,1,3,1,334,7,3,12,342,3,3,12,342,3,3,12,342,1,5,19,335,1,4,20,335,1,4,19,335,1,3,20,336,1,3,3,3,14,336,1,3,3,3,12,341,4,3,8,346,3,3,7,347,3,3,7,347,13,347,13,345,14,346,13,347,13,347,11,349,10,350,10,349,7,353,8,351,8,354,5,18598",
-      "areaApproxKm2": 6761460,
+      "rleMask": "0:28187,1,356,4,356,8,351,11,350,10,350,10,6,1,343,8,8,1,3,4,335,6,11,8,335,6,11,2,3,3,335,5,11,2,4,3,335,4,355,3,357,3,26,3,328,3,26,4,327,3,3,1,15,2,5,1,330,8,9,1,5,3,334,8,15,1,337,1,30,4,6,1,318,1,26,1,13,1,345,1,13,2,330,1,13,1,13,1,319,1,7,5,4,4,4,2,12,1,328,6,3,5,4,2,9,3,324,18,15,2,325,11,4,3,7,1,7,1,328,9,4,3,3,1,3,1,5,1,332,7,4,7,3,1,3,1,334,7,3,12,342,3,3,12,342,3,3,12,342,1,5,19,335,1,4,20,335,1,4,19,335,1,3,20,336,1,3,3,3,14,336,1,3,3,3,12,341,4,3,8,346,3,3,7,347,3,3,7,347,13,347,13,345,14,346,13,347,13,347,11,349,10,350,10,349,7,353,8,351,8,354,5,18598",
+      "areaApproxKm2": 6664001,
       "nativeContinents": [],
       "nativeBiomes": [],
       "provenance": {
@@ -1640,7 +1640,7 @@
           "usedAllYearsFallback": "false",
           "threshold": 2,
           "closingRadius": 1,
-          "overrides": "none",
+          "overrides": "remove",
           "licenseCc0Pct": "4%",
           "licenseCcByPct": "26%",
           "licenseCcByNcPct": "70%",
@@ -1655,7 +1655,7 @@
         "retrievedAt": "2026-08-24T15:50:40.773Z",
         "recordCount": 1486,
         "occupiedCellCount": 187,
-        "occupiedCellsInsideLearningExtent": 175,
+        "occupiedCellsInsideLearningExtent": 174,
         "licenseSummary": "Only CC0 and CC BY records retained (server-side license=CC0_1_0/CC_BY_4_0 filter); CC BY-NC and unlicensed records excluded.",
         "methodology": "Up to 5 page(s) of 300 API results each (stopping early once a page is not full); filters: server-side open license only, no GBIF geospatial issue, ≤25 km stated uncertainty when supplied, no fossil records, no records marked introduced. Fetched across 5 page(s). This is an evidence footprint, not a range map.",
         "datasets": [
@@ -2358,17 +2358,17 @@
     "inaturalistUrl": "https://www.inaturalist.org/taxa/41653",
     "range": {
       "bounds": [
-        -123.5,
+        76.5,
         19.5,
         104.5,
-        48.5
+        32.5
       ],
       "gridDimensions": [
         360,
         180
       ],
-      "rleMask": "0:15177,1,4335,1,1649,1,335,1,21,2,336,1,14,1,7,1,336,1,3,4,7,2,345,1,3,8,3,1,350,1,370,1,359,1,342,1,355,1,10,1,6,1,341,1,359,1,39702",
-      "areaApproxKm2": 381105,
+      "rleMask": "0:21163,1,335,1,21,2,336,1,14,1,7,1,336,1,3,4,7,2,345,1,3,8,3,1,350,1,370,1,359,1,342,1,355,1,10,1,6,1,341,1,359,1,39702",
+      "areaApproxKm2": 362686,
       "nativeContinents": [],
       "nativeBiomes": [],
       "provenance": {
@@ -2385,7 +2385,7 @@
           "usedAllYearsFallback": "true",
           "threshold": 1,
           "closingRadius": 1,
-          "overrides": "none",
+          "overrides": "remove",
           "licenseCc0Pct": "39%",
           "licenseCcByPct": "39%",
           "licenseCcByNcPct": "22%",
@@ -2400,7 +2400,7 @@
         "retrievedAt": "2026-08-24T15:51:30.304Z",
         "recordCount": 61,
         "occupiedCellCount": 28,
-        "occupiedCellsInsideLearningExtent": 16,
+        "occupiedCellsInsideLearningExtent": 14,
         "licenseSummary": "Only CC0 and CC BY records retained (server-side license=CC0_1_0/CC_BY_4_0 filter); CC BY-NC and unlicensed records excluded.",
         "methodology": "Up to 5 page(s) of 300 API results each (stopping early once a page is not full); filters: server-side open license only, no GBIF geospatial issue, ≤25 km stated uncertainty when supplied, no fossil records, no records marked introduced. Fetched across 1 page(s). This is an evidence footprint, not a range map.",
         "datasets": [
@@ -2951,17 +2951,17 @@
     "inaturalistUrl": "https://www.inaturalist.org/taxa/42155",
     "range": {
       "bounds": [
-        -118.5,
+        16.5,
         -1.5,
         31.5,
-        53.5
+        5.5
       ],
       "gridDimensions": [
         360,
         180
       ],
-      "rleMask": "0:13513,1,5664,1,1403,1,10219,1,360,2,358,4,361,3,358,1,347,1,32202",
-      "areaApproxKm2": 176119,
+      "rleMask": "0:30802,1,360,2,358,4,361,3,358,1,347,1,32202",
+      "areaApproxKm2": 148225,
       "nativeContinents": [],
       "nativeBiomes": [],
       "provenance": {
@@ -2978,7 +2978,7 @@
           "usedAllYearsFallback": "true",
           "threshold": 1,
           "closingRadius": 1,
-          "overrides": "none",
+          "overrides": "remove",
           "licenseCc0Pct": "43%",
           "licenseCcByPct": "34%",
           "licenseCcByNcPct": "23%",
@@ -2993,7 +2993,7 @@
         "retrievedAt": "2026-08-24T15:51:52.012Z",
         "recordCount": 16,
         "occupiedCellCount": 8,
-        "occupiedCellsInsideLearningExtent": 8,
+        "occupiedCellsInsideLearningExtent": 5,
         "licenseSummary": "Only CC0 and CC BY records retained (server-side license=CC0_1_0/CC_BY_4_0 filter); CC BY-NC and unlicensed records excluded.",
         "methodology": "Up to 5 page(s) of 300 API results each (stopping early once a page is not full); filters: server-side open license only, no GBIF geospatial issue, ≤25 km stated uncertainty when supplied, no fossil records, no records marked introduced. Fetched across 1 page(s). This is an evidence footprint, not a range map.",
         "datasets": [
@@ -4338,17 +4338,17 @@
     "inaturalistUrl": "https://www.inaturalist.org/taxa/41578",
     "range": {
       "bounds": [
-        -107.5,
+        42.5,
         -26.5,
         50.5,
-        52.5
+        -11.5
       ],
       "gridDimensions": [
         360,
         180
       ],
-      "rleMask": "0:13867,1,5645,1,17434,2,358,2,358,2,357,1,359,1,358,2,356,6,354,5,354,5,355,5,355,5,355,4,356,4,359,1,23173",
-      "areaApproxKm2": 539928,
+      "rleMask": "0:36948,2,358,2,358,2,357,1,359,1,358,2,356,6,354,5,354,5,355,5,355,5,355,4,356,4,359,1,23173",
+      "areaApproxKm2": 522165,
       "nativeContinents": [],
       "nativeBiomes": [],
       "provenance": {
@@ -4365,7 +4365,7 @@
           "usedAllYearsFallback": "true",
           "threshold": 1,
           "closingRadius": 1,
-          "overrides": "none",
+          "overrides": "remove",
           "licenseCc0Pct": "19%",
           "licenseCcByPct": "43%",
           "licenseCcByNcPct": "38%",
@@ -4380,7 +4380,7 @@
         "retrievedAt": "2026-08-24T15:52:43.521Z",
         "recordCount": 18,
         "occupiedCellCount": 11,
-        "occupiedCellsInsideLearningExtent": 7,
+        "occupiedCellsInsideLearningExtent": 5,
         "licenseSummary": "Only CC0 and CC BY records retained (server-side license=CC0_1_0/CC_BY_4_0 filter); CC BY-NC and unlicensed records excluded.",
         "methodology": "Up to 5 page(s) of 300 API results each (stopping early once a page is not full); filters: server-side open license only, no GBIF geospatial issue, ≤25 km stated uncertainty when supplied, no fossil records, no records marked introduced. Fetched across 1 page(s). This is an evidence footprint, not a range map.",
         "datasets": [
@@ -6937,16 +6937,16 @@
     "range": {
       "bounds": [
         -163.5,
-        -55.5,
-        178.5,
+        10.5,
+        128.5,
         71.5
       ],
       "gridDimensions": [
         360,
         180
       ],
-      "rleMask": "0:6859,1,14,3,342,1,4,5,5,7,5,1,79,3,69,13,168,1,3,18,5,1,10,1,68,1,70,17,165,22,3,2,11,1,68,1,70,16,164,29,11,1,68,1,66,1,3,16,169,24,6,6,4,2,129,20,169,24,8,5,4,1,46,1,80,22,4,4,161,24,9,4,4,1,46,2,76,24,170,2,4,18,9,4,4,5,16,4,22,1,75,13,2,11,32,2,142,18,9,4,4,1,3,1,16,2,99,13,3,11,176,3,3,1,4,8,3,3,4,1,5,1,3,2,16,1,99,14,2,11,173,4,11,13,4,1,5,1,3,2,16,1,99,14,3,10,16,1,154,4,16,9,5,1,4,7,16,2,98,13,5,11,3,2,9,5,173,6,10,7,34,4,81,9,4,21,6,5,5,4,3,1,160,6,8,9,119,3,1,5,4,33,4,4,22,1,142,5,4,1,3,8,22,2,84,1,11,7,5,34,3,5,20,5,140,5,4,1,3,8,5,1,16,8,77,5,8,53,21,5,143,18,5,2,3,1,10,9,21,4,52,5,5,46,4,6,21,7,142,17,5,2,3,1,7,12,25,2,50,7,2,44,8,2,24,8,12,3,127,16,5,2,3,1,6,15,77,50,35,8,14,2,125,49,77,43,4,3,41,2,14,3,125,18,4,2,4,23,5,3,67,42,4,3,41,2,14,4,126,13,8,1,8,19,4,4,64,45,4,3,42,1,14,4,129,10,8,1,8,19,3,6,63,52,57,4,129,10,17,19,3,8,3,1,60,50,55,4,130,13,14,34,60,33,1,4,1,11,189,14,13,7,3,3,5,13,63,32,3,3,1,11,187,16,12,2,3,3,3,3,5,7,5,1,55,19,1,4,1,14,11,8,26,1,160,6,3,6,3,1,9,2,3,3,3,3,5,7,61,14,5,6,2,11,13,7,26,3,158,6,3,5,4,1,7,4,3,20,63,12,6,1,1,7,1,18,4,7,67,1,119,6,7,1,4,2,9,23,64,10,13,23,4,9,21,1,43,2,119,5,7,1,3,4,3,1,4,21,65,10,15,3,1,5,2,11,4,9,16,6,43,2,119,5,7,8,3,1,4,21,65,10,14,3,4,3,2,24,21,1,42,4,119,4,5,39,66,9,9,1,4,2,5,3,2,25,4,5,35,4,13,9,5,2,110,6,3,38,68,6,1,7,3,1,3,1,8,1,3,10,8,9,5,1,35,9,10,7,5,2,111,5,3,12,3,23,68,7,3,1,19,3,7,4,8,9,38,12,10,7,5,1,112,5,3,12,3,21,70,6,4,1,31,2,8,9,20,5,15,10,10,6,6,1,114,18,3,18,72,4,39,2,7,1,3,6,20,5,16,9,13,3,122,38,72,3,39,3,7,1,3,6,5,1,13,7,15,9,13,3,123,36,71,5,34,1,4,3,11,7,19,6,23,1,13,5,121,36,71,4,36,6,11,1,3,5,18,8,21,2,9,8,123,25,4,5,70,3,38,6,11,1,5,3,18,8,21,1,13,5,123,10,3,6,13,2,111,5,39,14,31,3,123,10,3,5,14,2,111,5,39,16,5,1,23,2,125,9,3,5,16,1,1,1,108,5,3,1,11,1,21,5,3,16,10,3,10,2,127,15,16,1,1,2,109,3,1,3,7,6,4,1,15,5,3,11,3,2,12,3,3,2,3,1,1,1,127,1,1,12,18,2,109,1,6,1,6,1,7,1,16,6,3,11,5,2,16,5,1,2,127,2,1,11,14,3,64,1,47,1,36,22,5,1,17,4,2,2,132,9,13,6,109,1,38,22,4,1,6,4,6,3,4,2,132,9,6,5,156,16,8,3,8,1,148,9,6,5,156,16,12,4,3,1,149,9,5,3,12,1,3,3,141,11,15,4,3,1,150,1,3,12,10,2,6,5,137,11,15,8,155,11,11,1,149,10,15,8,14,1,140,11,161,9,14,13,10,2,141,3,1,8,159,8,17,8,14,1,146,7,160,7,17,8,14,2,148,4,160,7,18,7,14,5,147,2,15,2,143,7,18,11,10,2,1,2,149,1,10,1,3,1,145,5,19,1,2,7,10,1,2,3,149,3,7,2,3,1,3,6,62,1,73,5,18,2,3,4,15,3,149,4,1,2,3,2,3,1,72,1,73,5,17,2,6,1,15,2,1,1,150,17,69,1,73,5,17,3,21,5,156,9,70,3,74,2,17,3,21,5,156,9,70,2,75,3,17,2,15,1,7,3,156,7,14,4,148,2,2,4,11,4,163,7,17,1,150,2,1,4,10,4,164,7,17,1,150,7,177,6,172,6,176,3,176,4,176,4,111,3,62,2,178,4,111,3,62,2,177,4,112,3,63,1,177,4,112,5,239,4,35,4,73,3,240,5,37,3,73,2,242,4,36,3,73,2,242,4,36,5,71,2,68,2,174,2,40,2,141,4,171,4,5,1,32,1,149,6,162,3,6,2,31,1,154,1,162,3,6,1,210,1,139,3,207,3,1,1,4,2,139,3,5,1,199,7,4,3,139,8,198,8,4,3,140,1,10,1,189,11,5,4,146,1,3,1,188,14,3,5,145,5,14,1,172,15,3,5,145,6,13,1,171,24,144,1,3,1,14,5,5,2,163,23,143,1,3,1,17,8,169,19,141,2,3,1,17,8,156,5,8,20,140,2,3,2,16,7,155,9,6,21,139,6,16,7,71,1,83,12,3,23,138,1,4,1,16,5,72,2,83,12,3,24,137,1,4,1,16,1,76,2,86,37,136,1,4,1,4,1,5,2,4,1,75,1,88,38,135,2,3,6,6,1,3,1,76,1,88,38,135,1,6,4,6,1,3,1,80,2,82,5,3,31,134,2,6,5,5,1,3,1,80,2,82,5,3,31,134,2,6,14,80,2,83,5,3,31,134,2,5,6,6,1,82,1,84,39,134,2,5,6,6,1,81,1,85,39,134,7,5,1,77,2,95,10,9,19,135,2,10,1,77,9,88,8,13,16,135,3,10,7,71,2,95,4,18,15,135,2,208,14,135,3,14,1,196,11,23,2,110,3,212,9,24,4,108,3,214,5,26,4,108,3,244,5,108,3,216,1,1,1,25,4,109,3,216,4,24,2,110,3,219,1,23,2,114,1,241,4,114,1,240,4,115,2,239,3,116,2,238,3,2278,3,360,2,12847",
-      "areaApproxKm2": 45961879,
+      "rleMask": "0:6859,1,14,3,342,1,4,5,5,7,5,1,79,3,69,13,168,1,3,18,5,1,10,1,68,1,70,17,165,22,3,2,11,1,68,1,70,16,164,29,11,1,68,1,66,1,3,16,169,24,6,6,4,2,129,20,169,24,8,5,4,1,46,1,80,22,4,4,161,24,9,4,4,1,46,2,76,24,170,2,4,18,9,4,4,5,16,4,22,1,75,13,2,11,32,2,142,18,9,4,4,1,3,1,16,2,99,13,3,11,176,3,3,1,4,8,3,3,4,1,5,1,3,2,16,1,99,14,2,11,173,4,11,13,4,1,5,1,3,2,16,1,99,14,3,10,16,1,154,4,16,9,5,1,4,7,16,2,98,13,5,11,3,2,9,5,173,6,10,7,34,4,81,9,4,21,6,5,5,4,3,1,160,6,8,9,119,3,1,5,4,33,4,4,22,1,142,5,4,1,3,8,22,2,96,7,5,34,3,5,20,5,140,5,4,1,3,8,5,1,16,8,90,53,21,5,143,18,5,2,3,1,10,9,21,4,62,46,4,6,21,7,142,17,5,2,3,1,7,12,25,2,59,44,8,2,24,8,12,3,127,16,5,2,3,1,6,15,83,44,35,8,14,2,125,49,83,37,4,3,41,2,14,3,125,18,4,2,4,23,5,3,72,37,4,3,41,2,14,4,126,13,8,1,8,19,4,4,64,45,4,3,42,1,14,4,129,10,8,1,8,19,3,6,63,52,57,4,129,10,17,19,3,8,3,1,60,50,55,4,130,13,14,34,60,33,1,4,1,11,189,14,13,7,3,3,5,13,63,32,3,3,1,11,187,16,12,2,3,3,3,3,5,7,5,1,55,19,1,4,1,14,11,8,26,1,160,6,3,6,3,1,9,2,3,3,3,3,5,7,61,14,5,6,2,11,13,7,26,3,158,6,3,5,4,1,7,4,3,20,63,12,6,1,1,7,1,18,4,7,67,1,119,6,7,1,4,2,9,23,64,10,13,23,4,9,21,1,43,2,119,5,7,1,3,4,3,1,4,21,65,10,15,3,1,5,2,11,4,9,16,6,43,2,119,5,7,8,3,1,4,21,65,10,14,3,4,3,2,24,21,1,42,4,119,4,5,39,66,9,9,1,4,2,5,3,2,25,4,5,35,4,13,9,5,2,110,6,3,38,68,6,1,7,3,1,3,1,8,1,3,10,8,9,5,1,35,9,10,7,5,2,111,5,3,12,3,23,108,4,8,9,38,12,10,7,5,1,112,5,3,12,3,21,112,2,8,9,20,5,15,10,10,6,6,1,114,18,3,18,115,2,7,1,3,6,20,5,16,9,13,3,122,38,114,3,7,1,3,6,5,1,13,7,15,9,13,3,123,36,115,3,11,7,19,6,23,1,13,5,121,36,114,3,11,1,3,5,18,8,21,2,9,8,123,25,4,5,114,3,11,1,5,3,18,8,21,1,13,5,123,10,3,6,13,2,114,2,39,14,31,3,123,10,3,5,14,2,114,2,39,16,5,1,23,2,125,9,3,5,130,2,3,1,11,1,21,5,3,16,10,3,10,2,127,15,130,2,1,3,7,6,4,1,15,5,3,11,3,2,12,3,3,2,3,1,1,1,127,1,1,12,136,1,6,1,7,1,16,6,3,11,158,2,1,11,166,22,163,9,167,21,163,9,6,5,156,16,168,9,6,5,156,16,169,9,5,3,160,11,173,1,3,12,160,11,178,11,161,10,350,9,351,8,353,7,353,7,353,7,354,5,36460",
+      "areaApproxKm2": 28355257,
       "nativeContinents": [],
       "nativeBiomes": [],
       "provenance": {
@@ -6963,7 +6963,7 @@
           "usedAllYearsFallback": "false",
           "threshold": 2,
           "closingRadius": 1,
-          "overrides": "none",
+          "overrides": "remove,clampTo",
           "licenseCc0Pct": "7%",
           "licenseCcByPct": "65%",
           "licenseCcByNcPct": "28%",
@@ -6978,7 +6978,7 @@
         "retrievedAt": "2026-08-24T15:54:50.992Z",
         "recordCount": 1310,
         "occupiedCellCount": 326,
-        "occupiedCellsInsideLearningExtent": 304,
+        "occupiedCellsInsideLearningExtent": 220,
         "licenseSummary": "Only CC0 and CC BY records retained (server-side license=CC0_1_0/CC_BY_4_0 filter); CC BY-NC and unlicensed records excluded.",
         "methodology": "Up to 5 page(s) of 300 API results each (stopping early once a page is not full); filters: server-side open license only, no GBIF geospatial issue, ≤25 km stated uncertainty when supplied, no fossil records, no records marked introduced. Fetched across 5 page(s). This is an evidence footprint, not a range map.",
         "datasets": [
@@ -7200,17 +7200,17 @@
     "inaturalistUrl": "https://www.inaturalist.org/taxa/890122",
     "range": {
       "bounds": [
-        1.5,
+        76.5,
         31.5,
         98.5,
-        60.5
+        39.5
       ],
       "gridDimensions": [
         360,
         180
       ],
-      "rleMask": "0:10998,1,2863,1,1529,1,3244,1,352,1,359,4,347,1,6,9,340,1,4,1,10,4,359,1,350,1,44012",
-      "areaApproxKm2": 264101,
+      "rleMask": "0:18637,1,352,1,359,4,347,1,6,9,340,1,4,1,10,4,359,1,350,1,44012",
+      "areaApproxKm2": 241776,
       "nativeContinents": [],
       "nativeBiomes": [],
       "provenance": {
@@ -7227,7 +7227,7 @@
           "usedAllYearsFallback": "true",
           "threshold": 1,
           "closingRadius": 1,
-          "overrides": "none",
+          "overrides": "remove",
           "licenseCc0Pct": "6%",
           "licenseCcByPct": "45%",
           "licenseCcByNcPct": "48%",
@@ -7242,7 +7242,7 @@
         "retrievedAt": "2026-08-24T15:58:08.140Z",
         "recordCount": 4,
         "occupiedCellCount": 3,
-        "occupiedCellsInsideLearningExtent": 2,
+        "occupiedCellsInsideLearningExtent": 0,
         "licenseSummary": "Only CC0 and CC BY records retained (server-side license=CC0_1_0/CC_BY_4_0 filter); CC BY-NC and unlicensed records excluded.",
         "methodology": "Up to 5 page(s) of 300 API results each (stopping early once a page is not full); filters: server-side open license only, no GBIF geospatial issue, ≤25 km stated uncertainty when supplied, no fossil records, no records marked introduced. Fetched across 1 page(s). This is an evidence footprint, not a range map.",
         "datasets": [
@@ -10999,15 +10999,15 @@
       "bounds": [
         -167.5,
         19.5,
-        6.5,
+        -51.5,
         72.5
       ],
       "gridDimensions": [
         360,
         180
       ],
-      "rleMask": "0:6503,1,365,8,352,18,3,5,19,1,302,2,10,18,4,7,318,10,3,18,4,7,6,1,14,1,296,30,5,6,3,1,314,31,5,6,4,2,20,2,288,33,4,2,4,1,5,1,5,2,11,3,291,31,4,2,4,1,5,3,3,2,5,2,297,38,4,2,4,8,3,4,10,2,285,61,303,57,3,4,296,14,6,25,3,9,3,8,292,9,15,21,3,21,24,2,268,7,18,17,3,23,23,1,266,5,1,2,19,47,19,1,5,1,257,6,25,51,14,1,262,2,29,52,2,2,5,8,291,3,1,48,2,14,5,4,285,1,1,49,2,13,5,5,60,1,227,62,5,6,57,4,225,70,1,3,57,3,227,66,3,6,287,62,4,8,287,61,4,8,287,65,4,4,288,65,294,63,297,56,2,3,299,55,305,56,304,53,308,50,310,49,312,48,313,47,313,47,314,45,317,41,320,39,322,2,3,32,323,1,5,30,330,5,4,13,3,6,329,5,5,6,12,3,332,1,6,4,14,3,326,3,11,3,14,3,327,2,29,2,327,2,6,1,359,1,359,1,359,1,360,1,39883",
-      "areaApproxKm2": 17301799,
+      "rleMask": "0:6503,1,365,8,352,18,3,5,19,1,302,2,10,18,4,7,318,10,3,18,4,7,6,1,14,1,296,30,5,6,3,1,314,31,5,6,4,2,20,2,288,33,4,2,4,1,5,1,5,2,11,3,291,31,4,2,4,1,5,3,3,2,5,2,297,38,4,2,4,8,3,4,10,2,285,61,303,57,3,4,296,14,6,25,3,9,3,8,292,9,15,21,3,21,24,2,268,7,18,17,3,23,23,1,266,5,1,2,19,47,19,1,5,1,257,6,25,51,14,1,262,2,29,52,2,2,5,8,291,3,1,48,2,14,5,4,285,1,1,49,2,13,5,5,288,62,5,6,286,70,1,3,287,66,3,6,287,62,4,8,287,61,4,8,287,65,4,4,288,65,294,63,297,56,2,3,299,55,305,56,304,53,308,50,310,49,312,48,313,47,313,47,314,45,317,41,320,39,322,2,3,32,323,1,5,30,330,5,4,13,3,6,329,5,5,6,12,3,332,1,6,4,14,3,326,3,11,3,14,3,327,2,29,2,327,2,6,1,359,1,359,1,359,1,360,1,39883",
+      "areaApproxKm2": 17239891,
       "nativeContinents": [],
       "nativeBiomes": [],
       "provenance": {
@@ -11024,7 +11024,7 @@
           "usedAllYearsFallback": "false",
           "threshold": 5,
           "closingRadius": 1,
-          "overrides": "none",
+          "overrides": "remove",
           "licenseCc0Pct": "1%",
           "licenseCcByPct": "97%",
           "licenseCcByNcPct": "2%",
@@ -11676,15 +11676,15 @@
       "bounds": [
         -96.5,
         -18.5,
-        6.5,
-        53.5
+        -45.5,
+        21.5
       ],
       "gridDimensions": [
         360,
         180
       ],
-      "rleMask": "0:13504,2,358,2,358,1,10707,1,711,2,5,1,355,5,355,5,355,9,353,7,356,4,358,2,358,2,9,2,347,3,7,3,4,8,335,4,1,8,3,9,337,23,339,2,3,16,344,19,341,11,4,10,335,10,5,11,334,10,5,11,334,10,5,4,3,4,334,10,5,4,5,2,334,10,5,4,5,3,332,20,5,4,330,23,3,5,328,33,328,33,327,12,4,16,330,4,5,1,4,16,330,4,5,1,4,15,331,4,5,13,4,3,332,21,4,3,332,21,4,1,334,22,340,20,341,13,4,2,341,6,4,3,4,1,346,2,5,2,4,1,359,1,358,1,352,1,26163",
-      "areaApproxKm2": 7103739,
+      "rleMask": "0:24932,1,711,2,5,1,355,5,355,5,355,9,353,7,356,4,358,2,358,2,9,2,347,3,7,3,4,8,335,4,1,8,3,9,337,23,339,2,3,16,344,19,341,11,4,10,335,10,5,11,334,10,5,11,334,10,5,4,3,4,334,10,5,4,5,2,334,10,5,4,5,3,332,20,5,4,330,23,3,5,328,33,328,33,327,12,4,16,330,4,5,1,4,16,330,4,5,1,4,15,331,4,5,13,4,3,332,21,4,3,332,21,4,1,334,22,340,20,341,13,4,2,341,6,4,3,4,1,346,2,5,2,4,1,359,1,358,1,352,1,26163",
+      "areaApproxKm2": 7065428,
       "nativeContinents": [],
       "nativeBiomes": [],
       "provenance": {
@@ -11701,7 +11701,7 @@
           "usedAllYearsFallback": "false",
           "threshold": 3,
           "closingRadius": 1,
-          "overrides": "none",
+          "overrides": "remove",
           "licenseCc0Pct": "0%",
           "licenseCcByPct": "94%",
           "licenseCcByNcPct": "6%",
@@ -14633,17 +14633,17 @@
     "gbifUrl": "https://www.gbif.org/species/5225712",
     "range": {
       "bounds": [
-        -83.5,
+        -79.5,
         -23.5,
         -36.5,
-        30.5
+        10.5
       ],
       "gridDimensions": [
         360,
         180
       ],
-      "rleMask": "0:21697,1,359,3,357,1,6492,1,358,5,354,6,354,6,6,3,344,6,7,8,338,7,7,8,338,7,7,8,338,2,11,1,6,2,336,1,14,1,343,2,14,1,342,3,14,1,341,7,11,5,341,3,11,2,344,7,3,1,3,2,344,5,354,2,370,2,358,1,353,1,5,1,353,1,4,1,5,4,345,4,356,2,356,4,29,2,1789,1,354,1,3,1,350,6,3,1,351,9,351,9,353,2,24353",
-      "areaApproxKm2": 2074024,
+      "rleMask": "0:28910,1,358,5,354,6,354,6,6,3,344,6,7,8,338,7,7,8,338,7,7,8,338,2,11,1,6,2,336,1,14,1,343,2,14,1,342,3,14,1,341,7,11,5,341,3,11,2,344,7,3,1,3,2,344,5,354,2,370,2,358,1,353,1,5,1,353,1,4,1,5,4,345,4,356,2,356,4,29,2,1789,1,354,1,3,1,350,6,3,1,351,9,351,9,353,2,24353",
+      "areaApproxKm2": 2019698,
       "nativeContinents": [],
       "nativeBiomes": [],
       "provenance": {
@@ -14660,7 +14660,7 @@
           "usedAllYearsFallback": "false",
           "threshold": 2,
           "closingRadius": 1,
-          "overrides": "none",
+          "overrides": "remove",
           "licenseCc0Pct": "20%",
           "licenseCcByPct": "20%",
           "licenseCcByNcPct": "60%",
@@ -14675,7 +14675,7 @@
         "retrievedAt": "2026-08-24T17:25:28.756Z",
         "recordCount": 312,
         "occupiedCellCount": 107,
-        "occupiedCellsInsideLearningExtent": 69,
+        "occupiedCellsInsideLearningExtent": 66,
         "licenseSummary": "Only CC0 and CC BY records retained (server-side license=CC0_1_0/CC_BY_4_0 filter); CC BY-NC and unlicensed records excluded.",
         "methodology": "Up to 5 page(s) of 300 API results each (stopping early once a page is not full); filters: server-side open license only, no GBIF geospatial issue, ≤25 km stated uncertainty when supplied, no fossil records, no records marked introduced. Fetched across 2 page(s). This is an evidence footprint, not a range map.",
         "datasets": [
@@ -15037,17 +15037,17 @@
     "gbifUrl": "https://www.gbif.org/species/5221988",
     "range": {
       "bounds": [
-        -83.5,
+        45.5,
         -22.5,
         51.5,
-        29.5
+        -11.5
       ],
       "gridDimensions": [
         360,
         180
       ],
-      "rleMask": "0:22058,1,358,2,359,2,14168,2,358,3,356,4,358,2,358,1,359,1,356,4,357,1,359,1,359,1,24612",
-      "areaApproxKm2": 292138,
+      "rleMask": "0:36948,2,358,3,356,4,358,2,358,1,359,1,356,4,357,1,359,1,359,1,24612",
+      "areaApproxKm2": 237208,
       "nativeContinents": [],
       "nativeBiomes": [],
       "provenance": {
@@ -15064,7 +15064,7 @@
           "usedAllYearsFallback": "false",
           "threshold": 2,
           "closingRadius": 1,
-          "overrides": "none",
+          "overrides": "remove",
           "licenseCc0Pct": "12%",
           "licenseCcByPct": "44%",
           "licenseCcByNcPct": "44%",
@@ -15079,7 +15079,7 @@
         "retrievedAt": "2026-08-24T17:25:33.171Z",
         "recordCount": 874,
         "occupiedCellCount": 24,
-        "occupiedCellsInsideLearningExtent": 15,
+        "occupiedCellsInsideLearningExtent": 14,
         "licenseSummary": "Only CC0 and CC BY records retained (server-side license=CC0_1_0/CC_BY_4_0 filter); CC BY-NC and unlicensed records excluded.",
         "methodology": "Up to 5 page(s) of 300 API results each (stopping early once a page is not full); filters: server-side open license only, no GBIF geospatial issue, ≤25 km stated uncertainty when supplied, no fossil records, no records marked introduced. Fetched across 3 page(s). This is an evidence footprint, not a range map.",
         "datasets": [
@@ -15875,16 +15875,16 @@
     "range": {
       "bounds": [
         -78.5,
-        -12.5,
-        -53.5,
+        1.5,
+        -74.5,
         7.5
       ],
       "gridDimensions": [
         360,
         180
       ],
-      "rleMask": "0:29984,1,1077,1,359,1,5062,1,28314",
-      "areaApproxKm2": 49094,
+      "rleMask": "0:29984,1,1077,1,359,1,33377",
+      "areaApproxKm2": 36978,
       "nativeContinents": [],
       "nativeBiomes": [],
       "provenance": {
@@ -15901,7 +15901,7 @@
           "usedAllYearsFallback": "true",
           "threshold": 1,
           "closingRadius": 1,
-          "overrides": "none",
+          "overrides": "remove",
           "licenseCc0Pct": "77%",
           "licenseCcByPct": "12%",
           "licenseCcByNcPct": "11%",
@@ -15916,7 +15916,7 @@
         "retrievedAt": "2026-08-24T15:58:00.641Z",
         "recordCount": 299,
         "occupiedCellCount": 3,
-        "occupiedCellsInsideLearningExtent": 3,
+        "occupiedCellsInsideLearningExtent": 2,
         "licenseSummary": "Only CC0 and CC BY records retained (server-side license=CC0_1_0/CC_BY_4_0 filter); CC BY-NC and unlicensed records excluded.",
         "methodology": "Up to 5 page(s) of 300 API results each (stopping early once a page is not full); filters: server-side open license only, no GBIF geospatial issue, ≤25 km stated uncertainty when supplied, no fossil records, no records marked introduced. Fetched across 1 page(s). This is an evidence footprint, not a range map.",
         "datasets": [
@@ -17232,17 +17232,17 @@
     "gbifUrl": "https://www.gbif.org/species/5216695",
     "range": {
       "bounds": [
-        -107.5,
+        -83.5,
         7.5,
         -78.5,
-        36.5
+        10.5
       ],
       "gridDimensions": [
         360,
         180
       ],
-      "rleMask": "0:19513,1,9386,1,356,4,35539",
-      "areaApproxKm2": 71174,
+      "rleMask": "0:28900,1,356,4,35539",
+      "areaApproxKm2": 61108,
       "nativeContinents": [],
       "nativeBiomes": [],
       "provenance": {
@@ -17259,7 +17259,7 @@
           "usedAllYearsFallback": "true",
           "threshold": 1,
           "closingRadius": 1,
-          "overrides": "none",
+          "overrides": "remove",
           "licenseCc0Pct": "64%",
           "licenseCcByPct": "26%",
           "licenseCcByNcPct": "10%",

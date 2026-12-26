@@ -44,6 +44,8 @@ const coastline = new Uint8Array(TOTAL_CELLS);
     for (let i = 1; i < line.length; i++) {
       const [lon0, lat0] = line[i - 1];
       const [lon1, lat1] = line[i];
+      // A segment that crosses 180° would otherwise be drawn the long way round the world.
+      if (Math.abs(lon1 - lon0) > 180) continue;
       const steps = Math.max(1, Math.ceil(Math.max(Math.abs(lon1 - lon0), Math.abs(lat1 - lat0)) / 0.2));
       for (let s = 0; s <= steps; s++) {
         const [x, y] = lonLatToGrid(lon0 + ((lon1 - lon0) * s) / steps, lat0 + ((lat1 - lat0) * s) / steps);

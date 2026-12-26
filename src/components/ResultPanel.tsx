@@ -173,12 +173,18 @@ export function ResultPanel(props: ResultPanelProps) {
 }
 
 export function EdgeList({ edges, lang }: { edges: EdgeNote[]; lang: Language }) {
+  // Sides that say the same thing share a row; "no clear change" goes last.
+  const rows = new Map<string, string[]>();
+  for (const note of [...edges].sort((a, b) => Number(a.kind === "none") - Number(b.kind === "none"))) {
+    const text = edgeText(note, lang);
+    rows.set(text, [...(rows.get(text) ?? []), sideName(note.side, lang)]);
+  }
   return (
     <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
-      {edges.map((note) => (
-        <React.Fragment key={note.side}>
-          <dt className="font-semibold text-ink-900">{sideName(note.side, lang)}</dt>
-          <dd className="text-ink-700">{edgeText(note, lang)}</dd>
+      {Array.from(rows).map(([text, sides]) => (
+        <React.Fragment key={text}>
+          <dt className="max-w-36 font-semibold text-ink-900">{sides.join(", ")}</dt>
+          <dd className="text-ink-700">{text}</dd>
         </React.Fragment>
       ))}
     </dl>

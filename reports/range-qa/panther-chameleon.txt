@@ -1,10 +1,11 @@
 panther-chameleon (Terrestrial)
-cells=25 area=292138km² components=2
+cells=20 area=237208km² components=1
 params: yearMin=1970 threshold=2 closingRadius=1
-evidence agreement: 62.5% (15/24 evidence cells inside mask)
-area ratio vs previous shipped mask: 1.00 (previous=292138km²)
+overrides applied: remove
+evidence agreement: 58.3% (14/24 evidence cells inside mask)
+area ratio vs previous shipped mask: 1.00 (previous=237208km²)
 realm-consistency violations: 0
-WARNINGS: evidence-agreement: 62.5% of open-license evidence cells (15/24) fall inside the mask (warn floor 75%).
+WARNINGS: evidence-agreement: 58.3% of open-license evidence cells (14/24) fall inside the mask (warn floor 75%).
 
 Legend: # = mask only, . = evidence only, O = both, (blank) = neither
                                                                                           
@@ -22,7 +23,7 @@ Legend: # = mask only, . = evidence only, O = both, (blank) = neither
                                                                                           
                                                                                           
                                                                                           
-                        O                                                                 
+                        .                                                                 
                                                                                           
                                                                                           
                                                                                           

@@ -72,6 +72,9 @@ const coastMask = decodeRle(habitatMasks.coast);
 const seaMask = decodeRle(habitatMasks.sea);
 const paintableFor = (realm: HabitatRealm) => (realm === "Marine" ? seaMask : realm === "Coastal" ? coastMask : landMask);
 
+const coordinates = ({ lat, lon }: { lat: number; lon: number }) =>
+  `${Math.abs(lat)}°${lat >= 0 ? "N" : "S"} ${Math.abs(lon)}°${lon >= 0 ? "E" : "W"}`;
+
 /** Module-scope so the "used zoom at least once" analytics event fires only
  * once per browser session/page-load, not once per MapCanvas mount (e.g.
  * switching species in unlimited mode remounts state but not the module). */
@@ -188,7 +191,7 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
 
       if (truth && heat) {
         renderHeatLayer(paintCtx, heat.plane, heat.span, geometry, envRamp, bounds, dpr, view.k);
-        renderOutline(paintCtx, truth, geometry, ink[900], bounds, dpr, view.k);
+        renderOutline(paintCtx, truth, geometry, ink[900], paper.raised, bounds, dpr, view.k);
       } else if (truth) {
         renderRevealLayer(paintCtx, userMask, truth, geometry, palette, bounds, dpr, view.k);
       } else {
@@ -971,8 +974,7 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
       {hoverInfo && (
         <div className="absolute bottom-3 left-3 z-10 flex max-w-[calc(100%-5rem)] items-center gap-2 whitespace-nowrap rounded-md bg-paper-raised/90 border border-rule px-2.5 py-1 text-[12px] font-mono text-ink-500 backdrop-blur-sm pointer-events-none overflow-hidden">
           <span>
-            {hoverInfo.lat >= 0 ? `${hoverInfo.lat}°N` : `${Math.abs(hoverInfo.lat)}°S`},{" "}
-            {hoverInfo.lon >= 0 ? `${hoverInfo.lon}°E` : `${Math.abs(hoverInfo.lon)}°W`}
+            {coordinates(hoverInfo)}
           </span>
           <span className="text-rule-strong">·</span>
           <span className="truncate font-sans font-medium text-ink-700">{hoverInfo.status}</span>
@@ -981,12 +983,12 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
 
       {/* Announces keyboard cursor moves */}
       <div aria-live="polite" className="sr-only">
-        {hoverInfo ? `${hoverInfo.lat}, ${hoverInfo.lon}: ${hoverInfo.status}` : ""}
+        {hoverInfo ? `${coordinates(hoverInfo)}: ${hoverInfo.status}` : ""}
       </div>
 
-      {/* Zoom chrome: compact 40x40 button cluster pinned bottom-right,
-          inside the map card, clearing the bottom-row chips above (bottom-16). */}
-      <div className="absolute bottom-3 right-3 z-10 flex flex-col items-center gap-1">
+      {/* Zoom chrome: a row in the map's bottom margin on phones,
+          a column on wider screens. */}
+      <div className="absolute bottom-1.5 right-1.5 z-10 flex flex-row items-center gap-1 sm:bottom-3 sm:right-3 sm:flex-col">
         {viewK > 1.01 && (
           <span className="rounded-md border border-rule bg-paper-raised/95 px-2 py-1 text-[12px] font-mono text-ink-700 shadow-paper">
             {(Math.round(viewK * 10) / 10).toFixed(1)}×

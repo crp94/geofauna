@@ -289,6 +289,8 @@ export function renderOutline(
   mask: Uint8Array,
   geometry: CellGeometry,
   color: string,
+  /** Drawn wider underneath, so the line shows on light and dark cells alike. */
+  halo: string,
   bounds: GridBounds,
   dpr: number,
   viewK: number
@@ -308,6 +310,10 @@ export function renderOutline(
     if (!mask[row + ((x + GRID_WIDTH - 1) % GRID_WIDTH)]) ctx.moveTo(cx - w, cy - h), ctx.lineTo(cx - w, cy + h);
     if (!mask[row + ((x + 1) % GRID_WIDTH)]) ctx.moveTo(cx + w, cy - h), ctx.lineTo(cx + w, cy + h);
   });
+  ctx.lineCap = "square";
+  ctx.lineWidth = (4.5 * dpr) / scale;
+  ctx.strokeStyle = halo;
+  ctx.stroke();
   ctx.lineWidth = (2 * dpr) / scale;
   ctx.strokeStyle = color;
   ctx.stroke();

@@ -101,6 +101,15 @@ function arraysEqual(a: Uint8Array, b: Uint8Array): boolean {
   assert.equal(components[0].cells, 2, "the merged antimeridian component must contain both cells");
 }
 
+// --- maskFromBoxes: 180 as an eastern edge means the last column, not column 0 ---
+{
+  const mask = maskFromBoxes([{ minLon: -12, maxLon: 180, minLat: 40, maxLat: 41 }]);
+  const row = 49 * 360;
+  assert.equal(mask[row + 190], 1, "10E is inside -12..180");
+  assert.equal(mask[row + 359], 1, "179.5E is inside -12..180");
+  assert.equal(mask[row + 100], 0, "80W is outside -12..180");
+}
+
 // --- maskFromBoxes: a box crossing the antimeridian (minLon > maxLon) sets cells on both sides ---
 {
   const mask = maskFromBoxes([{ minLon: 170, maxLon: -170, minLat: -5, maxLat: 5 }]);

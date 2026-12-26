@@ -32,6 +32,7 @@ import {
   getStoredLanguage,
   getStoredRound,
   getStoredStats,
+  liveStreak,
   recordGameResult,
   setStoredLanguage,
   storeRound,
@@ -111,6 +112,8 @@ export function GamePage({ lang }: { lang: Language }) {
   /** The round the state above belongs to; nothing is drawn or saved for another one. */
   const [readyFor, setReadyFor] = useState<string | null>(null);
   const viewedAt = useRef(0);
+  /** Practice species already dealt this session. */
+  const dealt = useRef(new Set<string>());
 
   // --- Tools and overlays ---------------------------------------------------
   const [tool, setTool] = useState<"brush" | "eraser" | "pan">("brush");
@@ -316,13 +319,22 @@ export function GamePage({ lang }: { lang: Language }) {
     if ((mapTop.current?.getBoundingClientRect().top ?? 0) < 0) mapTop.current?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const showLayer = (key: EnvLayerKey | null) => {
+    setHeatKey(key);
+    mapTop.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   // --- Moving between rounds ------------------------------------------------------
   const pickPractice = (): string => {
-    const pool = CATALOGUE.filter(
-      (s) => (difficulty === "all" || s.difficulty === difficulty) && matchesTaxon(s.taxonClass, taxon) && s.id !== practiceId
-    );
-    const from = pool.length ? pool : CATALOGUE;
-    return from[Math.floor(Math.random() * from.length)].id;
+    const guide = getFieldGuide();
+    const all = CATALOGUE.filter((s) => (difficulty === "all" || s.difficulty === difficulty) && matchesTaxon(s.taxonClass, taxon));
+    const fresh = all.filter((s) => !dealt.current.has(s.id));
+    const unseen = fresh.filter((s) => !(s.id in guide));
+    // Undiscovered species first, then any not dealt this session, then anything but the current one.
+    const pool = [unseen, fresh, all.filter((s) => s.id !== practiceId), CATALOGUE].find((list) => list.length > 0)!;
+    const { id } = pool[Math.floor(Math.random() * pool.length)];
+    dealt.current.add(id);
+    return id;
   };
   const goTo = (id: string) => {
     setPracticeId(id);
@@ -371,7 +383,7 @@ export function GamePage({ lang }: { lang: Language }) {
   const heatMeta = heatKey ? envLayer(heatKey) : null;
   const legendItem = (className: string, label: string) => (
     <span className="flex items-center gap-1.5">
-      <span className={`h-2.5 w-2.5 rounded-sm ${className}`} /> {label}
+      <span className={`h-2.5 w-2.5 ${className}`} /> {label}
     </span>
   );
 
@@ -385,9 +397,9 @@ export function GamePage({ lang }: { lang: Language }) {
       <Header
         mode={mode}
         onSelectMode={selectMode}
-        streak={stats.currentStreak}
+        streak={liveStreak(stats)}
         lang={lang}
-        dayNumber={dayNumber ?? undefined}
+        dayNumber={mode === "daily" ? dayNumber ?? undefined : undefined}
         onOpenLangModal={() => openModal("language")}
         onOpenStatsModal={() => openModal("stats")}
         onOpenRulesModal={() => openModal("rules")}
@@ -468,12 +480,12 @@ export function GamePage({ lang }: { lang: Language }) {
                   heat={heat}
                   lang={lang}
                 />
-                <div className="mt-1.5 flex min-h-5 flex-wrap items-center gap-x-4 gap-y-1 text-[12px] font-semibold text-ink-700">
+                <div className="mt-1.5 flex flex-wrap sm:min-h-5 items-center gap-x-4 gap-y-1 text-[12px] font-semibold text-ink-700">
                   {finished && !heat && (
                     <>
-                      {legendItem("bg-paint-overlap", t("legendHit"))}
-                      {legendItem("bg-paint-overestimate", t("legendOver"))}
-                      {legendItem("bg-paint-missed", t("legendMissed"))}
+                      {legendItem("rounded-sm bg-paint-overlap", t("legendHit"))}
+                      {legendItem("rounded-sm bg-paint-overestimate", t("legendOver"))}
+                      {legendItem("rounded-sm bg-paint-missed", t("legendMissed"))}
                     </>
                   )}
                   {finished && heat && heatMeta && (
@@ -482,10 +494,10 @@ export function GamePage({ lang }: { lang: Language }) {
                         low={formatNumber(roundEnv(heatMeta.key, dequantise(heatMeta, heat.span[0])), lang)}
                         high={`${formatNumber(roundEnv(heatMeta.key, dequantise(heatMeta, heat.span[1])), lang)} ${heatMeta.units === "NDVI" || heatMeta.units === "index" ? "" : heatMeta.key === "precipitation" ? t("unitPerYear") : heatMeta.units}`}
                       />
-                      {legendItem("border-2 border-ink-900", t("legendRange"))}
+                      {legendItem("rounded-sm border-2 border-ink-900", t("legendRange"))}
                     </>
                   )}
-                  {!finished && surveys.length > 0 && showHabitat && habitat && legendItem("bg-paint-habitat", t("legendHabitat"))}
+                  {!finished && surveys.length > 0 && showHabitat && habitat && legendItem("rounded-sm bg-paint-habitat", t("legendHabitat"))}
                   {(finished || surveys.length >= 2) && species.sightings.length > 0 && legendItem("rounded-full bg-paint-pin", t("sightingsTitle"))}
                 </div>
               </div>
@@ -530,7 +542,7 @@ export function GamePage({ lang }: { lang: Language }) {
                   speciesName={localised(species.commonName, lang)}
                   lang={lang}
                   heatKey={heatKey}
-                  onSelectHeat={setHeatKey}
+                  onSelectHeat={showLayer}
                   onNext={mode === "unlimited" ? nextSpecies : undefined}
                   nextLabel={trip ? t("tripNext") : t("playAgain")}
                 >
@@ -567,7 +579,7 @@ export function GamePage({ lang }: { lang: Language }) {
         )}
       </main>
 
-      <StatsModal stats={stats} isOpen={modal === "stats"} onClose={() => setModal(null)} lang={lang} />
+      <StatsModal stats={{ ...stats, currentStreak: liveStreak(stats) }} isOpen={modal === "stats"} onClose={() => setModal(null)} lang={lang} />
       <RulesModal isOpen={modal === "rules"} onClose={() => setModal(null)} lang={lang} />
       <LanguageModal currentLang={lang} onSelectLang={changeLanguage} isOpen={modal === "language"} onClose={() => setModal(null)} />
       <SiteFooter lang={lang} />

@@ -70,7 +70,7 @@ export function SpeciesView({ slug, lang }: { slug: string; lang: Language }) {
         <div className="grid gap-6 md:grid-cols-[2fr_3fr]">
           <figure>
             <div className="relative aspect-[4/3] overflow-hidden rounded border border-rule-strong bg-paper-sunken">
-              <Image src={species.image.url} alt={species.image.alt || name} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" priority />
+              <Image src={species.image.url} alt={lang === "en" ? species.image.alt || name : name} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" priority />
             </div>
             <figcaption className="mt-1 text-[12px] text-ink-500">
               <a href={species.image.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-rule">

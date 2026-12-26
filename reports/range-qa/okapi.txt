@@ -1,9 +1,11 @@
 okapi (Terrestrial)
-cells=15 area=176119km² components=6
+cells=12 area=148225km² components=3
 params: yearMin=1970 (all-years fallback) threshold=1 closingRadius=1
-evidence agreement: 100.0% (8/8 evidence cells inside mask)
-area ratio vs previous shipped mask: 1.00 (previous=176119km²)
+overrides applied: remove
+evidence agreement: 62.5% (5/8 evidence cells inside mask)
+area ratio vs previous shipped mask: 1.00 (previous=148225km²)
 realm-consistency violations: 0
+WARNINGS: evidence-agreement: 62.5% of open-license evidence cells (5/8) fall inside the mask (warn floor 75%).
 
 Legend: # = mask only, . = evidence only, O = both, (blank) = neither
                                                                                           
@@ -15,12 +17,12 @@ Legend: # = mask only, . = evidence only, O = both, (blank) = neither
                                                                                           
                                                                                           
                                                                                           
-                                                O                                         
+                                                .                                         
                                                                                           
                                                                                           
                                                                                           
-                        O                                                                 
-               O                                                                          
+                        .                                                                 
+               .                                                                          
                                                                                           
                                                                                           
                                                                                           

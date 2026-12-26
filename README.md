@@ -15,13 +15,11 @@ Paint a species' native range on a zoomable, pannable Robinson projection map, t
 
 1. **Species Inspection:** Examine taxonomy, high-resolution Wikimedia Creative Commons imagery, and physiological/ecological clues — clues never name a place, so location has to be inferred from biology, not read off a map.
 2. **Robinson Projection Mapping:** Paint the species' native range on a zoomable, pannable Robinson projection canvas. Zoom in with the wheel, a trackpad pinch, or two-finger touch to work at endemic-range precision; five geodesic brush sizes (50 km, 100 km, 150 km, 450 km, 1000 km) plus land/ocean snapping, an eraser, and undo.
-3. **Difficulty-Calibrated Scoring & Diagnostic Reveal:** Contrast your prediction against the current occurrence-derived extent:
-   - 🟩 **Emerald (Hit / True Positive):** Native range correctly mapped.
-   - 🟧 **Amber (Overestimated / False Positive):** Predicted areas outside native range.
-   - 🟦 **Sky Blue (Missed / False Negative):** Native range missed.
-   - **Metric:** 85% spherical area-weighted **Intersection over Union (IoU)** plus 15% symmetric geodesic near-miss proximity, then remapped through a per-species calibration (a trivial-guess baseline and an attainable ceiling) so a tiny endemic range and a continent-spanning one are graded on a fair curve. Dice/F1, precision, recall, mean miss distance, and predicted-to-reference area ratio make the result explainable (0–1,000, Grades S–D).
-4. **Daily expedition, unlimited practice, and the full catalogue:** a deterministic shuffled-cycle daily species (`#{n}` in the header, every species played once per cycle), unlimited practice rounds that don't inflate daily stats, and a browsable catalogue of every species in the game.
-5. **Conservation context:** IUCN category, population trend, threats, and links to GBIF and iNaturalist biodiversity registries. Editorial notes are labelled as such; they are not primary assessments.
+3. **Three surveys:** File a survey to learn how much you found, how much paint was wasted and which way to look. Survey 1 opens the species' habitat (climate, terrain or sea conditions, with similar places shaded on the map); survey 2 opens up to three places with real, openly licensed GBIF records. Finish whenever you like. The best survey counts, at 100%, 90% and 80% of its accuracy.
+   - **Metric:** `1000 × (hit / (hit + Σ area × min(1, distance / 300 km)))^0.7`, area-weighted. Mistakes near the true edge cost little, wrong regions cost in full, and the same rule applies to every species (0–1,000, grades S–D).
+4. **The reveal:** the map closes in on the occurrence-derived extent (🟩 found, 🟧 outside its range, 🟦 missed), and "Why does it end here?" shows which environmental layer changes most beyond each side. This is worded as coincidence, never cause.
+5. **Daily expedition, unlimited practice, field guide:** a frozen daily schedule, practice by group and difficulty, a local collection of the 100 species, and seven themed trips.
+6. **Conservation context:** IUCN category, population trend, threats, and links to GBIF and iNaturalist biodiversity registries. Editorial notes are labelled as such; they are not primary assessments.
 
 ---
 
@@ -30,7 +28,7 @@ Paint a species' native range on a zoomable, pannable Robinson projection map, t
 - **Framework:** [Next.js 14](https://nextjs.org/) (App Router, React, TypeScript)
 - **Styling & type:** Tailwind CSS on a light "naturalist expedition journal" design-token system (`src/lib/theme.ts`); `next/font/google` — **Fraunces** (display serif), **Source Sans 3** (UI), **IBM Plex Mono** (coordinates/metrics/provenance)
 - **Cartography & Geodesy:** `d3-geo`, `d3-geo-projection` (`geoRobinson`), `topojson-client`, Natural Earth 1:110m; a layered canvas compositor with an affine view transform for zoom/pan
-- **Spatial Compression:** Compact Run-Length Encoded (RLE) bitmasks on a $360 \times 180$ grid (<250 KB total bundle)
+- **Spatial Compression:** Compact Run-Length Encoded (RLE) bitmasks on a $360 \times 180$ grid ; each round loads one species file, not the whole catalogue
 - **Range data pipeline:** a reproducible, offline-deterministic pipeline (`src/scripts/`) that resolves species to GBIF backbone taxa, fetches occurrence density tiles, and derives playable masks with documented cleanup rules and automated QA gates — see [Data sources & provenance](#-data-sources--provenance)
 - **Optional daily community stats:** an anonymous, edge-runtime API (`/api/daily-score`, `/api/daily-stats`) backed by Upstash Redis, storing only score-band counters — fully feature-flagged, zero secrets required to build or deploy
 - **Audio:** Web Audio API tactile synthesizers for brush clicks and score fanfare chimes
@@ -59,6 +57,10 @@ npm run data:occurrences    # licence-filtered (CC0/CC BY only) evidence snapsho
 npm run data:gbif:masks     # derive playable occurrence-extent masks
 npm run data:gbif:qa        # automated QA gates against the open-evidence snapshot
 npm run data:curate         # assemble the final curated species catalog
+npm run data:play           # per-species play files, paintable masks, habitat clues, edges, trips, range images
+
+# Rebuild the WorldTensor layers (needs uv; the result is committed)
+npm run data:env
 
 # One-time image optimization pass (resize/re-encode species photography)
 npm run data:images
@@ -76,7 +78,7 @@ npm run build
 
 Open [http://localhost:3000](http://localhost:3000).
 
-`npm run check` runs data curation, `tsc --noEmit`, and the game-logic assertion script; `npm run test:units` runs the colocated `tsx` assertion suites for the view-transform math, difficulty calibration, grid operations, and the daily-stats backend. Both are plain Node scripts — no test framework dependency.
+`npm run check` runs data curation, `tsc --noEmit` and every assertion script; `npm run test:units` alone runs the colocated `tsx` assertion suites for the view-transform math, mask maths, grid operations, and the daily-stats backend. Both are plain Node scripts — no test framework dependency.
 
 ---
 
@@ -106,12 +108,13 @@ GeoFauna builds and deploys with **zero required secrets**. Every variable below
 - **Conservation assessment reference:** [IUCN Red List of Threatened Species](https://www.iucnredlist.org/), referenced only for extinction-risk categories — its spatial data are not bundled here.
 - **Occurrence and taxonomy registries:** [GBIF](https://www.gbif.org/) and [iNaturalist](https://www.inaturalist.org/), linked per taxon for exploration; occurrence records are evidence, not a substitute for an expert-assessed range.
 - **GBIF evidence snapshot:** `npm run data:occurrences` requests coordinates from GBIF's public API, retains only CC0/CC BY records with documented quality filters, and checkpoints each taxon. The derived footprints and source metadata are published in `src/data/gbif-occurrence-evidence.json`.
-- **Cartography & Boundaries:** [Natural Earth](https://www.naturalearthdata.com/) 1:110m public domain vector data.
+- **Environmental layers:** [WorldTensor](https://doi.org/10.1038/s41597-026-07913-w) (Rodriguez-Pardo and Tavoni, 2026; [data](https://doi.org/10.5281/zenodo.19047618), CC BY 4.0), 2015–2023 averages resampled to the game's 1° grid.
+- **Cartography & Boundaries:** [Natural Earth](https://www.naturalearthdata.com/) public domain vector data (1:110m for the map, 1:10m coastlines for paintable cells).
 - **Wildlife Photography:** [Wikimedia Commons](https://commons.wikimedia.org/) images, each with a verified Creative Commons license (CC BY, CC BY-SA, or Public Domain), photographer credit, and source URL.
 
 ### 🔒 Privacy
 
-Personal stats (streaks, grades, history) live only in your browser's local storage and are never transmitted. The optional daily community histogram (behind `NEXT_PUBLIC_DAILY_STATS`) stores nothing but an anonymous score-band counter per day — no accounts, no device IDs, no per-player records — and the game is fully playable with it disabled.
+Personal stats (streaks, grades, history, field guide) live only in your browser's local storage and are never transmitted. The optional daily community histogram (behind `NEXT_PUBLIC_DAILY_STATS`) stores a score-band counter per day for 40 days and, to limit repeated submissions, a one-way hash of the sender's IP address for 48 hours. There are no accounts or per-player score records, and the game is fully playable with it disabled.
 
 ---
 

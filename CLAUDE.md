@@ -11,9 +11,9 @@ GeoFauna: a daily species-range guessing game (Next.js 14 App Router, TypeScript
 ```bash
 npm install
 npm run dev              # local dev server
-npm run check            # data:curate + typecheck + test:logic — run before calling anything done
-npm run test:units       # verifyViewTransform / verifyCalibration / verifyGridOps / verifyDailyStats
-npm run data:all         # full pipeline: resolve -> fetch -> occurrences -> masks -> qa -> curate
+npm run check            # data build + typecheck + every test script — run before calling anything done
+npm run test:units       # verifyViewTransform / verifyMaskMath / verifyGridOps / verifyDailyStats
+npm run data:all         # full pipeline: resolve -> fetch -> occurrences -> masks -> qa -> curate -> play
 npm run data:images      # one-time species-photo optimization pass
 ```
 
@@ -24,6 +24,8 @@ Zero secrets are required to build or deploy; the daily-community-stats backend 
 - `src/lib/theme.ts` — every design token (color/hex). Never hardcode a hex in a component; add a token instead.
 - `src/lib/i18n.ts` — every player-facing string, in `en`/`es`/`it`. No hardcoded English strings in UI code.
 - `src/scripts/speciesData/{class}.ts` — hand-authored catalog entries (mammals/birds/reptiles/amphibians/fish/insects). `types/species.ts` is the canonical data shape.
+- `src/views/` — the pages; `src/app/(en)` and `src/app/[lang]` are thin routes around them.
+- `src/scripts/buildPlayData.ts` — turns the catalogue into the small files the game loads. The browser must never import `curated-species.json`.
 - `src/scripts/` pipeline scripts (`resolveTaxonKeys.ts` → `fetchGbifDensity.ts` → `buildRangeMasks.ts` → `qaRangeMasks.ts` → `buildCuratedSpecies.ts`) derive range masks; `speciesRangeOverrides.ts` holds justified per-species exceptions.
 - Plan reference: `~/.claude/plans/fizzy-percolating-toast.md` (this redesign's full workstream plan, if present in your environment).
 

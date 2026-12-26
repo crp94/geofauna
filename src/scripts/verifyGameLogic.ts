@@ -6,7 +6,7 @@ import { GRID_WIDTH, TOTAL_CELLS, decodeRle, encodeRle, lonLatToGrid, paintGeode
 import { dilateMask } from "../lib/maskMath";
 import { DAILY_ERAS, dailySpeciesId, dayNumberFor } from "../lib/dailySchedule";
 import { bestSurvey, expeditionResult, isComplete, surveyFeedback, surveyPoints } from "../lib/survey";
-import { recordGameResult, getStoredStats, getFieldGuide, upgradeStats, getDefaultStats } from "../lib/storage";
+import { recordGameResult, getStoredStats, liveStreak, getFieldGuide, upgradeStats, getDefaultStats } from "../lib/storage";
 import type { PlaySpecies, SpeciesSummary } from "../types/species";
 
 const exactRange = new Uint8Array(TOTAL_CELLS);
@@ -66,6 +66,18 @@ const load = (id: string): PlaySpecies => readJson(`species/${id}.json`);
 // --- Every species: playable, winnable, and not winnable by carpet-painting ---
 {
   const masks = readJson("habitat-masks.json") as Record<"land" | "coast" | "sea", string>;
+  // Coastlines that cross 180° must not leave a stripe around the globe: these points are deep inland or mid-ocean.
+  const cellAt = (lon: number, lat: number) => Math.floor(90 - lat) * 360 + Math.floor(lon + 180);
+  for (const [lon, lat] of [[-55, -15.5], [25, -16.5], [100, 65.5]]) assert.equal(decodeRle(masks.coast)[cellAt(lon, lat)], 0, `${lon},${lat} is not coast`);
+  for (const [lon, lat] of [[-20, -16.5], [80, -16.5]]) assert.equal(decodeRle(masks.land)[cellAt(lon, lat)], 0, `${lon},${lat} is not land`);
+  // Zoo, museum and escaped-pet records must stay out of the playable ranges (speciesRangeOverrides.ts).
+  const notWild: Array<[string, number, number]> = [
+    ["wild-yak", 2.5, 51.5], ["giant-panda", 13.5, 52.5], ["okapi", -117.5, 32.5], ["fossa", 7.5, 51.5], ["red-panda", -122.5, 47.5],
+    ["snow-leopard", -106.5, 35.5], ["panther-chameleon", -81.5, 27.5], ["gray-wolf", 136.5, -28.5],
+  ];
+  const rangeOf = (id: string) => decodeRle(readJson(`species/${id}.json`).range.rleMask);
+  for (const [id, lon, lat] of notWild) assert.equal(rangeOf(id)[cellAt(lon, lat)], 0, `${id} is not wild at ${lon},${lat}`);
+  assert.equal(rangeOf("gray-wolf")[cellAt(23.5, 46.5)], 1, "gray wolves live in the Carpathians");
   const paintable = { Terrestrial: decodeRle(masks.land), Freshwater: decodeRle(masks.land), Coastal: decodeRle(masks.coast), Marine: decodeRle(masks.sea) };
   const world = new Uint8Array(TOTAL_CELLS).fill(1);
   for (const { id } of index) {
@@ -140,6 +152,8 @@ const load = (id: string): PlaySpecies => readJson(`species/${id}.json`);
   recordGameResult("2026-12-26", "koala", { ...perfect, score: 600, grade: "B" }, "", false);
   assert.equal(getStoredStats().averageScore, 700);
   assert.equal(getStoredStats().currentStreak, 5, "unlimited play leaves the streak alone");
+  assert.equal(liveStreak(getStoredStats(), new Date(2026, 11, 27, 9)), 5, "yesterday's streak is still alive");
+  assert.equal(liveStreak(getStoredStats(), new Date(2026, 11, 28, 9)), 0, "a missed day ends the streak on display");
   assert.deepEqual([getFieldGuide().koala.plays, getFieldGuide().koala.best], [2, 600]);
 }
 

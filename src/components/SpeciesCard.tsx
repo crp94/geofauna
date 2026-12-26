@@ -41,7 +41,7 @@ export function SpeciesCard({ species, lang }: { species: PlaySpecies; lang: Lan
     <section className="rounded-lg border border-rule-strong bg-paper-raised p-2.5 shadow-paper lg:p-4">
       <div className="flex gap-3 lg:block">
         <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded border border-rule-strong bg-paper-sunken lg:h-auto lg:w-full lg:aspect-[4/3]">
-          <Image src={species.image.url} alt={species.image.alt || name} fill sizes="(max-width: 1023px) 96px, 320px" className="object-cover" priority />
+          <Image src={species.image.url} alt={lang === "en" ? species.image.alt || name : name} fill sizes="(max-width: 1023px) 96px, 320px" className="object-cover" priority />
         </div>
         <div className="min-w-0 flex-1">
           <div className="hidden pt-1 lg:block">{credit}</div>
