@@ -20,6 +20,7 @@ import { ENV_LAYERS, EnvLayerKey, HabitatBand, dequantise, envLayer, envPlane, h
 import { createRobinsonProjection } from "../lib/projection";
 import { map as mapTokens, paper, ink, paint, accent } from "../lib/theme";
 import { buildRealmMasks, dilate, intersect, maskArea, union } from "./lib/gridOps";
+import { threatLabels } from "./speciesData/threatLabels";
 import type { EdgeNote, HabitatRealm, PlaySpecies, Species, SpeciesSummary } from "../types/species";
 
 const root = path.resolve(__dirname, "../..");
@@ -38,7 +39,7 @@ const realms = buildRealmMasks(topo110);
 const coastline = new Uint8Array(TOTAL_CELLS);
 {
   const topo10 = readJson(path.join(root, "node_modules/world-atlas/land-10m.json"));
-  const mesh = topojson.mesh(topo10, topo10.objects.land) as { coordinates: Array<Array<[number, number]>> };
+  const mesh = topojson.mesh(topo10, topo10.objects.land) as unknown as { coordinates: Array<Array<[number, number]>> };
   for (const line of mesh.coordinates) {
     for (let i = 1; i < line.length; i++) {
       const [lon0, lat0] = line[i - 1];
@@ -236,6 +237,12 @@ function trimmedRange(species: Species, truth: Uint8Array): PlaySpecies["range"]
   return rleMask === species.range.rleMask ? species.range : { ...species.range, rleMask, areaApproxKm2: Math.round(maskArea(truth)) };
 }
 
+function threatLabel(threat: string): { es: string; it: string } {
+  const label = threatLabels[threat];
+  if (!label) throw new Error(`threatLabels.ts has no entry for "${threat}"`);
+  return label;
+}
+
 const index: SpeciesSummary[] = [];
 const report: string[] = [];
 const signature = new Map<string, HabitatBand[]>();
@@ -249,9 +256,10 @@ for (const species of catalog) {
   const edges = edgeNotes(species, truth, seaBased);
   const paintable = paintableFor(species.realm);
 
-  // Population history has no recorded source yet, so it is not shipped.
-  const { populationHistory: _history, ...rest } = species;
-  const play: PlaySpecies = { ...rest, range: trimmedRange(species, truth), habitat: bands, sightings, edges };
+  // These figures have no recorded source yet, so they are not shipped.
+  const { populationHistory: _history, populationEstimate: _estimate, historicalContraction: _contraction, ...rest } = species;
+  const keyThreats = species.keyThreats.map((t) => ({ ...t, label: { en: t.threat, ...threatLabel(t.threat) } }));
+  const play: PlaySpecies = { ...rest, keyThreats, range: trimmedRange(species, truth), habitat: bands, sightings, edges };
   fs.writeFileSync(path.join(speciesDir, `${species.id}.json`), JSON.stringify(play) + "\n");
   index.push({
     id: species.id,

@@ -259,6 +259,78 @@ export function renderRevealLayer(
   }
 }
 
+/** Shades every cell with data by its value, in equal steps of the packed 1..255 range between `lo` and `hi`. */
+export function renderHeatLayer(
+  ctx: CanvasRenderingContext2D,
+  plane: Uint8Array,
+  [lo, hi]: [number, number],
+  geometry: CellGeometry,
+  ramp: readonly string[],
+  bounds: GridBounds,
+  dpr: number,
+  viewK: number
+): void {
+  const scale = dpr * viewK;
+  const step = Math.max(1, hi - lo) / ramp.length;
+  ramp.forEach((color, band) => {
+    ctx.fillStyle = color;
+    forEachBoundedCell(bounds, (idx) => {
+      const q = plane[idx];
+      if (q === 0 || geometry.valid[idx] === 0) return;
+      if (Math.min(ramp.length - 1, Math.max(0, Math.floor((q - lo) / step))) !== band) return;
+      drawCell(ctx, geometry, idx, 0, CELL_PADDING / scale);
+    });
+  });
+}
+
+/** Draws the boundary of a mask: every side where a set cell meets an unset one. */
+export function renderOutline(
+  ctx: CanvasRenderingContext2D,
+  mask: Uint8Array,
+  geometry: CellGeometry,
+  color: string,
+  bounds: GridBounds,
+  dpr: number,
+  viewK: number
+): void {
+  const scale = dpr * viewK;
+  ctx.beginPath();
+  forEachBoundedCell(bounds, (idx) => {
+    if (mask[idx] !== 1 || geometry.valid[idx] === 0) return;
+    const x = idx % GRID_WIDTH;
+    const row = idx - x;
+    const cx = geometry.rects[idx * 4];
+    const cy = geometry.rects[idx * 4 + 1];
+    const w = geometry.rects[idx * 4 + 2] / 2;
+    const h = geometry.rects[idx * 4 + 3] / 2;
+    if (!mask[idx - GRID_WIDTH]) ctx.moveTo(cx - w, cy - h), ctx.lineTo(cx + w, cy - h);
+    if (!mask[idx + GRID_WIDTH]) ctx.moveTo(cx - w, cy + h), ctx.lineTo(cx + w, cy + h);
+    if (!mask[row + ((x + GRID_WIDTH - 1) % GRID_WIDTH)]) ctx.moveTo(cx - w, cy - h), ctx.lineTo(cx - w, cy + h);
+    if (!mask[row + ((x + 1) % GRID_WIDTH)]) ctx.moveTo(cx + w, cy - h), ctx.lineTo(cx + w, cy + h);
+  });
+  ctx.lineWidth = (2 * dpr) / scale;
+  ctx.strokeStyle = color;
+  ctx.stroke();
+}
+
+/** Bounding box of a mask's cells in base coordinates, or null when it is empty. */
+export function maskBox(mask: Uint8Array, geometry: CellGeometry): [number, number, number, number] | null {
+  let box: [number, number, number, number] | null = null;
+  for (let i = 0; i < TOTAL_CELLS; i++) {
+    if (!mask[i] || !geometry.valid[i]) continue;
+    const cx = geometry.rects[i * 4];
+    const cy = geometry.rects[i * 4 + 1];
+    if (!box) box = [cx, cy, cx, cy];
+    else {
+      if (cx < box[0]) box[0] = cx;
+      if (cy < box[1]) box[1] = cy;
+      if (cx > box[2]) box[2] = cx;
+      if (cy > box[3]) box[3] = cy;
+    }
+  }
+  return box;
+}
+
 /**
  * Renders the static base map layer: background, sphere/ocean fill+edge,
  * graticule, equator highlight, land fill+coast stroke, country borders,

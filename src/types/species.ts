@@ -31,6 +31,8 @@ export type PopulationHistoryPoint = {
 
 export type KeyThreat = {
   threat: string;
+  /** Localised heading, added by the play-data build. */
+  label?: LocalizedString;
   impact: "high" | "medium" | "low";
   description: LocalizedString;
 };
@@ -135,7 +137,7 @@ export type EdgeNote = {
 };
 
 /** A species as the game loads it: catalogue entry plus evidence for the surveys and the reveal. */
-export type PlaySpecies = Omit<Species, "populationHistory"> & {
+export type PlaySpecies = Omit<Species, "populationHistory" | "populationEstimate" | "historicalContraction"> & {
   habitat: HabitatBand[];
   /** Cell centres holding openly licensed GBIF records inside the playable extent. */
   sightings: Array<[lon: number, lat: number]>;

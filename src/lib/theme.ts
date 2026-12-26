@@ -90,7 +90,17 @@ export const paint = {
   overlapInk: "#00664B",
   overestimateInk: "#8A5D00",
   missedInk: "#005282",
+  /** Places whose climate and terrain resemble the species' range. */
+  habitat: "rgba(204,121,167,0.42)",
+  habitatInk: "#8A3A67",
+  pin: "#96261D",
 } as const;
+
+/** Survey accuracy on the share card: S or A, B, C, D. */
+export const surveyColors = ["#3E6B4F", "#B9A02C", "#C97B2D", "#A84437"] as const;
+
+/** Low to high, for environmental layers. Light to dark, so it reads without color vision. */
+export const envRamp = ["#F3E9C9", "#DCD49C", "#B3C285", "#80AB7C", "#4F8F78", "#2F6F70", "#214E5E", "#1B3148"] as const;
 
 export const confettiColors = ["#3E6B4F", "#9A7519", "#A9552F", "#20566E"] as const;
 
@@ -105,6 +115,7 @@ const theme = {
   iucn,
   map,
   paint,
+  envRamp,
   confettiColors,
 };
 

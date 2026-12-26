@@ -14,12 +14,11 @@ import {
   ExternalLink,
   Camera,
 } from "lucide-react";
-import { IUCNStatus, Language, Species } from "../types/species";
+import { IUCNStatus, Language, PlaySpecies, Species } from "../types/species";
 import { getIUCNLabel, getTranslation } from "../lib/i18n";
-import { ink, rule, accent, paper } from "../lib/theme";
 
 interface ConservationCardProps {
-  species: Species;
+  species: PlaySpecies;
   lang: Language;
 }
 
@@ -89,38 +88,6 @@ export const ConservationCard: React.FC<ConservationCardProps> = ({
     }
   };
 
-  // Trajectory SVG Chart calculations
-  const history = species.populationHistory || [];
-  const minYear = history.length > 0 ? Math.min(...history.map((h) => h.year)) : 2000;
-  const maxYear = history.length > 0 ? Math.max(...history.map((h) => h.year)) : 2024;
-  const maxEst = history.length > 0 ? Math.max(...history.map((h) => h.estimate)) : 100;
-  const minEst = history.length > 0 ? Math.min(...history.map((h) => h.estimate)) : 0;
-
-  const chartWidth = 360;
-  const chartHeight = 110;
-  const paddingX = 30;
-  const paddingY = 20;
-  const baselineY = chartHeight - paddingY;
-
-  const points = history.map((h) => {
-    const x =
-      paddingX +
-      ((h.year - minYear) / Math.max(1, maxYear - minYear)) *
-        (chartWidth - paddingX * 2);
-    const y =
-      chartHeight -
-      paddingY -
-      ((h.estimate - minEst) / Math.max(1, maxEst - minEst)) *
-        (chartHeight - paddingY * 2);
-    return { x, y, ...h };
-  });
-
-  const polylinePath = points.map((p) => `${p.x},${p.y}`).join(" ");
-  const areaPath =
-    points.length > 1
-      ? `${points[0].x},${baselineY} ${polylinePath} ${points[points.length - 1].x},${baselineY}`
-      : "";
-
   return (
     <div className="plate space-y-6 rounded-lg bg-paper-raised p-4 sm:p-6 shadow-paper">
       {/* Title */}
@@ -154,7 +121,7 @@ export const ConservationCard: React.FC<ConservationCardProps> = ({
                 )}`}
               >
                 <span className="text-xs font-black sm:text-sm">{tier}</span>
-                <span className="hidden sm:block text-[9px] font-medium leading-tight mt-0.5 opacity-90">
+                <span className="hidden sm:block text-[12px] font-medium leading-tight mt-0.5 opacity-90">
                   {getTranslation(lang, IUCN_SHORT_KEYS[tier])}
                 </span>
               </div>
@@ -163,114 +130,22 @@ export const ConservationCard: React.FC<ConservationCardProps> = ({
         </div>
       </div>
 
-      {/* Population Trajectory & Decadal History */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-center">
-        <div className="space-y-2 lg:col-span-5">
-          <span className="text-xs font-bold uppercase tracking-wider text-ink-500">
-            {getTranslation(lang, "editorialContext")}
-          </span>
-          <div className="flex items-center gap-2">
-            <span className="font-display text-xl sm:text-2xl font-semibold text-ink-900">
-              {species.populationEstimate}
-            </span>
-            <div className={`flex items-center gap-1 rounded-md border border-rule bg-paper-sunken px-2 py-0.5 text-xs font-semibold capitalize ${getTrendTextClass(species.populationTrend)}`}>
-              {getTrendIcon(species.populationTrend)}
-              <span>{getTrendLabel(species.populationTrend)}</span>
-            </div>
+      {/* Trend; figures are left to the Red List, which sources and dates them */}
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className={`flex items-center gap-1 rounded-md border border-rule bg-paper-sunken px-2 py-0.5 text-xs font-semibold ${getTrendTextClass(species.populationTrend)}`}>
+            {getTrendIcon(species.populationTrend)}
+            <span>{getTrendLabel(species.populationTrend)}</span>
           </div>
-          {species.historicalContraction && (
-            <p className="text-xs text-ink-500 leading-relaxed">
-              <span className="font-semibold text-danger">
-                {species.historicalContraction.percentageLoss}% {getTranslation(lang, "rangeContractionLabel")}:
-              </span>{" "}
-              {species.historicalContraction.description[lang] ||
-                species.historicalContraction.description.en}
-            </p>
-          )}
+          <a
+            href={`https://www.iucnredlist.org/search?query=${encodeURIComponent(species.scientificName)}&searchType=species`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-accent-ink underline decoration-rule hover:text-accent"
+          >
+            {getTranslation(lang, "populationSource")} <ExternalLink className="h-3 w-3" />
+          </a>
         </div>
-
-        {/* SVG Trajectory Chart */}
-        {points.length > 1 && (
-          <div className="rounded-md border border-rule bg-paper-sunken p-3 lg:col-span-7">
-            <div className="flex items-center justify-between text-[12px] font-bold text-ink-500">
-              <span>{getTranslation(lang, "populationTrajectory")}</span>
-              <span className="text-accent-ink">
-                {minYear} → {maxYear}
-              </span>
-            </div>
-
-            <div className="mt-2 flex justify-center">
-              <svg
-                viewBox={`0 0 ${chartWidth} ${chartHeight}`}
-                className="w-full h-24 overflow-visible"
-              >
-                {/* Horizontal baseline */}
-                <line
-                  x1={paddingX}
-                  y1={baselineY}
-                  x2={chartWidth - paddingX}
-                  y2={baselineY}
-                  stroke={rule.strong}
-                  strokeWidth="1"
-                />
-
-                {/* Area fill under the line */}
-                {areaPath && (
-                  <polygon
-                    points={areaPath}
-                    fill={accent.DEFAULT}
-                    fillOpacity="0.08"
-                    stroke="none"
-                  />
-                )}
-
-                {/* Polyline */}
-                <polyline
-                  fill="none"
-                  stroke={accent.DEFAULT}
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  points={polylinePath}
-                />
-
-                {/* Circles for each point */}
-                {points.map((p, idx) => (
-                  <g key={idx}>
-                    <circle
-                      cx={p.x}
-                      cy={p.y}
-                      r="4"
-                      fill={paper.raised}
-                      stroke={accent.DEFAULT}
-                      strokeWidth="2"
-                    />
-                    <text
-                      x={p.x}
-                      y={p.y - 7}
-                      textAnchor="middle"
-                      fill={ink[700]}
-                      fontSize="9"
-                      fontFamily="var(--font-mono)"
-                    >
-                      {p.estimate.toLocaleString()}
-                    </text>
-                    <text
-                      x={p.x}
-                      y={chartHeight - 4}
-                      textAnchor="middle"
-                      fill={ink[500]}
-                      fontSize="9"
-                      fontFamily="var(--font-mono)"
-                    >
-                      {p.year}
-                    </text>
-                  </g>
-                ))}
-              </svg>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Climate context */}
@@ -314,9 +189,9 @@ export const ConservationCard: React.FC<ConservationCardProps> = ({
                 className="rounded-md border border-rule bg-paper-sunken p-3 space-y-1"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-ink-900">{t.threat}</span>
+                  <span className="text-xs font-bold text-ink-900">{t.label ? t.label[lang] : t.threat}</span>
                   <span
-                    className={`rounded-[3px] px-1.5 py-0.5 text-[11px] font-extrabold uppercase ${impactClass}`}
+                    className={`rounded-[3px] px-1.5 py-0.5 text-[12px] font-extrabold uppercase ${impactClass}`}
                   >
                     {impactLabel}
                   </span>

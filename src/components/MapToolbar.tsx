@@ -7,11 +7,10 @@ import {
   Hand,
   RotateCcw,
   Trash2,
-  CheckCircle2,
   Anchor,
   TreePine,
 } from "lucide-react";
-import { Language } from "../types/species";
+import { HabitatRealm, Language } from "../types/species";
 import { getTranslation } from "../lib/i18n";
 import { playClickSound } from "../lib/sound";
 
@@ -23,14 +22,13 @@ interface MapToolbarProps {
   onSelectTool: (tool: Tool) => void;
   brushRadiusKm: number;
   onSelectRadius: (radius: number) => void;
-  snapToLand: boolean;
-  onToggleSnap: () => void;
+  realm: HabitatRealm;
+  stayInRealm: boolean;
+  onToggleStay: () => void;
   onUndo: () => void;
   onClear: () => void;
-  onSubmit: () => void;
   canUndo: boolean;
   hasDrawn: boolean;
-  isSolved: boolean;
   lang: Language;
 }
 
@@ -47,25 +45,24 @@ export const MapToolbar: React.FC<MapToolbarProps> = ({
   onSelectTool,
   brushRadiusKm,
   onSelectRadius,
-  snapToLand,
-  onToggleSnap,
+  realm,
+  stayInRealm,
+  onToggleStay,
   onUndo,
   onClear,
-  onSubmit,
   canUndo,
   hasDrawn,
-  isSolved,
   lang,
 }) => {
+  const realmLabel = getTranslation(lang, realm === "Marine" ? "snapSea" : realm === "Coastal" ? "snapCoast" : "snapLand");
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-md border border-rule bg-paper-sunken p-2.5 sm:p-3">
+    <div className="flex items-center justify-between gap-2 rounded-md border border-rule bg-paper-sunken p-2">
       {/* Left: Tools, brush radii, snap toggle -- scrolls horizontally on small screens */}
-      <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-0.5 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:pb-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-0.5 sm:gap-2 sm:pb-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
         {/* Brush / Eraser / Pan Toggle */}
         <div className="flex shrink-0 snap-start rounded-md border border-rule bg-paper-raised p-0.5">
           <button
             type="button"
-            disabled={isSolved}
             aria-pressed={tool === "brush"}
             aria-label={getTranslation(lang, "brush")}
             onClick={() => {
@@ -79,12 +76,11 @@ export const MapToolbar: React.FC<MapToolbarProps> = ({
             }`}
           >
             <Paintbrush className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">{getTranslation(lang, "brush")}</span>
+            <span className="hidden xl:inline">{getTranslation(lang, "brush")}</span>
           </button>
 
           <button
             type="button"
-            disabled={isSolved}
             aria-pressed={tool === "eraser"}
             aria-label={getTranslation(lang, "eraser")}
             onClick={() => {
@@ -98,12 +94,11 @@ export const MapToolbar: React.FC<MapToolbarProps> = ({
             }`}
           >
             <Eraser className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">{getTranslation(lang, "eraser")}</span>
+            <span className="hidden xl:inline">{getTranslation(lang, "eraser")}</span>
           </button>
 
           <button
             type="button"
-            disabled={isSolved}
             aria-pressed={tool === "pan"}
             aria-label={getTranslation(lang, "panTool")}
             title={getTranslation(lang, "panTool")}
@@ -116,7 +111,7 @@ export const MapToolbar: React.FC<MapToolbarProps> = ({
             }`}
           >
             <Hand className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">{getTranslation(lang, "panTool")}</span>
+            <span className="hidden xl:inline">{getTranslation(lang, "panTool")}</span>
           </button>
         </div>
 
@@ -126,8 +121,7 @@ export const MapToolbar: React.FC<MapToolbarProps> = ({
             <button
               key={item.radius}
               type="button"
-              disabled={isSolved}
-              aria-pressed={brushRadiusKm === item.radius}
+                aria-pressed={brushRadiusKm === item.radius}
               title={getTranslation(lang, item.titleKey)}
               onClick={() => {
                 playClickSound();
@@ -142,29 +136,24 @@ export const MapToolbar: React.FC<MapToolbarProps> = ({
               {item.label}
             </button>
           ))}
-          <span className="px-1.5 text-[11px] font-mono uppercase tracking-wide text-ink-500">km</span>
+          <span className="px-1.5 text-[12px] font-mono uppercase tracking-wide text-ink-500">km</span>
         </div>
 
-        {/* Land / Marine Snap Toggle */}
+        {/* Keep the brush inside the species' habitat realm */}
         <button
           type="button"
-          disabled={isSolved}
-          aria-pressed={snapToLand}
+          aria-pressed={stayInRealm}
           onClick={() => {
             playClickSound();
-            onToggleSnap();
+            onToggleStay();
           }}
-          title={snapToLand ? getTranslation(lang, "landSnap") : getTranslation(lang, "oceanSnap")}
+          title={stayInRealm ? realmLabel : getTranslation(lang, "paintAnywhere")}
           className={`flex shrink-0 snap-start items-center gap-1 rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
-            snapToLand
-              ? "border-accent-line bg-accent-soft text-accent-ink"
-              : "border-iucn-lc-edge bg-iucn-lc-fill text-iucn-lc-text"
+            stayInRealm ? "border-accent-line bg-accent-soft text-accent-ink" : "border-rule bg-paper-raised text-ink-500"
           }`}
         >
-          {snapToLand ? <TreePine className="h-3.5 w-3.5" /> : <Anchor className="h-3.5 w-3.5" />}
-          <span className="hidden md:inline">
-            {snapToLand ? getTranslation(lang, "landSnap") : getTranslation(lang, "oceanSnap")}
-          </span>
+          {realm === "Marine" || realm === "Coastal" ? <Anchor className="h-3.5 w-3.5" /> : <TreePine className="h-3.5 w-3.5" />}
+          <span>{stayInRealm ? realmLabel : getTranslation(lang, "paintAnywhere")}</span>
         </button>
       </div>
 
@@ -172,7 +161,7 @@ export const MapToolbar: React.FC<MapToolbarProps> = ({
       <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
         <button
           type="button"
-          disabled={!canUndo || isSolved}
+          disabled={!canUndo}
           aria-label={getTranslation(lang, "undo")}
           onClick={() => {
             playClickSound();
@@ -186,7 +175,7 @@ export const MapToolbar: React.FC<MapToolbarProps> = ({
 
         <button
           type="button"
-          disabled={!hasDrawn || isSolved}
+          disabled={!hasDrawn}
           aria-label={getTranslation(lang, "clear")}
           onClick={() => {
             playClickSound();
@@ -197,18 +186,6 @@ export const MapToolbar: React.FC<MapToolbarProps> = ({
         >
           <Trash2 className="h-3.5 w-3.5" />
         </button>
-
-        {!isSolved && (
-          <button
-            type="button"
-            disabled={!hasDrawn}
-            onClick={onSubmit}
-            className="flex items-center gap-1.5 rounded-md bg-accent px-4 py-1.5 text-xs sm:text-sm font-semibold text-paper-raised shadow-paper transition-colors hover:bg-accent-ink disabled:opacity-40 disabled:hover:bg-accent"
-          >
-            <CheckCircle2 className="h-4 w-4" />
-            <span>{getTranslation(lang, "submitGuess")}</span>
-          </button>
-        )}
       </div>
     </div>
   );

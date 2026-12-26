@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { GameMode, Language } from "../types/species";
 import { getTranslation } from "../lib/i18n";
+import { localePath } from "../lib/locale";
 import { getSoundMuted, setSoundMuted, playClickSound } from "../lib/sound";
 import { trackGameEvent } from "../lib/analytics";
 
@@ -56,11 +57,11 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-rule-strong bg-paper-raised/95 backdrop-blur-md shadow-[0_3px_0_-2px_rgba(217,208,186,0.9)]">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-3 py-1.5 sm:py-2.5 sm:px-6">
         {/* Brand Logo */}
         <div className="flex items-center gap-3">
           <Link
-            href="/"
+            href={localePath(lang, "/")}
             className="flex items-center gap-2 transition-opacity hover:opacity-90"
             onClick={() => onSelectMode("daily")}
           >
@@ -101,7 +102,7 @@ export const Header: React.FC<HeaderProps> = ({
                 playClickSound();
                 onSelectMode("daily");
               }}
-              className={`flex items-center gap-1.5 rounded-[3px] px-3 py-1.5 transition-all ${
+              className={`flex items-center gap-1.5 rounded-[3px] px-2.5 py-1.5 sm:px-3 transition-all ${
                 mode === "daily"
                   ? "bg-paper-raised text-ink-900 font-bold border border-rule-strong shadow-paper"
                   : "text-ink-500 hover:text-ink-900 border border-transparent"
@@ -123,7 +124,7 @@ export const Header: React.FC<HeaderProps> = ({
                 playClickSound();
                 onSelectMode("unlimited");
               }}
-              className={`flex items-center gap-1.5 rounded-[3px] px-3 py-1.5 transition-all ${
+              className={`flex items-center gap-1.5 rounded-[3px] px-2.5 py-1.5 sm:px-3 transition-all ${
                 mode === "unlimited"
                   ? "bg-paper-raised text-ink-900 font-bold border border-rule-strong shadow-paper"
                   : "text-ink-500 hover:text-ink-900 border border-transparent"
@@ -134,11 +135,11 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
 
             <Link
-              href="/archive"
-              className="flex items-center gap-1.5 rounded-[3px] px-3 py-1.5 text-ink-500 transition-all hover:text-ink-900"
+              href={localePath(lang, "/guide")}
+              className="flex items-center gap-1.5 rounded-[3px] px-2.5 py-1.5 sm:px-3 text-ink-500 transition-all hover:text-ink-900"
             >
               <BookOpen className="h-3.5 w-3.5" />
-              <span>{getTranslation(lang, "archive")}</span>
+              <span>{getTranslation(lang, "fieldGuide")}</span>
             </Link>
           </div>
 

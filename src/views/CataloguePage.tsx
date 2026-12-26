@@ -3,16 +3,16 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, BookOpen, Search } from "lucide-react";
-import speciesCatalog from "../../data/curated-species.json";
-import { HabitatRealm, DifficultyTier, IUCNStatus, Language, Species, TaxonClass } from "../../types/species";
-import { getIUCNLabel, getTranslation } from "../../lib/i18n";
-import { getStoredLanguage } from "../../lib/storage";
-import { trackGameEvent } from "../../lib/analytics";
+import { Search } from "lucide-react";
+import { HabitatRealm, DifficultyTier, IUCNStatus, Language } from "../types/species";
+import { PageHeader } from "../components/PageHeader";
+import { SiteFooter } from "../components/SiteFooter";
+import { CATALOGUE, TaxonFilter, matchesTaxon } from "../lib/catalogue";
+import { localePath } from "../lib/locale";
+import { getIUCNLabel, getTranslation } from "../lib/i18n";
+import { trackGameEvent } from "../lib/analytics";
 
 type I18nKey = Parameters<typeof getTranslation>[1];
-
-type ClassFilter = TaxonClass | "Fish" | "all";
 
 const REALM_LABEL_KEY: Record<HabitatRealm, I18nKey> = {
   Terrestrial: "realmTerrestrial",
@@ -37,16 +37,11 @@ const IUCN_CHIP_CLASSES: Record<IUCNStatus, string> = {
   EX: "bg-iucn-ex-fill text-iucn-ex-text border-iucn-ex-edge",
 };
 
-export default function ArchivePage() {
-  const speciesList = speciesCatalog as unknown as Species[];
+export function CataloguePage({ lang }: { lang: Language }) {
+  const speciesList = CATALOGUE;
   const [search, setSearch] = useState("");
-  const [selectedClass, setSelectedClass] = useState<ClassFilter>("all");
+  const [selectedClass, setSelectedClass] = useState<TaxonFilter>("all");
   const [selectedIucn, setSelectedIucn] = useState<IUCNStatus | "all">("all");
-  const [lang, setLang] = useState<Language>("en");
-
-  React.useEffect(() => {
-    setLang(getStoredLanguage());
-  }, []);
 
   // Debounced search/filter analytics: fires ~800ms after the user stops
   // typing or changes a filter, skipping the initial render.
@@ -75,11 +70,7 @@ export default function ArchivePage() {
       s.scientificName.toLowerCase().includes(search.toLowerCase()) ||
       s.order.toLowerCase().includes(search.toLowerCase());
 
-    const matchClass =
-      selectedClass === "all" ||
-      (selectedClass === "Fish"
-        ? s.taxonClass === "Actinopterygii" || s.taxonClass === "Chondrichthyes"
-        : s.taxonClass === selectedClass);
+    const matchClass = matchesTaxon(s.taxonClass, selectedClass);
     const matchIucn = selectedIucn === "all" || s.iucnStatus === selectedIucn;
 
     return matchSearch && matchClass && matchIucn;
@@ -87,25 +78,7 @@ export default function ArchivePage() {
 
   return (
     <div className="min-h-screen bg-paper-base text-ink-900 selection:bg-accent selection:text-paper-raised">
-      {/* Top Header */}
-      <header className="sticky top-0 z-40 border-b border-rule-strong bg-paper-raised/95 backdrop-blur px-4 py-3 sm:px-6">
-        <div className="mx-auto flex max-w-6xl items-center justify-between">
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-sm font-semibold text-ink-700 transition-colors hover:text-ink-900"
-          >
-            <ArrowLeft className="h-4 w-4 text-accent" />
-            <span>{t("backToGame")}</span>
-          </Link>
-
-          <div className="flex items-center gap-2">
-            <BookOpen className="h-4 w-4 text-accent" />
-            <h1 className="font-display text-sm sm:text-base font-semibold text-ink-900">
-              {t("catalogTitle")}
-            </h1>
-          </div>
-        </div>
-      </header>
+      <PageHeader lang={lang} />
 
       {/* Main Archive Content */}
       <main className="mx-auto max-w-6xl p-4 sm:p-6 space-y-6">
@@ -115,9 +88,9 @@ export default function ArchivePage() {
             <span className="specimen-label border-accent-line text-accent">
               {t("catalogEyebrow")}
             </span>
-            <h2 className="font-display text-2xl sm:text-3xl text-ink-900">
+            <h1 className="font-display text-2xl sm:text-3xl text-ink-900">
               {t("catalogHeading")}
-            </h2>
+            </h1>
             <p className="text-xs sm:text-sm text-ink-700 leading-relaxed">
               {t("catalogIntro").replace("{count}", String(speciesList.length))}
             </p>
@@ -149,7 +122,7 @@ export default function ArchivePage() {
               <select
                 id="archive-class-filter"
                 value={selectedClass}
-                onChange={(e) => setSelectedClass(e.target.value as ClassFilter)}
+                onChange={(e) => setSelectedClass(e.target.value as TaxonFilter)}
                 className="w-full rounded-md border border-rule bg-paper-raised py-2.5 px-3 text-xs sm:text-sm text-ink-900 focus:border-accent focus:outline-none"
               >
                 <option value="all">{t("filterAllClasses")}</option>
@@ -194,7 +167,7 @@ export default function ArchivePage() {
             return (
               <Link
                 key={s.id}
-                href={`/species/${s.id}`}
+                href={localePath(lang, `/species/${s.id}`)}
                 onClick={() =>
                   trackGameEvent("archive_species_clicked", {
                     species_id: s.id,
@@ -230,17 +203,13 @@ export default function ArchivePage() {
                     <span className="text-[12px] uppercase tracking-[0.14em] text-ink-500">
                       {s.taxonClass} · {s.order}
                     </span>
-                    <h3 className="font-display text-xl text-ink-900 transition-colors group-hover:text-accent-ink">
+                    <h2 className="font-display text-xl text-ink-900 transition-colors group-hover:text-accent-ink">
                       {locName}
-                    </h3>
+                    </h2>
                     <p className="font-display text-sm italic text-accent-ink">
                       {s.scientificName}
                     </p>
                   </div>
-
-                  <p className="text-xs text-ink-700 leading-relaxed line-clamp-2">
-                    {s.clues[0]?.[lang] || s.clues[0]?.en}
-                  </p>
 
                   <div className="flex items-center justify-between border-t border-rule pt-3 font-mono text-[12px] text-ink-500">
                     <span>{t(REALM_LABEL_KEY[s.realm])}</span>
@@ -254,6 +223,7 @@ export default function ArchivePage() {
           })}
         </div>
       </main>
+      <SiteFooter lang={lang} />
     </div>
   );
 }

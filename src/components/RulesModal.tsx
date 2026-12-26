@@ -13,21 +13,16 @@ interface RulesModalProps {
   lang: Language;
 }
 
-/** Strip a leading "N. " numeral prefix so it isn't duplicated next to the numeral roundel. */
-function stripLeadingNumber(text: string): string {
-  return text.replace(/^\s*\d+\.\s*/, "");
-}
-
 export const RulesModal: React.FC<RulesModalProps> = ({
   isOpen,
   onClose,
   lang,
 }) => {
-  const steps = [
-    { text: getTranslation(lang, "step1") },
-    { text: getTranslation(lang, "step2"), detail: getTranslation(lang, "step2Detail") },
-    { text: getTranslation(lang, "step3"), legend: true },
-    { text: getTranslation(lang, "step4") },
+  const steps: Array<{ text: string; detail?: string; legend?: boolean }> = [
+    { text: getTranslation(lang, "howStep1"), detail: getTranslation(lang, "step2Detail") },
+    { text: getTranslation(lang, "howStep2"), detail: getTranslation(lang, "bestCounts") },
+    { text: getTranslation(lang, "howStep3") },
+    { text: getTranslation(lang, "howStep4"), detail: getTranslation(lang, "scoreHow"), legend: true },
   ];
 
   const handleCtaClick = () => {
@@ -65,21 +60,21 @@ export const RulesModal: React.FC<RulesModalProps> = ({
                 {idx + 1}
               </span>
               <div className="flex-1">
-                <p className="font-semibold text-ink-900">{stripLeadingNumber(step.text)}</p>
+                <p className="font-semibold text-ink-900">{step.text}</p>
                 {step.detail && <p className="mt-1 text-xs text-ink-500">{step.detail}</p>}
                 {step.legend && (
                   <div className="mt-2 flex flex-wrap gap-3 text-xs">
                     <span className="flex items-center gap-1 text-paint-overlapInk">
                       <span className="h-2 w-2 rounded-[2px] bg-paint-overlap" />
-                      {getTranslation(lang, "overlapLegend")}
+                      {getTranslation(lang, "legendHit")}
                     </span>
                     <span className="flex items-center gap-1 text-paint-overestimateInk">
                       <span className="h-2 w-2 rounded-[2px] bg-paint-overestimate" />
-                      {getTranslation(lang, "overestimateLegend")}
+                      {getTranslation(lang, "legendOver")}
                     </span>
                     <span className="flex items-center gap-1 text-paint-missedInk">
                       <span className="h-2 w-2 rounded-[2px] bg-paint-missed" />
-                      {getTranslation(lang, "missedLegend")}
+                      {getTranslation(lang, "legendMissed")}
                     </span>
                   </div>
                 )}

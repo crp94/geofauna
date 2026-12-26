@@ -2,7 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Source_Sans_3, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import "./globals.css";
+import "../app/globals.css";
+import type { Language } from "../types/species";
+import { getTranslation } from "../lib/i18n";
+import { SITE_URL, alternatesFor, localePath } from "../lib/locale";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -29,64 +32,30 @@ export const viewport: Viewport = {
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
 };
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://geofauna.carlosrodriguezpardo.es"),
-  title: {
-    default: "GeoFauna — The Species Range Game",
-    template: "%s · GeoFauna",
-  },
-  description:
-    "Paint a species' range on a zoomable Robinson projection map. GeoFauna scores you against occurrence-derived open data from GBIF, with IUCN conservation context alongside every reveal. Play the daily expedition or the unlimited catalogue in English, Español, or Italiano.",
-  keywords: [
-    "GeoFauna",
-    "GBIF",
-    "species range",
-    "daily game",
-    "naturalist",
-    "Species distribution",
-    "Biodiversity game",
-    "Animal guessing game",
-    "Biogeography",
-    "IUCN Red List",
-    "Robinson projection",
-    "Conservation biology",
-    "Wildlife geography",
-    "Cityle sibling game",
-    "Open biodiversity data",
-  ],
+export function siteMetadata(lang: Language): Metadata {
+  const title = getTranslation(lang, "homeMetaTitle");
+  const description = getTranslation(lang, "homeMetaDescription");
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: title, template: "%s · GeoFauna" },
+    description,
   authors: [{ name: "Carlos Rodríguez-Pardo", url: "https://carlosrodriguezpardo.es" }],
   creator: "Carlos Rodríguez-Pardo",
   publisher: "Carlos Rodríguez-Pardo",
   applicationName: "GeoFauna",
-  alternates: {
-    canonical: "https://geofauna.carlosrodriguezpardo.es",
-    languages: {
-      "en-US": "https://geofauna.carlosrodriguezpardo.es",
-      "es-ES": "https://geofauna.carlosrodriguezpardo.es?lang=es",
-      "it-IT": "https://geofauna.carlosrodriguezpardo.es?lang=it",
-    },
-  },
+  alternates: alternatesFor(lang, "/"),
   openGraph: {
     type: "website",
-    locale: "en_US",
-    url: "https://geofauna.carlosrodriguezpardo.es",
+    locale: lang,
+    url: SITE_URL + localePath(lang, "/"),
     siteName: "GeoFauna",
-    title: "GeoFauna — The Species Range Game",
-    description:
-      "A naturalist's atlas of a game: paint species ranges on a zoomable Robinson map, scored against occurrence-derived GBIF data with honest, transparent provenance.",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "GeoFauna on a Robinson projection" }],
+    title,
+    description,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "GeoFauna" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "GeoFauna — The Species Range Game",
-    description:
-      "A naturalist's atlas of a game: paint species ranges on a zoomable Robinson map, scored against occurrence-derived GBIF data with honest, transparent provenance.",
-    creator: "@carlosrodriguezp",
-    images: ["/twitter-image"],
-  },
+  twitter: { card: "summary_large_image", title, description, creator: "@carlosrodriguezp", images: ["/twitter-image"] },
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -97,20 +66,17 @@ export const metadata: Metadata = {
     apple: "/brand/geofauna-favicon-192.png",
     shortcut: "/brand/geofauna-favicon-192.png",
   },
-};
+  };
+}
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+/** The <html> document. Each language has its own root layout, so `lang` is right before any script runs. */
+export function SiteDocument({ lang, children }: { lang: Language; children: React.ReactNode }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "VideoGame",
     name: "GeoFauna",
-    url: "https://geofauna.carlosrodriguezpardo.es",
-    description:
-      "An open-biodiversity species distribution deduction game where players paint animal ranges on an interactive Robinson projection map.",
+    url: SITE_URL + localePath(lang, "/"),
+    description: getTranslation(lang, "homeMetaDescription"),
     genre: ["Educational", "Trivia", "Science", "Geography"],
     operatingSystem: "Web Browser",
     applicationCategory: "Game",
@@ -137,7 +103,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${fraunces.variable} ${sourceSans.variable} ${plexMono.variable}`}>
+    <html lang={lang} className={`${fraunces.variable} ${sourceSans.variable} ${plexMono.variable}`}>
       <head>
         <script
           type="application/ld+json"

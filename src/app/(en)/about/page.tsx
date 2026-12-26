@@ -4,9 +4,10 @@ import Image from "next/image";
 import { ArrowLeft, Globe2, Shield, BookOpen, ExternalLink, Compass, Lock } from "lucide-react";
 
 export const metadata = {
-  title: "About & Open Data Science — GeoFauna",
+  title: "About and open data",
+  alternates: { canonical: "https://geofauna.carlosrodriguezpardo.es/about" },
   description:
-    "Scientific methodology, cartographic projections (Robinson projection), spatial IoU scoring metrics, and open biodiversity data sources behind GeoFauna.",
+    "Scientific methodology, the Robinson projection, how scoring works, and open biodiversity data sources behind GeoFauna.",
 };
 
 export default function AboutPage() {
@@ -59,23 +60,33 @@ export default function AboutPage() {
           </p>
         </section>
 
-        {/* Section 2: Spatial Evaluation Metric (IoU + Chamfer) */}
+        {/* Section 2: scoring */}
         <section className="plate space-y-4 rounded-lg bg-paper-raised p-6 sm:p-8">
           <div className="flex items-center gap-2.5 text-accent">
             <Shield className="h-5 w-5" />
-            <h2 className="font-display text-xl text-ink-900">Evaluation Metric: Cosine Area-Weighted IoU</h2>
+            <h2 className="font-display text-xl text-ink-900">How a survey is scored</h2>
           </div>
           <p className="text-xs sm:text-sm text-ink-700 leading-relaxed">
-            When a player submits a painted distribution mask, GeoFauna rasterizes the prediction onto a 1° × 1° geodesic sphere grid. To respect spherical geometry, each cell area at latitude φ is weighted by its true surface area cos(φ).
+            Your painting and the playable range are compared on a 1° × 1° grid, with every cell weighted by its true surface area. A cell you painted wrongly or missed costs its area multiplied by its distance to the edge it should have met, up to 300 km. A border drawn 100 km off costs a third of what a wrong region does.
           </p>
           <div className="rounded-md border border-rule bg-paper-sunken p-4 font-mono text-xs text-accent-ink">
-            {"IoU = Area(Predicted ∩ GroundTruth) / Area(Predicted ∪ GroundTruth) = TP / (TP + FP + FN)"}
+            {"accuracy = 1000 × (hit / (hit + Σ area × min(1, distance / 300 km)))^0.7"}
           </div>
           <p className="text-xs sm:text-sm text-ink-700 leading-relaxed">
-            The final score is 85% spherical IoU and 15% a symmetric nearest-miss measure, computed from both overpainted and missed cells with a 2,500 km cap. Dice/F1, precision, recall, mean miss distance, and guess-size ratio are reported separately so players can see whether their error was too broad, too narrow, or geographically displaced. An exact mask earns 1,000 points and Rank S.
+            The same rule applies to every species. An expedition has up to three surveys: the first is worth its full accuracy, the second 90% and the third 80%, and the best one counts. Before 26 December 2026 a different formula was used, so earlier averages are kept apart in your statistics.
+          </p>
+        </section>
+
+        <section className="plate space-y-4 rounded-lg bg-paper-raised p-6 sm:p-8">
+          <div className="flex items-center gap-2.5 text-accent">
+            <Globe2 className="h-5 w-5" />
+            <h2 className="font-display text-xl text-ink-900">Habitat clues and range edges</h2>
+          </div>
+          <p className="text-xs sm:text-sm text-ink-700 leading-relaxed">
+            Habitat data comes from <a className="text-accent-ink underline" href="https://doi.org/10.1038/s41597-026-07913-w">WorldTensor</a> (Rodriguez-Pardo and Tavoni, 2026, CC BY 4.0), averaged over 2015 to 2023 and packed onto the game&apos;s grid: air temperature, precipitation, elevation, greenness and human footprint on land; surface temperature, depth and chlorophyll at sea. The clue shows the values between the 5th and 95th percentile of a species&apos; range. The map shades every place that falls inside all of them.
           </p>
           <p className="text-xs sm:text-sm text-ink-700 leading-relaxed">
-            A compact endemic range and a continent-spanning one cannot fairly share one curve, so every species also carries a difficulty calibration computed at build time from its own truth mask: a baseline anchor (the best trivial guess — a bounding box, a filled continent, or a centroid disc) and an attainable anchor (the truth mask expanded by one fine-brush halo). Raw IoU is remapped through those two anchors before it becomes a score, so beating the best trivial guess lands around the middle of Rank C and reaching the attainable ceiling reaches Rank S — for every species, not just the large, easy-to-outline ones.
+            For &ldquo;Why does it end here?&rdquo;, the outermost cells of a range on each side are compared with the cells three steps further out. If most of those are sea (or land, for marine species), that is what is reported. Otherwise the layer with the largest consistent change is named, if it shifts by at least 0.3 global standard deviations. This describes what coincides with an edge. It does not show what causes it.
           </p>
         </section>
 
@@ -122,7 +133,7 @@ export default function AboutPage() {
             <li className="flex items-start gap-2">
               <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-[2px] bg-accent" />
               <div>
-                <strong className="text-ink-900">Natural Earth 1:110m:</strong> the public-domain vector land and boundary layer rendered beneath the game.
+                <strong className="text-ink-900">Natural Earth:</strong> public-domain land and borders (1:110m) beneath the game, and 1:10m coastlines to decide which cells can be painted as land, coast or sea.
               </div>
             </li>
             <li className="flex items-start gap-2">
@@ -164,7 +175,10 @@ export default function AboutPage() {
             Personal statistics — streaks, grades, history — live only in this browser's local storage. They are never sent anywhere and disappear if you clear your site data.
           </p>
           <p className="text-xs sm:text-sm text-ink-700 leading-relaxed">
-            An optional, anonymous daily community histogram can show how today's expedition went for everyone. When enabled, it records nothing but a score-band counter for the day — no account, no device identifier, no per-player record of any kind. The game is fully playable, with no functionality lost, when this feature is disabled or not configured.
+            An optional daily histogram can show how everyone did. When it is running, finishing a daily sends your score. The server adds one to a counter for that score band and keeps the counters for 40 days. To limit repeated submissions it also stores a one-way hash of your IP address, with a count, for 48 hours. There is no account and no record linking you to a score. The game works fully without it.
+          </p>
+          <p className="text-xs sm:text-sm text-ink-700 leading-relaxed">
+            Vercel Analytics counts page views and a few anonymous game events, such as a finished round and its score band.
           </p>
         </section>
       </main>

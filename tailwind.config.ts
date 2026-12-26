@@ -75,6 +75,9 @@ const config: Config = {
           overlapInk: paint.overlapInk,
           overestimateInk: paint.overestimateInk,
           missedInk: paint.missedInk,
+          habitat: paint.habitat,
+          habitatInk: paint.habitatInk,
+          pin: paint.pin,
         },
       },
       fontFamily: {
