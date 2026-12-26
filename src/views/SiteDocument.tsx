@@ -1,31 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Source_Sans_3, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import "../app/fonts.css";
 import "../app/globals.css";
 import type { Language } from "../types/species";
 import { getTranslation } from "../lib/i18n";
 import { SITE_URL, alternatesFor, localePath } from "../lib/locale";
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const sourceSans = Source_Sans_3({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
-  display: "swap",
-});
+/** The Latin files, which every page uses. The other alphabets in fonts.css load only when a page needs them. */
+const PRELOADED_FONTS = [
+  "fraunces-italic-latin-87310ee0.woff2",
+  "fraunces-latin-9234dcb1.woff2",
+  "ibm-plex-mono-400-latin-52de7009.woff2",
+  "ibm-plex-mono-500-latin-f17f5194.woff2",
+  "ibm-plex-mono-600-latin-5b771639.woff2",
+  "source-sans-3-latin-587435ca.woff2",
+];
 
 export const viewport: Viewport = {
   themeColor: "#F5F1E6",
@@ -103,8 +93,11 @@ export function SiteDocument({ lang, children }: { lang: Language; children: Rea
   };
 
   return (
-    <html lang={lang} className={`${fraunces.variable} ${sourceSans.variable} ${plexMono.variable}`}>
+    <html lang={lang}>
       <head>
+        {PRELOADED_FONTS.map((file) => (
+          <link key={file} rel="preload" href={`/fonts/${file}`} as="font" type="font/woff2" crossOrigin="anonymous" />
+        ))}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
