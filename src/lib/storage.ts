@@ -190,8 +190,9 @@ export function storeRound(round: StoredRound): void {
 const GUIDE_KEY = "geofauna_guide_v1";
 
 export interface GuideEntry {
-  best: number;
-  grade: ScoreResult["grade"];
+  /** Null while the only results come from the scoring before version 2, which is not comparable. */
+  best: number | null;
+  grade: ScoreResult["grade"] | null;
   plays: number;
   firstSeen: number;
 }
@@ -214,9 +215,10 @@ export function getFieldGuide(): FieldGuide {
 
 function addToGuide(guide: FieldGuide, speciesId: string, result: ScoreResult, when: number): void {
   const entry = guide[speciesId];
+  const isBest = result.scoringVersion === 2 && result.score >= (entry?.best ?? 0);
   guide[speciesId] = {
-    best: Math.max(entry?.best ?? 0, result.score),
-    grade: !entry || result.score > entry.best ? result.grade : entry.grade,
+    best: isBest ? result.score : entry?.best ?? null,
+    grade: isBest ? result.grade : entry?.grade ?? null,
     plays: (entry?.plays ?? 0) + 1,
     firstSeen: Math.min(entry?.firstSeen ?? when, when),
   };

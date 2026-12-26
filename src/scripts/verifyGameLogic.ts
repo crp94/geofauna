@@ -142,7 +142,7 @@ const load = (id: string): PlaySpecies => readJson(`species/${id}.json`);
   assert.equal(migrated.currentStreak, 4);
   assert.deepEqual(migrated.legacy, { gamesCompleted: 5, averageScore: 302, gradeCounts: { S: 0, A: 0, B: 1, C: 1, D: 3 } });
   assert.deepEqual(upgradeStats(migrated), migrated, "upgrading twice must change nothing");
-  assert.equal(getFieldGuide().koala.best, 302, "the field guide starts from past dailies");
+  assert.deepEqual([getFieldGuide().koala.plays, getFieldGuide().koala.best], [1, null], "past dailies are in the guide, without their old-formula scores");
 
   const after = recordGameResult("2026-12-26", "greater-flamingo", { ...perfect, score: 800 }, encodeRle(exactRange), true);
   assert.equal(after.currentStreak, 5, "the streak carries over the scoring change");

@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Language } from "../types/species";
 import { getTranslation } from "../lib/i18n";
 import { localePath } from "../lib/locale";
+import { LanguageLink } from "./LanguageLink";
 
 const link = "text-accent-ink underline decoration-rule hover:text-accent";
 
@@ -30,9 +31,9 @@ export function SiteFooter({ lang }: { lang: Language }) {
           <Link href={localePath(lang, "/archive")} className={link}>{t("catalogTitle")}</Link>
           <Link href={localePath(lang, "/guide")} className={link}>{t("fieldGuide")}</Link>
           <Link href="/about" hrefLang="en" className={link}>{t("about")}</Link>
-          <a href="/" hrefLang="en" lang="en" className={link}>English</a>
-          <a href="/es" hrefLang="es" lang="es" className={link}>Español</a>
-          <a href="/it" hrefLang="it" lang="it" className={link}>Italiano</a>
+          <LanguageLink to="en" className={link}>English</LanguageLink>
+          <LanguageLink to="es" className={link}>Español</LanguageLink>
+          <LanguageLink to="it" className={link}>Italiano</LanguageLink>
         </p>
         <p className="flex flex-wrap justify-center gap-x-4 gap-y-1">
           <span className="font-semibold">{t("moreGames")}</span>

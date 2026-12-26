@@ -88,6 +88,13 @@ interface Finished {
   maskRle: string;
 }
 
+/** The stored result of a daily that is already over, whichever tab finished it. */
+function savedDaily(dateKey: string, speciesId: string): Finished | null {
+  const progress = getDailyProgress(dateKey);
+  if (!progress?.completed || !progress.scoreResult || progress.speciesId !== speciesId) return null;
+  return { result: progress.scoreResult, maskRle: progress.drawnMaskRle ?? "" };
+}
+
 export function GamePage({ lang }: { lang: Language }) {
   const t = useCallback((key: TranslationKey) => getTranslation(lang, key), [lang]);
 
@@ -102,7 +109,7 @@ export function GamePage({ lang }: { lang: Language }) {
   const dayNumber = dateKey ? dayNumberFor(dateKey) : null;
   const speciesId = mode === "daily" ? (dayNumber ? dailySpeciesId(dayNumber) : null) : practiceId;
   const { species, failed, retry } = useSpecies(speciesId);
-  const roundKey = `${mode}:${dateKey}:${speciesId}:${round}`;
+  const roundKey = `${mode}:${mode === "daily" ? dateKey : ""}:${speciesId}:${round}`;
 
   // --- The expedition -----------------------------------------------------
   const [userMask, setUserMask] = useState<Uint8Array>(emptyMask);
@@ -129,6 +136,8 @@ export function GamePage({ lang }: { lang: Language }) {
   const [modal, setModal] = useState<"stats" | "rules" | "language" | null>(null);
   const [stats, setStats] = useState(getDefaultStats);
   const [countdown, setCountdown] = useState("");
+  /** Midnight has passed since the daily on screen began. */
+  const [newDay, setNewDay] = useState(false);
   const mapTop = useRef<HTMLDivElement>(null);
 
   // --- Start-up -------------------------------------------------------------
@@ -173,10 +182,9 @@ export function GamePage({ lang }: { lang: Language }) {
     let nextSurveys: Survey[] = [];
     let nextFinished: Finished | null = null;
     if (mode === "daily") {
-      const progress = getDailyProgress(dateKey);
       const stored = getStoredRound(dateKey, species.id);
-      if (progress?.completed && progress.scoreResult && progress.speciesId === species.id) {
-        nextFinished = { result: progress.scoreResult, maskRle: progress.drawnMaskRle ?? "" };
+      nextFinished = savedDaily(dateKey, species.id);
+      if (nextFinished) {
         nextMask = decodeRle(nextFinished.maskRle);
         nextSurveys = stored?.surveys ?? [];
       } else if (stored) {
@@ -195,13 +203,16 @@ export function GamePage({ lang }: { lang: Language }) {
   }, [species, roundKey]);
   const ready = species !== null && readyFor === roundKey;
 
-  // Roll over at midnight, but never pull an expedition away from someone on it.
-  const untouched = finished !== null || (surveys.length === 0 && undoStack.length === 0);
+  // Roll over at midnight, but never pull an expedition or its result away from someone on it.
+  const hasDrawn = useMemo(() => userMask.includes(1), [userMask]);
+  const untouched = !finished && !hasDrawn && surveys.length === 0 && undoStack.length === 0;
   useEffect(() => {
     if (!dateKey) return;
     const tick = () => {
       const now = new Date();
-      if (untouched || mode !== "daily") setDateKey(toLocalDateKey(now));
+      const today = toLocalDateKey(now);
+      setNewDay(today !== dateKey);
+      if (untouched || mode !== "daily") setDateKey(today);
       const minutes = Math.max(0, Math.ceil(msToLocalMidnight(now) / 60_000));
       setCountdown(`${Math.floor(minutes / 60)} h ${minutes % 60} min`);
     };
@@ -250,14 +261,16 @@ export function GamePage({ lang }: { lang: Language }) {
   }, [envBytes, heatKey]);
 
   // --- Painting ---------------------------------------------------------------
-  const hasDrawn = useMemo(() => userMask.includes(1), [userMask]);
   const lastRle = surveys.length ? surveys[surveys.length - 1].maskRle : null;
   const maskRle = useMemo(() => encodeRle(userMask), [userMask]);
   const changed = hasDrawn && maskRle !== lastRle;
 
   useEffect(() => {
     if (!ready || mode !== "daily" || finished || !dateKey || !species) return;
-    if (hasDrawn || surveys.length) storeRound({ dateKey, speciesId: species.id, surveys, maskRle });
+    // Another tab may have finished this day; its surveys must stay as they were filed.
+    if (savedDaily(dateKey, species.id)) return;
+    // An emptied map is saved too, or a reload would bring the cleared drawing back.
+    if (hasDrawn || surveys.length || getStoredRound(dateKey, species.id)) storeRound({ dateKey, speciesId: species.id, surveys, maskRle });
   }, [ready, mode, finished, dateKey, species, surveys, maskRle, hasDrawn]);
 
   const replaceMask = (next: Uint8Array) => {
@@ -274,6 +287,16 @@ export function GamePage({ lang }: { lang: Language }) {
   // --- Surveys ------------------------------------------------------------------
   const finish = (filed: Survey[]) => {
     if (!species || !truth || !dateKey) return;
+    const saved = mode === "daily" ? savedDaily(dateKey, species.id) : null;
+    if (saved) {
+      // Already finished in another tab: that result is the one that counts.
+      setFinished(saved);
+      setUserMask(decodeRle(saved.maskRle));
+      setSurveys(getStoredRound(dateKey, species.id)?.surveys ?? []);
+      setUndoStack([]);
+      setStats(getStoredStats());
+      return;
+    }
     const { result, best } = expeditionResult(filed.map((s) => decodeRle(s.maskRle)), truth);
     const counted = filed[best].maskRle;
     setFinished({ result, maskRle: counted });
@@ -284,6 +307,7 @@ export function GamePage({ lang }: { lang: Language }) {
       void confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 }, colors: [...confettiColors] });
     }
 
+    if (mode === "daily") storeRound({ dateKey, speciesId: species.id, surveys: filed, maskRle: counted });
     const updated = recordGameResult(dateKey, species.id, result, counted, mode === "daily");
     setStats(updated);
     const scoreBand = Math.floor(result.score / 100) * 100;
@@ -350,8 +374,15 @@ export function GamePage({ lang }: { lang: Language }) {
     trackGameEvent("unlimited_next_species", { difficulty, taxon });
     goTo(pickPractice());
   };
+  const startToday = () => {
+    setDateKey(toLocalDateKey(new Date()));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   const selectMode = (next: GameMode) => {
-    if (next === mode) return;
+    if (next === mode) {
+      if (next === "daily" && finished && newDay) startToday();
+      return;
+    }
     trackGameEvent("mode_switched", { from: mode, to: next });
     if (next === "unlimited" && !practiceId) setPracticeId(pickPractice());
     if (next === "daily") setTrip(null);
@@ -367,7 +398,7 @@ export function GamePage({ lang }: { lang: Language }) {
     const query = new URLSearchParams();
     if (mode === "unlimited" && practiceId) query.set("species", practiceId);
     if (trip) query.set("trip", trip);
-    window.location.assign(localePath(next, "/") + (query.size ? `?${query}` : ""));
+    window.location.assign(localePath(next, "/") + (query.toString() ? `?${query}` : ""));
   };
 
   // --- Text -------------------------------------------------------------------------
@@ -481,6 +512,7 @@ export function GamePage({ lang }: { lang: Language }) {
                   lang={lang}
                 />
                 <div className="mt-1.5 flex flex-wrap sm:min-h-5 items-center gap-x-4 gap-y-1 text-[12px] font-semibold text-ink-700">
+                  {finished && heatKey && !heat && envFailed && <span role="alert" className="text-danger">{t("layerFailed")}</span>}
                   {finished && !heat && (
                     <>
                       {legendItem("rounded-sm bg-paint-overlap", t("legendHit"))}
@@ -543,14 +575,14 @@ export function GamePage({ lang }: { lang: Language }) {
                   lang={lang}
                   heatKey={heatKey}
                   onSelectHeat={showLayer}
-                  onNext={mode === "unlimited" ? nextSpecies : undefined}
-                  nextLabel={trip ? t("tripNext") : t("playAgain")}
+                  onNext={mode === "unlimited" ? nextSpecies : newDay ? startToday : undefined}
+                  nextLabel={mode === "daily" ? t("newExpedition") : trip ? t("tripNext") : t("playAgain")}
                 >
                   {mode === "daily" && dateKey && (
                     <div className="space-y-2 border-t border-rule pt-3">
                       <DailyCommunityStats day={dateKey} score={finished.result.score} lang={lang} />
                       <div className="flex flex-wrap justify-between gap-3 text-[12px] text-ink-500">
-                        <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> {t("nextExpedition")} {countdown}</span>
+                        {!newDay && <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> {t("nextExpedition")} {countdown}</span>}
                         {yesterday && (
                           <Link href={localePath(lang, `/species/${yesterday.id}`)} onClick={() => trackGameEvent("yesterday_species_clicked", { species_id: yesterday.id })} className="flex items-center gap-1.5 text-accent-ink underline decoration-rule">
                             <History className="h-3.5 w-3.5" /> {t("yesterdaysSpecies")}: {localised(yesterday.commonName, lang)}

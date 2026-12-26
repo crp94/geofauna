@@ -68,7 +68,9 @@ export function GuidePage({ lang }: { lang: Language }) {
                   <Image src={s.image.url} alt="" fill sizes="(max-width: 640px) 50vw, 180px" className="object-cover" />
                 </span>
                 <span className="mt-1 block text-sm font-semibold leading-tight group-hover:text-accent-ink">{localised(s.commonName, lang)}</span>
-                <span className="text-[12px] text-ink-500">{fill(lang, "guideBest", { score: guide[s.id].best })} ({guide[s.id].grade})</span>
+                {guide[s.id].best !== null && (
+                  <span className="text-[12px] text-ink-500">{fill(lang, "guideBest", { score: guide[s.id].best! })} ({guide[s.id].grade})</span>
+                )}
               </Link>
             </li>
           ))}
