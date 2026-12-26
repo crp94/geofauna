@@ -16,7 +16,6 @@ import { ConservationCard } from "../components/ConservationCard";
 import { StatsModal } from "../components/StatsModal";
 import { RulesModal } from "../components/RulesModal";
 import { LanguageModal } from "../components/LanguageModal";
-import { DailyCommunityStats } from "../components/DailyCommunityStats";
 import { SiteFooter } from "../components/SiteFooter";
 import { CATALOGUE, TRIPS, TRIP_KEYS, TaxonFilter, TripKey, matchesTaxon, nextStop } from "../lib/catalogue";
 import { dailySpeciesId, dayNumberFor, msToLocalMidnight, toLocalDateKey } from "../lib/dailySchedule";
@@ -39,7 +38,6 @@ import {
 } from "../lib/storage";
 import { MAX_SURVEYS, Survey, expeditionResult, isComplete, surveyFeedback, surveyPoints, bestSurvey } from "../lib/survey";
 import { evaluatePrediction } from "../lib/scoring";
-import { submitDailyScore } from "../lib/dailyStats";
 import { playScoreReveal } from "../lib/sound";
 import { trackGameEvent } from "../lib/analytics";
 import { confettiColors } from "../lib/theme";
@@ -321,7 +319,6 @@ export function GamePage({ lang }: { lang: Language }) {
       duration_band: durationBand(Date.now() - viewedAt.current),
     });
     if (mode === "daily") {
-      void submitDailyScore(dateKey, result.score);
       trackGameEvent("daily_completed", {
         day_number: dayNumberFor(dateKey),
         grade: result.grade,
@@ -580,7 +577,6 @@ export function GamePage({ lang }: { lang: Language }) {
                 >
                   {mode === "daily" && dateKey && (
                     <div className="space-y-2 border-t border-rule pt-3">
-                      <DailyCommunityStats day={dateKey} score={finished.result.score} lang={lang} />
                       <div className="flex flex-wrap justify-between gap-3 text-[12px] text-ink-500">
                         {!newDay && <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> {t("nextExpedition")} {countdown}</span>}
                         {yesterday && (

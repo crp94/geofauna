@@ -6,11 +6,11 @@ GeoFauna is a naturalist-journal-styled daily species-range game (Next.js 14 App
 
 ```
 src/
-  app/                     Next.js routes: (en)/ at the root, [lang]/ for es and it, api/*. Pages are thin; the UI is in views/
+  app/                     Next.js routes: (en)/ at the root, [lang]/ for es and it. Pages are thin; the UI is in views/
   components/              React components (MapCanvas, MapToolbar, SpeciesCard, EvidenceBoard, ResultPanel, ConservationCard, modals, ui/)
   lib/                     App logic: theme.ts (design tokens), i18n.ts (all UI strings),
                             scoring.ts, survey.ts, dailySchedule.ts, envGrid.ts, maskMath.ts, viewTransform.ts, mapRenderer.ts,
-                            maskCompression.ts, projection.ts, dailyStats.ts, server/
+                            maskCompression.ts, projection.ts
   data/                    Build output + fetched data: curated-species.json (generated),
                             gbif-density/, gbif-occurrence-evidence.json (generated)
   scripts/                 Node/tsx build & pipeline scripts (see table below), plus:
@@ -41,7 +41,7 @@ Range masks are never hand-drawn. They are derived by the pipeline below from GB
 | `data:play` | Per-species play files (`src/data/species/`), paintable masks, habitat clues, range edges, trips, `public/ranges/*.png`. `-- --no-images` skips the pictures |
 | `data:env` | Rebuilds `public/data/env-grid.bin` from WorldTensor (needs `uv`) |
 | `test:logic` | `verifyGameLogic.ts` — scoring/game-logic assertions |
-| `test:units` | `verifyViewTransform.ts`, `verifyCalibration.ts`, `verifyGridOps.ts`, `verifyDailyStats.ts` |
+| `test:units` | `verifyViewTransform.ts`, `verifyMaskMath.ts`, `verifyGridOps.ts` |
 | `check` | `data:curate`, `data:play`, `typecheck` and all test scripts — run this before considering any change done |
 
 All tests are plain `tsx` assert-scripts (no test framework) — a failing assertion throws and exits non-zero. When you add pipeline or logic behavior, add or extend a `verify*.ts` script and wire it into `test:units` or `check` rather than inventing a new ad hoc check path.

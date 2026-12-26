@@ -30,7 +30,6 @@ Paint a species' native range on a zoomable, pannable Robinson projection map, t
 - **Cartography & Geodesy:** `d3-geo`, `d3-geo-projection` (`geoRobinson`), `topojson-client`, Natural Earth 1:110m; a layered canvas compositor with an affine view transform for zoom/pan
 - **Spatial Compression:** Compact Run-Length Encoded (RLE) bitmasks on a $360 \times 180$ grid ; each round loads one species file, not the whole catalogue
 - **Range data pipeline:** a reproducible, offline-deterministic pipeline (`src/scripts/`) that resolves species to GBIF backbone taxa, fetches occurrence density tiles, and derives playable masks with documented cleanup rules and automated QA gates — see [Data sources & provenance](#-data-sources--provenance)
-- **Optional daily community stats:** an anonymous, edge-runtime API (`/api/daily-score`, `/api/daily-stats`) backed by Upstash Redis, storing only score-band counters — fully feature-flagged, zero secrets required to build or deploy
 - **Audio:** Web Audio API tactile synthesizers for brush clicks and score fanfare chimes
 - **Analytics & SEO:** `@vercel/analytics`, `@vercel/speed-insights`, JSON-LD `schema.org/VideoGame`, dynamic OpenGraph cards (`/opengraph-image`, `/twitter-image`), XML sitemap and robots (`/api/` disallowed)
 
@@ -78,19 +77,16 @@ npm run build
 
 Open [http://localhost:3000](http://localhost:3000).
 
-`npm run check` runs data curation, `tsc --noEmit` and every assertion script; `npm run test:units` alone runs the colocated `tsx` assertion suites for the view-transform math, mask maths, grid operations, and the daily-stats backend. Both are plain Node scripts — no test framework dependency.
+`npm run check` runs data curation, `tsc --noEmit` and every assertion script; `npm run test:units` alone runs the colocated `tsx` assertion suites for the view-transform math, mask maths and grid operations. Both are plain Node scripts — no test framework dependency.
 
 ---
 
 ## 🔐 Environment variables
 
-GeoFauna builds and deploys with **zero required secrets**. Every variable below is optional and feature-flagged; the game works fully with none of them set.
+GeoFauna builds and deploys with **zero required secrets**. Every variable below is optional and used only by the data pipeline; the game works fully with none of them set.
 
 | Variable | Used for | Default when unset |
 |---|---|---|
-| `NEXT_PUBLIC_DAILY_STATS` | Enables the optional anonymous daily community histogram UI | Feature off |
-| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Upstash Redis REST credentials for the daily-stats backend (also accepts the Vercel Marketplace aliases `KV_REST_API_URL` / `KV_REST_API_TOKEN`) | Falls back to an in-memory store in `next dev`; API returns 503 in production |
-| `DAILY_STATS_SALT` | Salts the per-IP hash used for daily-stats rate limiting | A built-in default salt |
 | `GEOFAUNA_GBIF_DENSITY_ZOOM` | GBIF Maps API tile zoom level used by `data:gbif:fetch` | `2` |
 | `GEOFAUNA_GBIF_DELAY_MS` | Delay between GBIF requests (politeness/backoff) | `200` |
 | `GEOFAUNA_GBIF_MAX` | Caps the number of GBIF requests per pipeline run | Unlimited |
@@ -114,7 +110,7 @@ GeoFauna builds and deploys with **zero required secrets**. Every variable below
 
 ### 🔒 Privacy
 
-Personal stats (streaks, grades, history, field guide) live only in your browser's local storage and are never transmitted. The optional daily community histogram (behind `NEXT_PUBLIC_DAILY_STATS`) stores a score-band counter per day for 40 days and, to limit repeated submissions, a one-way hash of the sender's IP address for 48 hours. There are no accounts or per-player score records, and the game is fully playable with it disabled.
+Statistics, history, drawings and the field guide live only in your browser's local storage; there are no accounts and no server copy. Vercel Analytics counts page views and a few game events (such as a finished round with its species, grade, score band and streak band), and Vercel Speed Insights measures page speed.
 
 ---
 
