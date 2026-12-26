@@ -165,20 +165,17 @@ export default function AboutPage() {
           </p>
         </section>
 
-        {/* Section 5: Privacy & community stats */}
+        {/* Section 5: Privacy */}
         <section className="plate space-y-4 rounded-lg bg-paper-raised p-6 sm:p-8">
           <div className="flex items-center gap-2.5 text-accent">
             <Lock className="h-5 w-5" />
-            <h2 className="font-display text-xl text-ink-900">Privacy &amp; community stats</h2>
+            <h2 className="font-display text-xl text-ink-900">Privacy</h2>
           </div>
           <p className="text-xs sm:text-sm text-ink-700 leading-relaxed">
-            Personal statistics — streaks, grades, history — live only in this browser's local storage. They are never sent anywhere and disappear if you clear your site data.
+            Your statistics, history, drawings and field guide live only in this browser's local storage. There is no account and no server copy, so they disappear if you clear your site data.
           </p>
           <p className="text-xs sm:text-sm text-ink-700 leading-relaxed">
-            An optional daily histogram can show how everyone did. When it is running, finishing a daily sends your score. The server adds one to a counter for that score band and keeps the counters for 40 days. To limit repeated submissions it also stores a one-way hash of your IP address, with a count, for 48 hours. There is no account and no record linking you to a score. The game works fully without it.
-          </p>
-          <p className="text-xs sm:text-sm text-ink-700 leading-relaxed">
-            Vercel Analytics counts page views and a few anonymous game events, such as a finished round and its score band.
+            Vercel Analytics counts page views and a few game events, such as a finished round with its species, grade, score band and streak band. Vercel Speed Insights measures how fast pages load.
           </p>
         </section>
       </main>

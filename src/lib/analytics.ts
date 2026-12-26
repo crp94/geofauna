@@ -25,7 +25,6 @@ import { track } from "@vercel/analytics";
  * - k_band:           Math.round(zoomScale)           -> integer zoom step
  * - duration_band:   coarse bucket string, e.g. "0-10s" | "10-30s" | "30-60s" | "60s+"
  * - streak_band:     coarse bucket string, e.g. "0" | "1-2" | "3-6" | "7-13" | "14+"
- * - players_band:    "1-9" | "10-49" | "50-199" | "200+"
  * - position_band:   grid position bucket, e.g. index < 6 ? "top" : index < 18 ? "mid" : "deep"
  *
  * Keeping every property an id/enum/band (never a free-form value) is what
@@ -78,9 +77,6 @@ export type GameEventMap = {
 
   // --- src/components/SpeciesHero.tsx ---
   attribution_opened: { species_id: string };
-
-  // --- src/components/DailyCommunityStats.tsx ---
-  daily_stats_viewed: { players_band: "1-9" | "10-49" | "50-199" | "200+" };
 
   // --- src/components/RulesModal.tsx ---
   rules_completed: { via: "cta" | "close" };

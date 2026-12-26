@@ -176,13 +176,9 @@ export const translations = {
     footerSource: "Source on GitHub",
     moreGames: "Games & Projects",
 
-    // Daily / community
+    // Daily
     nextExpedition: "Next expedition in",
     yesterdaysSpecies: "Yesterday's species",
-    communityToday: "Today",
-    communityPlayers: "players",
-    communityAverage: "average",
-    communityPercentile: "you scored higher than {pct}% of naturalists",
     dayLabel: "Expedition",
 
     // Surveys, evidence, field guide
@@ -493,13 +489,9 @@ export const translations = {
     footerSource: "Código fuente en GitHub",
     moreGames: "Juegos y Proyectos",
 
-    // Daily / community
+    // Daily
     nextExpedition: "Próxima expedición en",
     yesterdaysSpecies: "Especie de ayer",
-    communityToday: "Hoy",
-    communityPlayers: "jugadores",
-    communityAverage: "media",
-    communityPercentile: "superaste al {pct}% de los naturalistas",
     dayLabel: "Expedición",
 
     // Surveys, evidence, field guide
@@ -810,13 +802,9 @@ export const translations = {
     footerSource: "Codice sorgente su GitHub",
     moreGames: "Giochi e Progetti",
 
-    // Daily / community
+    // Daily
     nextExpedition: "Prossima spedizione tra",
     yesterdaysSpecies: "Specie di ieri",
-    communityToday: "Oggi",
-    communityPlayers: "giocatori",
-    communityAverage: "media",
-    communityPercentile: "hai superato il {pct}% dei naturalisti",
     dayLabel: "Spedizione",
 
     // Surveys, evidence, field guide
