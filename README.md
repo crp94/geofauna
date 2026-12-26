@@ -26,7 +26,7 @@ Paint a species' native range on a zoomable, pannable Robinson projection map, t
 ## 🛠️ Tech Stack & Architecture
 
 - **Framework:** [Next.js 14](https://nextjs.org/) (App Router, React, TypeScript)
-- **Styling & type:** Tailwind CSS on a light "naturalist expedition journal" design-token system (`src/lib/theme.ts`); `next/font/google` — **Fraunces** (display serif), **Source Sans 3** (UI), **IBM Plex Mono** (coordinates/metrics/provenance)
+- **Styling & type:** Tailwind CSS on a light "naturalist expedition journal" design-token system (`src/lib/theme.ts`); fonts served from this site (`src/app/fonts.css`, `public/fonts/`) — **Fraunces** (display serif), **Source Sans 3** (UI), **IBM Plex Mono** (coordinates/metrics/provenance)
 - **Cartography & Geodesy:** `d3-geo`, `d3-geo-projection` (`geoRobinson`), `topojson-client`, Natural Earth 1:110m; a layered canvas compositor with an affine view transform for zoom/pan
 - **Spatial Compression:** Compact Run-Length Encoded (RLE) bitmasks on a $360 \times 180$ grid ; each round loads one species file, not the whole catalogue
 - **Range data pipeline:** a reproducible, offline-deterministic pipeline (`src/scripts/`) that resolves species to GBIF backbone taxa, fetches occurrence density tiles, and derives playable masks with documented cleanup rules and automated QA gates — see [Data sources & provenance](#-data-sources--provenance)
@@ -107,6 +107,7 @@ GeoFauna builds and deploys with **zero required secrets**. Every variable below
 - **Environmental layers:** [WorldTensor](https://doi.org/10.1038/s41597-026-07913-w) (Rodriguez-Pardo and Tavoni, 2026; [data](https://doi.org/10.5281/zenodo.19047618), CC BY 4.0), 2015–2023 averages resampled to the game's 1° grid.
 - **Cartography & Boundaries:** [Natural Earth](https://www.naturalearthdata.com/) public domain vector data (1:110m for the map, 1:10m coastlines for paintable cells).
 - **Wildlife Photography:** [Wikimedia Commons](https://commons.wikimedia.org/) images, each with a verified Creative Commons license (CC BY, CC BY-SA, or Public Domain), photographer credit, and source URL.
+- **Fonts:** Fraunces, Source Sans 3 and IBM Plex Mono, as built by [Google Fonts](https://fonts.google.com/), under the SIL Open Font License 1.1 (texts in `public/fonts/`).
 
 ### 🔒 Privacy
 

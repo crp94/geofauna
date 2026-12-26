@@ -41,7 +41,7 @@ Range masks are never hand-drawn. They are derived by the pipeline below from GB
 | `data:play` | Per-species play files (`src/data/species/`), paintable masks, habitat clues, range edges, trips, `public/ranges/*.png`. `-- --no-images` skips the pictures |
 | `data:env` | Rebuilds `public/data/env-grid.bin` from WorldTensor (needs `uv`) |
 | `test:logic` | `verifyGameLogic.ts` — scoring/game-logic assertions |
-| `test:units` | `verifyViewTransform.ts`, `verifyMaskMath.ts`, `verifyGridOps.ts` |
+| `test:units` | `verifyViewTransform.ts`, `verifyMaskMath.ts`, `verifyGridOps.ts`, `verifyFonts.ts` |
 | `check` | `data:curate`, `data:play`, `typecheck` and all test scripts — run this before considering any change done |
 
 All tests are plain `tsx` assert-scripts (no test framework) — a failing assertion throws and exits non-zero. When you add pipeline or logic behavior, add or extend a `verify*.ts` script and wire it into `test:units` or `check` rather than inventing a new ad hoc check path.
