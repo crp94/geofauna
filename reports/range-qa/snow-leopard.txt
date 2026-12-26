@@ -1,9 +1,11 @@
 snow-leopard (Terrestrial)
-cells=90 area=865624km² components=9
+cells=89 area=855558km² components=8
 params: yearMin=1970 (all-years fallback) threshold=1 closingRadius=1
-evidence agreement: 77.3% (17/22 evidence cells inside mask)
-area ratio vs previous shipped mask: 1.00 (previous=865624km²)
+overrides applied: remove
+evidence agreement: 72.7% (16/22 evidence cells inside mask)
+area ratio vs previous shipped mask: 1.00 (previous=855558km²)
 realm-consistency violations: 0
+WARNINGS: evidence-agreement: 72.7% of open-license evidence cells (16/22) fall inside the mask (warn floor 75%).
 
 Legend: # = mask only, . = evidence only, O = both, (blank) = neither
                                                                                           
@@ -19,7 +21,7 @@ Legend: # = mask only, . = evidence only, O = both, (blank) = neither
               .                                                    #O #                   
                                                         .     #OO   O ##                  
                  .                                           O OO                         
-                  O                                           OOO  ###                    
+                  .                                           OOO  ###                    
                                                                ##O  #O                    
                                                                  ##O                      
                                                                  .                        

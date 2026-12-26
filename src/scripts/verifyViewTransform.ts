@@ -10,6 +10,8 @@ import {
   panBy,
   pinchUpdate,
   clampView,
+  zoomClamped,
+  fitBox,
   composeDelta,
 } from "../lib/viewTransform";
 import {
@@ -177,16 +179,26 @@ const rand = makeLcg(0xc0ffee);
     const sy0 = clamped.k * y0 + clamped.ty;
     const sy1 = clamped.k * y1 + clamped.ty;
 
-    const overlapX = Math.min(sx1, width) - Math.max(sx0, 0);
-    const overlapY = Math.min(sy1, height) - Math.max(sy0, 0);
-    const spanX = sx1 - sx0;
-    const spanY = sy1 - sy0;
-    const minOverlapX = 0.25 * Math.min(spanX, width);
-    const minOverlapY = 0.25 * Math.min(spanY, height);
-
-    assert.ok(overlapX >= minOverlapX - 1e-6, `x overlap invariant violated: ${overlapX} < ${minOverlapX}`);
-    assert.ok(overlapY >= minOverlapY - 1e-6, `y overlap invariant violated: ${overlapY} < ${minOverlapY}`);
+    // The globe is centred while it fits, and otherwise covers the frame bar 12%.
+    for (const [lo, hi, frame, axis] of [[sx0, sx1, width, "x"], [sy0, sy1, height, "y"]] as const) {
+      if (hi - lo <= frame) assert.ok(Math.abs(lo - (frame - hi)) < 1e-6, `${axis}: a globe that fits must be centred`);
+      else assert.ok(lo <= 0.12 * frame + 1e-6 && hi >= 0.88 * frame - 1e-6, `${axis}: gap at the globe's edge (${lo}, ${hi})`);
+    }
   }
+
+  // Wheel up and down repeatedly off-centre: the map must come home, and must
+  // not drift while pinned at the zoom limit.
+  let view = IDENTITY;
+  for (let i = 0; i < 40; i++) view = zoomClamped(view, 1.5, 100, 90, width, height, sphereBounds);
+  const pinned = view;
+  view = zoomClamped(view, 1.5, 100, 90, width, height, sphereBounds);
+  assert.deepEqual(view, pinned, "zooming past the limit must not move the map");
+  for (let i = 0; i < 60; i++) view = zoomClamped(view, 0.7, 700, 400, width, height, sphereBounds);
+  assert.ok(view.k === 1 && Math.abs(view.tx) < 1e-6 && Math.abs(view.ty) < 1e-6, "zooming fully out must return to the start view");
+
+  const fitted = fitBox([200, 200, 260, 240], width, height, sphereBounds);
+  const [fx, fy] = baseToScreen(fitted, 230, 220);
+  assert.ok(fitted.k > 3 && Math.abs(fx - width / 2) < 1 && Math.abs(fy - height / 2) < 1, "fitBox must centre and magnify a small box");
 
   // Explicit custom min/max K options are respected.
   const custom = clampView({ k: 999, tx: 0, ty: 0 }, width, height, sphereBounds, { minK: 2, maxK: 10 });

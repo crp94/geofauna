@@ -195,7 +195,8 @@ export function maskFromBoxes(boxes: LonLatBox[]): Uint8Array {
 
   for (const box of boxes) {
     const [minX] = lonLatToGrid(box.minLon, 0);
-    const [maxX] = lonLatToGrid(box.maxLon, 0);
+    // 180° wraps to column 0, but as an eastern edge it means the last column.
+    const maxX = box.maxLon >= 180 ? GRID_WIDTH - 1 : lonLatToGrid(box.maxLon, 0)[0];
     const [, yForMinLat] = lonLatToGrid(0, box.minLat);
     const [, yForMaxLat] = lonLatToGrid(0, box.maxLat);
     const yStart = Math.min(yForMinLat, yForMaxLat);

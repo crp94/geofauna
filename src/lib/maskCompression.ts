@@ -137,16 +137,17 @@ export function paintGeodesicCircle(
 
   // Bounding box approximation in degrees
   const latDelta = Math.ceil(radiusKm / 111);
-  const cosLat = Math.max(0.1, Math.cos((centerLat * Math.PI) / 180));
-  const lonDelta = Math.ceil(radiusKm / (111 * cosLat));
-
-  const minX = Math.max(0, cx - lonDelta);
-  const maxX = Math.min(GRID_WIDTH - 1, cx + lonDelta);
+  const cosLat = Math.max(0.01, Math.cos((centerLat * Math.PI) / 180));
+  // Close to a pole the circle can span every meridian; sweep the whole row there.
+  const reachesPole = Math.abs(centerLat) + radiusKm / 111 >= 90;
+  const lonDelta = reachesPole ? GRID_WIDTH / 2 : Math.min(GRID_WIDTH / 2, Math.ceil((radiusKm / (111 * cosLat)) * 1.3) + 1);
   const minY = Math.max(0, cy - latDelta);
   const maxY = Math.min(GRID_HEIGHT - 1, cy + latDelta);
 
   for (let y = minY; y <= maxY; y++) {
-    for (let x = minX; x <= maxX; x++) {
+    for (let offset = -lonDelta; offset <= lonDelta; offset++) {
+      // Longitude wraps, so a stroke carries on across the 180° line.
+      const x = (cx + offset + GRID_WIDTH) % GRID_WIDTH;
       const idx = y * GRID_WIDTH + x;
 
       if (value === 1 && snapToLand && landMask && landMask[idx] === 0) {

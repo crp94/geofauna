@@ -1,9 +1,11 @@
 golden-poison-frog (Terrestrial)
-cells=4 area=49094km² components=3
+cells=3 area=36978km² components=2
 params: yearMin=1970 (all-years fallback) threshold=1 closingRadius=1
-evidence agreement: 100.0% (3/3 evidence cells inside mask)
-area ratio vs previous shipped mask: 1.00 (previous=49094km²)
+overrides applied: remove
+evidence agreement: 66.7% (2/3 evidence cells inside mask)
+area ratio vs previous shipped mask: 1.00 (previous=36978km²)
 realm-consistency violations: 0
+WARNINGS: evidence-agreement: 66.7% of open-license evidence cells (2/3) fall inside the mask (warn floor 75%).
 
 Legend: # = mask only, . = evidence only, O = both, (blank) = neither
                                                                                           
@@ -31,7 +33,7 @@ Legend: # = mask only, . = evidence only, O = both, (blank) = neither
                                                                                           
                                                                                           
                                                                                           
-                               O                                                          
+                               .                                                          
                                                                                           
                                                                                           
                                                                                           

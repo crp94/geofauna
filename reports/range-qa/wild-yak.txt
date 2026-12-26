@@ -1,10 +1,11 @@
 wild-yak (Terrestrial)
-cells=27 area=264101km² components=8
+cells=24 area=241776km² components=5
 params: yearMin=1970 (all-years fallback) threshold=1 closingRadius=1
-evidence agreement: 66.7% (2/3 evidence cells inside mask)
-area ratio vs previous shipped mask: 1.00 (previous=264101km²)
+overrides applied: remove
+evidence agreement: 0.0% (0/3 evidence cells inside mask)
+area ratio vs previous shipped mask: 1.00 (previous=241776km²)
 realm-consistency violations: 0
-WARNINGS: evidence-agreement: 66.7% of open-license evidence cells (2/3) fall inside the mask (warn floor 75%).
+WAIVED: evidence-agreement (The evidence sample has only 3 cells: two are the London and Stockholm records removed here, and the third (88.5E, 31.5N) is a real plateau cell that the pipeline's distance pruning drops.)
 
 Legend: # = mask only, . = evidence only, O = both, (blank) = neither
                                                                                           
@@ -14,10 +15,10 @@ Legend: # = mask only, . = evidence only, O = both, (blank) = neither
                                                                                           
                                                                                           
                                                                                           
-                                                 O                                        
+                                                 .                                        
                                                                                           
-                                             O                                            
-                                                                    #                     
+                                             .                                            
+                                                                                          
                                                                                           
                                                                      #                    
                                                                 ## ###                    

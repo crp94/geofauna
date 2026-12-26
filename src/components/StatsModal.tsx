@@ -3,7 +3,7 @@
 import React from "react";
 import { BarChart3, Flame, Trophy } from "lucide-react";
 import { GameStats, Language } from "../types/species";
-import { getTranslation } from "../lib/i18n";
+import { fill, getTranslation } from "../lib/i18n";
 import { Modal } from "./ui/Modal";
 
 interface StatsModalProps {
@@ -116,6 +116,13 @@ export const StatsModal: React.FC<StatsModalProps> = ({
           })}
         </div>
       </div>
+
+      {stats.legacy && (
+        <p className="mt-5 border-t border-rule pt-3 text-[12px] leading-relaxed text-ink-500">
+          {getTranslation(lang, "newScoringNote")}{" "}
+          {fill(lang, "earlierScoring", { n: stats.legacy.gamesCompleted, avg: stats.legacy.averageScore })}
+        </p>
+      )}
     </Modal>
   );
 };

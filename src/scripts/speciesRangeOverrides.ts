@@ -159,6 +159,8 @@ export const speciesRangeOverrides: Record<string, SpeciesRangeOverride> = {
   // regression, which is exactly the scenario D2.4's qaExceptions mechanism
   // exists for.
   "snow-leopard": {
+    // One cell in New Mexico is a museum record.
+    remove: [{ minLon: -108, maxLon: -105, minLat: 34, maxLat: 37 }],
     qaExceptions: [
       {
         metric: "area-ratio",
@@ -166,7 +168,7 @@ export const speciesRangeOverrides: Record<string, SpeciesRangeOverride> = {
           "Previous mask was a broad hand-typed 9.7M km² bounding box across Central/South Asia (68.5-105.5E, 26.5-52.5N), never validated against occurrence data. Snow leopards are notoriously undersampled (sparse citizen-science/GBIF coverage), so the honest occurrence-derived mask (865k km², 90 cells across 9 real mountain-range components) is necessarily much smaller — but it passes evidence-agreement cleanly, unlike the old box.",
       },
     ],
-    note: "Documents the area-ratio qaException above; no mask parameters are overridden for this species.",
+    note: "Documents the area-ratio qaException above; no mask parameters are overridden. The remove box drops a museum record in New Mexico.",
   },
   "polar-bear": {
     qaExceptions: [
@@ -357,5 +359,134 @@ export const speciesRangeOverrides: Record<string, SpeciesRangeOverride> = {
       },
     ],
     note: "Documents the evidence-agreement qaException above; no mask parameters are overridden for this species.",
+  },
+
+  // --- Captive, introduced and misplaced records ------------------------------
+  // GBIF keeps zoo, museum and escaped-pet records under the wild species. They
+  // are few, but real enough to survive the vagrant trim, and players were being
+  // scored on (and shown) them. Each box holds only such records.
+  "wild-yak": {
+    remove: [
+      { minLon: 0, maxLon: 20, minLat: 50, maxLat: 61 },
+      { minLon: 91, maxLon: 94, minLat: 46, maxLat: 49 },
+    ],
+    qaExceptions: [
+      {
+        metric: "evidence-agreement",
+        reason:
+          "The evidence sample has only 3 cells: two are the London and Stockholm records removed here, and the third (88.5E, 31.5N) is a real plateau cell that the pipeline's distance pruning drops.",
+      },
+    ],
+    note:
+      "Single cells in London, Stockholm and western Mongolia are zoo, museum or domestic yak records. The wild species lives only on the high plateau of the main cluster.",
+  },
+  "fossa": {
+    remove: [
+      { minLon: 6, maxLon: 9, minLat: 50, maxLat: 53 },
+      { minLon: -108, maxLon: -105, minLat: 34, maxLat: 37 },
+    ],
+    qaExceptions: [
+      {
+        metric: "evidence-agreement",
+        reason:
+          "The evidence sample has 11 cells. Four of the six outside the mask are zoo or museum records in Germany and the United States; the other two are isolated cells in Madagascar.",
+      },
+    ],
+    note:
+      "Two single cells, in Germany and New Mexico, are zoo or museum records. The species is endemic to Madagascar.",
+  },
+  "giant-panda": {
+    remove: [
+      { minLon: 12, maxLon: 15, minLat: 51, maxLat: 54 },
+      { minLon: -98, maxLon: -95, minLat: 37, maxLat: 40 },
+    ],
+    note:
+      "Two single cells, in Berlin and the central United States, are zoo or museum records.",
+  },
+  "okapi": {
+    remove: [
+      { minLon: 12, maxLon: 15, minLat: 51, maxLat: 54 },
+      { minLon: -83, maxLon: -80, minLat: 35, maxLat: 38 },
+      { minLon: -119, maxLon: -116, minLat: 31, maxLat: 34 },
+    ],
+    note:
+      "Three single cells, in Berlin, the eastern United States and San Diego, are zoo or museum records. The species is endemic to the Congo basin.",
+  },
+  "red-panda": {
+    remove: [
+      { minLon: -124, maxLon: -121, minLat: 46, maxLat: 49 },
+      { minLon: -108, maxLon: -105, minLat: 34, maxLat: 37 },
+    ],
+    note:
+      "Two single cells, in Seattle and New Mexico, are zoo or museum records.",
+  },
+  "panamanian-golden-frog": {
+    remove: [
+      { minLon: -108, maxLon: -105, minLat: 34, maxLat: 37 },
+    ],
+    note:
+      "One cell in New Mexico is a captive or museum record, not a wild population.",
+  },
+  "golden-poison-frog": {
+    remove: [
+      { minLon: -56, maxLon: -53, minLat: -13, maxLat: -10 },
+    ],
+    note:
+      "One cell in central Brazil, some 3,000 km from the only known population, is a misplaced or captive record.",
+  },
+  "panther-chameleon": {
+    remove: [
+      { minLon: -88, maxLon: -79, minLat: 24, maxLat: 31 },
+    ],
+    note:
+      "Florida holds escaped pets. The game asks for the native range, which is Madagascar.",
+  },
+  "green-anaconda": {
+    remove: [
+      { minLon: -88, maxLon: -79, minLat: 24, maxLat: 31 },
+    ],
+    note:
+      "Florida holds escaped pets. The game asks for the native range, in South America.",
+  },
+  "capybara": {
+    remove: [
+      { minLon: -88, maxLon: -79, minLat: 24, maxLat: 31 },
+    ],
+    note:
+      "Florida holds escaped animals. The game asks for the native range, in South America.",
+  },
+  "scarlet-macaw": {
+    remove: [
+      { minLon: 2, maxLon: 8, minLat: 49, maxLat: 54 },
+    ],
+    note:
+      "Cells in the Low Countries are escaped cage birds.",
+  },
+  "bald-eagle": {
+    remove: [
+      { minLon: 2, maxLon: 9, minLat: 49, maxLat: 54 },
+    ],
+    note:
+      "Cells in the Low Countries are captive or falconry birds. The species is native to North America only.",
+  },
+
+  // GBIF files dingoes and domestic dogs under Canis lupus, so the raw extent
+  // covered most of Australia and parts of South America, tropical Africa and
+  // south-east Asia.
+  "gray-wolf": {
+    clampTo: [
+      { minLon: -180, maxLon: -50, minLat: 18, maxLat: 85 },
+      { minLon: -12, maxLon: 180, minLat: 26, maxLat: 85 },
+      { minLon: 34, maxLon: 90, minLat: 12, maxLat: 26 },
+    ],
+    remove: [
+      { minLon: -161, maxLon: -154, minLat: 18, maxLat: 23 },
+      { minLon: -86, maxLon: -60, minLat: 18, maxLat: 27 },
+      { minLon: -12, maxLon: 32, minLat: 26, maxLat: 35.5 },
+      { minLon: 129, maxLon: 146, minLat: 30, maxLat: 46 },
+      { minLon: -11, maxLon: 2, minLat: 49.5, maxLat: 61 },
+    ],
+    note:
+      "GBIF includes dingoes and domestic dogs in Canis lupus. Limits the extent to the northern lands where wild gray wolves live or lived, and removes islands and coasts whose recent records can only be dogs: Hawaii, the Caribbean, Japan, Britain and Ireland. North Africa is removed because its wolves are now classed as Canis lupaster. Former range elsewhere is kept.",
   },
 };

@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import * as topojson from "topojson-client";
 import { geoContains } from "d3-geo";
-import { HabitatRealm, RangeProvenance, ScoreCalibration, Species } from "../types/species";
+import { RangeProvenance, Species } from "../types/species";
 import {
   GRID_WIDTH,
   GRID_HEIGHT,
@@ -12,10 +12,8 @@ import {
   gridToLonLat,
   getCellAreaKm2,
   lonLatToGrid,
-  paintGeodesicCircle,
 } from "../lib/maskCompression";
-import { computeAreaWeightedIoU, dilateMask, areaWeightedCentroid } from "../lib/calibration";
-import { intersect, maskFromBoxes, buildRealmMasks, dilate, countCells, LonLatBox } from "./lib/gridOps";
+import { countCells } from "./lib/gridOps";
 import { allCuratedSpecies } from "./fullSpeciesData";
 import type { DerivedMaskEntry } from "./buildRangeMasks";
 
@@ -67,20 +65,6 @@ for (const feat of features) {
 
 const landMaskRle = encodeRle(landMask);
 console.log(`Land mask generated: ${landMask.reduce((a, b) => a + b, 0)} land cells out of ${TOTAL_CELLS} total cells.`);
-
-// Realm masks (landTouch/oceanTouch/coastal), same construction the range
-// pipeline uses (buildRangeMasks.ts) — reused here so calibration baselines
-// (centroid discs, continent fill) are clipped consistently with how the
-// truth mask itself was realm-clipped.
-console.log("Building realm masks (landTouch/oceanTouch/coastal) for calibration baselines...");
-const realms = buildRealmMasks(countriesTopo);
-const coastalDilated = dilate(realms.coastal, 1);
-
-function realmClipMaskFor(realm: HabitatRealm): Uint8Array {
-  if (realm === "Marine") return realms.oceanTouch;
-  if (realm === "Coastal") return coastalDilated;
-  return realms.landTouch; // Terrestrial, Freshwater
-}
 
 function createRangeMask(
   regions: Array<{
@@ -144,124 +128,6 @@ function createRangeMask(
       maxLon === -180 ? 180 : maxLon,
       maxLat === -90 ? 90 : maxLat,
     ],
-  };
-}
-
-// --- Calibration (Workstream C1) -----------------------------------------
-// Closed-form, build-time-only difficulty anchors. See src/lib/calibration.ts
-// for the runtime consumer (calibrateIou) and its guard rails, which these
-// clamps intentionally mirror so every calibration this build produces is
-// valid by construction (isValidCalibration would accept it).
-const CAL_MIN_BASELINE = 0.02;
-const CAL_MAX_BASELINE = 0.85;
-const CAL_MIN_ATTAINABLE_MARGIN = 0.05;
-const CAL_DILATE_KM = 150;
-
-// Small, deliberately coarse continent bounding boxes for the "guess the
-// whole continent" trivial baseline. minLon > maxLon crosses the
-// antimeridian (matches the LonLatBox/maskFromBoxes convention). Overlap
-// between neighboring boxes (e.g. Asia/Europe near the Urals) is fine here —
-// this table only needs to produce a plausible upper bound for a trivial
-// guess, not a precise biogeographic partition.
-const CONTINENT_EXTENTS: Record<string, LonLatBox> = {
-  Africa: { minLon: -18, maxLon: 52, minLat: -35, maxLat: 38 },
-  Asia: { minLon: 26, maxLon: 180, minLat: -11, maxLat: 81 },
-  Europe: { minLon: -25, maxLon: 45, minLat: 34, maxLat: 72 },
-  NorthAmerica: { minLon: -170, maxLon: -50, minLat: 5, maxLat: 84 },
-  SouthAmerica: { minLon: -82, maxLon: -34, minLat: -56, maxLat: 13 },
-  OceaniaAustralia: { minLon: 110, maxLon: -150, minLat: -50, maxLat: 25 },
-  Antarctica: { minLon: -180, maxLon: 180, minLat: -90, maxLat: -60 },
-};
-
-function pointInBox(lon: number, lat: number, box: LonLatBox): boolean {
-  if (lat < box.minLat || lat > box.maxLat) return false;
-  if (box.minLon <= box.maxLon) return lon >= box.minLon && lon <= box.maxLon;
-  return lon >= box.minLon || lon <= box.maxLon; // antimeridian wedge
-}
-
-function continentBoxFor(lon: number, lat: number): LonLatBox | null {
-  for (const box of Object.values(CONTINENT_EXTENTS)) {
-    if (pointInBox(lon, lat, box)) return box;
-  }
-  return null;
-}
-
-function clamp(value: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, value));
-}
-
-/** Rebuilds the exact bbox-fill guess verifyGameLogic.ts's catalog sweep constructs from range.bounds, so baselines.bbox is numerically consistent with what that test independently recomputes. */
-function buildBboxMask(bounds: [number, number, number, number]): Uint8Array {
-  const [minLon, minLat, maxLon, maxLat] = bounds;
-  const [minX, maxY] = lonLatToGrid(minLon, minLat);
-  const [maxX, minY] = lonLatToGrid(maxLon, maxLat);
-  const xStart = Math.min(minX, maxX);
-  const xEnd = Math.max(minX, maxX);
-  const yStart = Math.min(minY, maxY);
-  const yEnd = Math.max(minY, maxY);
-
-  const mask = new Uint8Array(TOTAL_CELLS);
-  for (let y = yStart; y <= yEnd; y++) {
-    for (let x = xStart; x <= xEnd; x++) mask[y * GRID_WIDTH + x] = 1;
-  }
-  return mask;
-}
-
-const CENTROID_RADII_KM = [250, 500, 1000, 2000] as const;
-
-function computeCalibration(
-  truthMask: Uint8Array,
-  bounds: [number, number, number, number],
-  realm: HabitatRealm
-): ScoreCalibration {
-  const realmClipMask = realmClipMaskFor(realm);
-
-  const bboxMask = buildBboxMask(bounds);
-  const bboxIoU = computeAreaWeightedIoU(bboxMask, truthMask);
-
-  const centroid = areaWeightedCentroid(truthMask);
-  const centroidIoUs: Record<(typeof CENTROID_RADII_KM)[number], number> = {
-    250: 0,
-    500: 0,
-    1000: 0,
-    2000: 0,
-  };
-  let continentIoU = 0;
-
-  if (centroid) {
-    const [lon, lat] = centroid;
-    for (const radiusKm of CENTROID_RADII_KM) {
-      const discMask = new Uint8Array(TOTAL_CELLS);
-      paintGeodesicCircle(discMask, lon, lat, radiusKm, 1);
-      const clipped = intersect(discMask, realmClipMask);
-      centroidIoUs[radiusKm] = computeAreaWeightedIoU(clipped, truthMask);
-    }
-
-    const continentBox = continentBoxFor(lon, lat);
-    if (continentBox) {
-      const continentMask = intersect(maskFromBoxes([continentBox]), realms.landTouch);
-      continentIoU = computeAreaWeightedIoU(continentMask, truthMask);
-    }
-  }
-
-  const rawBaseline = Math.max(bboxIoU, continentIoU, centroidIoUs[250], centroidIoUs[500], centroidIoUs[1000], centroidIoUs[2000]);
-  const baselineIoU = clamp(rawBaseline, CAL_MIN_BASELINE, CAL_MAX_BASELINE);
-
-  const rawAttainable = computeAreaWeightedIoU(dilateMask(truthMask, CAL_DILATE_KM), truthMask);
-  const attainableIoU = Math.min(0.999, Math.max(rawAttainable, baselineIoU + CAL_MIN_ATTAINABLE_MARGIN));
-
-  return {
-    version: 1,
-    baselineIoU,
-    attainableIoU,
-    baselines: {
-      bbox: bboxIoU,
-      continent: continentIoU,
-      centroid250: centroidIoUs[250],
-      centroid500: centroidIoUs[500],
-      centroid1000: centroidIoUs[1000],
-      centroid2000: centroidIoUs[2000],
-    },
   };
 }
 
@@ -353,8 +219,6 @@ if (Object.keys(derivedMasks).length === 0) {
 // they do not validate the range mask as an authoritative range map.
 console.log(`Compiling ${allCuratedSpecies.length} curated species entries with linked GBIF & iNaturalist records...`);
 
-type CalibrationRow = { id: string; baselineIoU: number; attainableIoU: number; areaKm2: number };
-const calibrationRows: CalibrationRow[] = [];
 let derivedCount = 0;
 let fallbackCount = 0;
 
@@ -405,9 +269,6 @@ const finalSpeciesList: Species[] = allCuratedSpecies.map((s) => {
     );
   }
 
-  const calibration = computeCalibration(mask, bounds, s.realm);
-  calibrationRows.push({ id: s.id, baselineIoU: calibration.baselineIoU, attainableIoU: calibration.attainableIoU, areaKm2 });
-
   let occupiedCellsInsideLearningExtent = 0;
   const evidenceMask = evidenceInfo ? decodeRle(evidenceInfo.cellMaskRle) : undefined;
   if (evidenceMask) {
@@ -432,7 +293,6 @@ const finalSpeciesList: Species[] = allCuratedSpecies.map((s) => {
       nativeContinents: [],
       nativeBiomes: [],
       provenance,
-      calibration,
       evidence: evidenceInfo
         ? {
             sourceName: evidenceInfo.sourceName,
@@ -451,11 +311,6 @@ const finalSpeciesList: Species[] = allCuratedSpecies.map((s) => {
 });
 
 console.log(`\nRange mask sources: ${derivedCount} GBIF-derived, ${fallbackCount} editorial rangeConfig fallback.`);
-console.log("\nCalibration table (id | baselineIoU | attainableIoU | areaKm2):");
-for (const row of calibrationRows) {
-  console.log(`  ${row.id} | b=${row.baselineIoU.toFixed(3)} | a=${row.attainableIoU.toFixed(3)} | area=${row.areaKm2}km²`);
-}
-
 // Write curated-species.json
 const speciesOutputPath = path.join(outputDir, "curated-species.json");
 fs.writeFileSync(speciesOutputPath, JSON.stringify(finalSpeciesList, null, 2), "utf-8");

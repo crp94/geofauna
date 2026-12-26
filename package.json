@@ -19,10 +19,12 @@
     "data:gbif:masks": "tsx src/scripts/buildRangeMasks.ts",
     "data:gbif:qa": "tsx src/scripts/qaRangeMasks.ts",
     "data:images": "tsx src/scripts/optimizeSpeciesImages.ts",
-    "data:all": "npm run data:gbif:resolve && npm run data:gbif:fetch && npm run data:occurrences && npm run data:gbif:masks && npm run data:gbif:qa && npm run data:curate",
+    "data:all": "npm run data:gbif:resolve && npm run data:gbif:fetch && npm run data:occurrences && npm run data:gbif:masks && npm run data:gbif:qa && npm run data:curate && npm run data:play",
     "test:logic": "tsx src/scripts/verifyGameLogic.ts",
-    "test:units": "tsx src/scripts/verifyViewTransform.ts && tsx src/scripts/verifyCalibration.ts && tsx src/scripts/verifyGridOps.ts && tsx src/scripts/verifyDailyStats.ts",
-    "check": "npm run data:curate && npm run typecheck && npm run test:logic"
+    "test:units": "tsx src/scripts/verifyViewTransform.ts && tsx src/scripts/verifyMaskMath.ts && tsx src/scripts/verifyGridOps.ts && tsx src/scripts/verifyDailyStats.ts",
+    "check": "npm run data:curate && npm run data:play && npm run typecheck && npm run test:logic && npm run test:units",
+    "data:play": "tsx src/scripts/buildPlayData.ts",
+    "data:env": "uv run src/scripts/buildEnvGrid.py"
   },
   "dependencies": {
     "@upstash/redis": "^1.38.2",

@@ -1,8 +1,9 @@
 scarlet-macaw (Terrestrial)
-cells=582 area=7103739km² components=5
+cells=577 area=7065428km² components=4
 params: yearMin=1970 threshold=3 closingRadius=1
+overrides applied: remove
 evidence agreement: 96.7% (59/61 evidence cells inside mask)
-area ratio vs previous shipped mask: 1.00 (previous=7103739km²)
+area ratio vs previous shipped mask: 1.00 (previous=7065428km²)
 realm-consistency violations: 0
 
 Legend: # = mask only, . = evidence only, O = both, (blank) = neither
@@ -15,7 +16,7 @@ Legend: # = mask only, . = evidence only, O = both, (blank) = neither
                                                                                           
                                                                                           
                                                                                           
-                                              #                                           
+                                                                                          
                                                                                           
                                                                                           
                                                                                           

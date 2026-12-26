@@ -1,9 +1,11 @@
 giant-panda (Terrestrial)
-cells=41 area=442879km² components=10
+cells=39 area=425676km² components=8
 params: yearMin=1970 (all-years fallback) threshold=1 closingRadius=1
-evidence agreement: 77.8% (7/9 evidence cells inside mask)
-area ratio vs previous shipped mask: 1.00 (previous=442879km²)
+overrides applied: remove
+evidence agreement: 55.6% (5/9 evidence cells inside mask)
+area ratio vs previous shipped mask: 1.00 (previous=425676km²)
 realm-consistency violations: 0
+WARNINGS: evidence-agreement: 55.6% of open-license evidence cells (5/9) fall inside the mask (warn floor 75%).
 
 Legend: # = mask only, . = evidence only, O = both, (blank) = neither
                                                                                           
@@ -15,10 +17,10 @@ Legend: # = mask only, . = evidence only, O = both, (blank) = neither
                                                                                           
                                                                                           
                                               .                                           
-                                                O                                         
+                                                .                                         
                                                                                           
                                                                                           
-                    O                                                  O                  
+                    .                                                  O                  
                                                                                           
                                                                      #O## #               
                                                                       O #                 

@@ -3,21 +3,21 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { GeoProjection, geoCircle, geoPath } from "d3-geo";
 import { Minus, Plus, RotateCcw } from "lucide-react";
-import { Language, Species, ScoreResult } from "../types/species";
+import { HabitatRealm, Language } from "../types/species";
 import { getTranslation } from "../lib/i18n";
 import {
   GRID_WIDTH,
   decodeRle,
   lonLatToGrid,
   paintGeodesicCircle,
-  unionMasks,
 } from "../lib/maskCompression";
 import { createRobinsonProjection, lonLatToScreen } from "../lib/projection";
 import {
   ViewTransform,
   IDENTITY,
   screenToBase,
-  zoomAtPoint,
+  zoomClamped,
+  fitBox,
   panBy,
   pinchUpdate,
   clampView,
@@ -28,30 +28,52 @@ import {
   MapPalette,
   buildCellGeometry,
   renderBaseLayer,
+  maskBox,
+  renderHeatLayer,
   renderMaskLayer,
+  renderOutline,
   renderRevealLayer,
   visibleGridBounds,
 } from "../lib/mapRenderer";
-import { map as mapTokens, paint as paintTokens } from "../lib/theme";
+import { envRamp, ink, map as mapTokens, paint as paintTokens, paper } from "../lib/theme";
 import { playPaintTick } from "../lib/sound";
 import { trackGameEvent } from "../lib/analytics";
-import landMaskData from "../data/land-mask.json";
+import habitatMasks from "../data/habitat-masks.json";
 import worldTopo from "../data/world-110m.json";
 
 type Tool = "brush" | "eraser" | "pan";
 type InteractionMode = "idle" | "paint" | "pan" | "pinch";
 
+/** One environmental layer to shade after the reveal, with the packed values its colors span. */
+export interface HeatLayer {
+  plane: Uint8Array;
+  span: [number, number];
+}
+
 interface MapCanvasProps {
-  species: Species;
+  /** Changes whenever a new round starts, which returns the map to its start view. */
+  roundKey: string;
+  realm: HabitatRealm;
   tool: Tool;
   brushRadiusKm: number;
-  snapToLand: boolean;
+  stayInRealm: boolean;
   userMask: Uint8Array;
   onUpdateMask: (newMask: Uint8Array) => void;
-  isSolved: boolean;
-  scoreResult?: ScoreResult;
+  /** The range itself. Null until the expedition is over. */
+  truth: Uint8Array | null;
+  habitat: Uint8Array | null;
+  sightings: Array<[number, number]>;
+  heat: HeatLayer | null;
   lang: Language;
 }
+
+const landMask = decodeRle(habitatMasks.land);
+const coastMask = decodeRle(habitatMasks.coast);
+const seaMask = decodeRle(habitatMasks.sea);
+const paintableFor = (realm: HabitatRealm) => (realm === "Marine" ? seaMask : realm === "Coastal" ? coastMask : landMask);
+
+const coordinates = ({ lat, lon }: { lat: number; lon: number }) =>
+  `${Math.abs(lat)}°${lat >= 0 ? "N" : "S"} ${Math.abs(lon)}°${lon >= 0 ? "E" : "W"}`;
 
 /** Module-scope so the "used zoom at least once" analytics event fires only
  * once per browser session/page-load, not once per MapCanvas mount (e.g.
@@ -68,15 +90,20 @@ function computeSphereBounds(projection: GeoProjection): [number, number, number
 }
 
 export const MapCanvas: React.FC<MapCanvasProps> = ({
-  species,
+  roundKey,
+  realm,
   tool,
   brushRadiusKm,
-  snapToLand,
+  stayInRealm,
   userMask,
   onUpdateMask,
-  isSolved,
+  truth,
+  habitat,
+  sightings,
+  heat,
   lang,
 }) => {
+  const isSolved = truth !== null;
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const baseLayerRef = useRef<HTMLCanvasElement | null>(null);
@@ -121,19 +148,6 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
   });
   dimensionsRef.current = dimensions;
 
-  const landMask = useMemo(() => decodeRle(landMaskData.rle), []);
-  const groundTruthMask = useMemo(() => decodeRle(species.range.rleMask), [species.range.rleMask]);
-
-  // A cell must always be paintable when it's part of the current species'
-  // true range, even if the land mask's stricter cell-center test misses it
-  // (e.g. small islands absent from the land polygon data). This does not
-  // leak new information: groundTruthMask is already present in the bundled
-  // catalog data the client loads for every species.
-  const paintableLandMask = useMemo(
-    () => unionMasks(landMask, groundTruthMask),
-    [landMask, groundTruthMask]
-  );
-
   const palette: MapPalette = useMemo(
     () => ({
       canvasBg: mapTokens.canvasBg,
@@ -175,14 +189,18 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
 
       const bounds = visibleGridBounds(baseProjection, view, width, height);
 
-      if (isSolved) {
-        renderRevealLayer(paintCtx, userMask, groundTruthMask, geometry, palette, bounds, dpr, view.k);
+      if (truth && heat) {
+        renderHeatLayer(paintCtx, heat.plane, heat.span, geometry, envRamp, bounds, dpr, view.k);
+        renderOutline(paintCtx, truth, geometry, ink[900], paper.raised, bounds, dpr, view.k);
+      } else if (truth) {
+        renderRevealLayer(paintCtx, userMask, truth, geometry, palette, bounds, dpr, view.k);
       } else {
+        if (habitat) renderMaskLayer(paintCtx, habitat, geometry, paintTokens.habitat, bounds, dpr, view.k);
         const visible = strokeMaskRef.current ?? userMask;
         renderMaskLayer(paintCtx, visible, geometry, palette.brush, bounds, dpr, view.k);
       }
     },
-    [isSolved, userMask, groundTruthMask, palette]
+    [truth, heat, habitat, userMask, palette]
   );
 
   const requestComposite = useCallback(() => {
@@ -279,6 +297,21 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
     // Reset to a plain DPR scale for CSS-pixel-unit chrome drawing below.
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+    if (sightings.length > 0) {
+      const projection = createRobinsonProjection(width, height, null, liveViewRef.current).projection;
+      for (const [lon, lat] of sightings) {
+        const point = lonLatToScreen(projection, lon, lat);
+        if (!point) continue;
+        ctx.beginPath();
+        ctx.arc(point[0], point[1], 6, 0, 2 * Math.PI);
+        ctx.fillStyle = paintTokens.pin;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = paper.raised;
+        ctx.stroke();
+      }
+    }
+
     const hoverPt = hoverLonLatRef.current;
     const showCursor =
       hoverPt && !isSolved && (tool === "brush" || tool === "eraser") && modeRef.current !== "pinch";
@@ -292,7 +325,7 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
       ctx.strokeStyle = tool === "eraser" ? paintTokens.eraserPreview : paintTokens.brush;
       ctx.stroke();
     }
-  }, [isSolved, tool, brushRadiusKm]);
+  }, [isSolved, tool, brushRadiusKm, sightings]);
   compositeFrameRef.current = compositeFrame;
 
   // ---------------------------------------------------------------------
@@ -309,8 +342,9 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
       }
     };
     handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    const observer = new ResizeObserver(handleResize);
+    if (containerRef.current) observer.observe(containerRef.current);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -342,23 +376,13 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dimensions.width, dimensions.height]);
 
-  // New species: return to a neutral view rather than keeping whatever
-  // zoom/pan the previous species ended on.
-  useEffect(() => {
-    liveViewRef.current = IDENTITY;
-    settledViewRef.current = IDENTITY;
-    setViewK(1);
-    scheduleSettle(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [species.id]);
-
   // External mask-data changes (undo/clear/commit/solve toggle) redraw the
   // paint layer; painting itself calls renderPaintLayer directly and does
   // not depend on this effect.
   useEffect(() => {
     renderPaintLayer(settledViewRef.current);
     requestComposite();
-  }, [userMask, isSolved, groundTruthMask, renderPaintLayer, requestComposite]);
+  }, [sightings, renderPaintLayer, requestComposite]);
 
   // Brush/eraser cursor preview needs to refresh even without pointer
   // movement (e.g. changing brush size from the toolbar while hovering).
@@ -388,12 +412,7 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
   const zoomByStep = useCallback(
     (factor: number) => {
       const { width, height } = dimensionsRef.current;
-      const nextView = clampView(
-        zoomAtPoint(liveViewRef.current, factor, width / 2, height / 2),
-        width,
-        height,
-        sphereBoundsRef.current
-      );
+      const nextView = zoomClamped(liveViewRef.current, factor, width / 2, height / 2, width, height, sphereBoundsRef.current);
       liveViewRef.current = nextView;
       setViewK(nextView.k);
       requestComposite();
@@ -403,40 +422,65 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
     [requestComposite, scheduleSettle, noteZoomUsed]
   );
 
-  const resetView = useCallback(() => {
-    if (resetAnimRef.current !== null) {
-      cancelAnimationFrame(resetAnimRef.current);
+  const animateTo = useCallback(
+    (target: ViewTransform, duration = 250) => {
+      if (resetAnimRef.current !== null) cancelAnimationFrame(resetAnimRef.current);
       resetAnimRef.current = null;
-    }
-    const start = liveViewRef.current;
-    if (Math.abs(start.k - 1) < 1e-6 && Math.abs(start.tx) < 1e-6 && Math.abs(start.ty) < 1e-6) {
-      return;
-    }
-    const startTime = performance.now();
-    const duration = 250;
-    const ease = (t: number) => 1 - Math.pow(1 - t, 3);
-
-    const step = (now: number) => {
-      const t = Math.min(1, (now - startTime) / duration);
-      const e = ease(t);
-      const next: ViewTransform = {
-        k: start.k + (1 - start.k) * e,
-        tx: start.tx * (1 - e),
-        ty: start.ty * (1 - e),
-      };
-      liveViewRef.current = next;
-      setViewK(next.k);
-      requestComposite();
-      if (t < 1) {
-        resetAnimRef.current = requestAnimationFrame(step);
-      } else {
-        resetAnimRef.current = null;
-        liveViewRef.current = IDENTITY;
+      const start = liveViewRef.current;
+      const arrive = () => {
+        liveViewRef.current = target;
+        setViewK(target.k);
         scheduleSettle(true);
-      }
-    };
-    resetAnimRef.current = requestAnimationFrame(step);
-  }, [requestComposite, scheduleSettle]);
+      };
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return arrive();
+      const startTime = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, Math.max(0, (now - startTime) / duration));
+        const e = 1 - Math.pow(1 - t, 3);
+        const mix = (from: number, to: number) => from + (to - from) * e;
+        liveViewRef.current = { k: mix(start.k, target.k), tx: mix(start.tx, target.tx), ty: mix(start.ty, target.ty) };
+        requestComposite();
+        if (t < 1) {
+          resetAnimRef.current = requestAnimationFrame(step);
+        } else {
+          resetAnimRef.current = null;
+          arrive();
+        }
+      };
+      resetAnimRef.current = requestAnimationFrame(step);
+    },
+    [requestComposite, scheduleSettle]
+  );
+
+  /** A gesture always wins over a running animation. */
+  const stopAnimation = useCallback(() => {
+    if (resetAnimRef.current !== null) cancelAnimationFrame(resetAnimRef.current);
+    resetAnimRef.current = null;
+  }, []);
+
+  const resetView = useCallback(() => animateTo(IDENTITY), [animateTo]);
+
+  // A new round starts from the whole world.
+  useEffect(() => {
+    stopAnimation();
+    strokeMaskRef.current = null;
+    modeRef.current = "idle";
+    liveViewRef.current = IDENTITY;
+    scheduleSettle(true);
+  }, [roundKey, scheduleSettle, stopAnimation]);
+
+  // The reveal closes in on the range and the player's own painting.
+  useEffect(() => {
+    const geometry = cellGeomRef.current;
+    if (!truth || !geometry) return;
+    const both = new Uint8Array(truth);
+    for (let i = 0; i < both.length; i++) if (userMask[i]) both[i] = 1;
+    const box = maskBox(both, geometry);
+    const { width, height } = dimensionsRef.current;
+    if (box) animateTo(fitBox(box, width, height, sphereBoundsRef.current), 900);
+    // Only the reveal itself moves the map; later repaints must not.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [truth, dimensions.width]);
 
   // Transient hint nudging the player to zoom in when a very fine brush is
   // selected while still zoomed out.
@@ -466,7 +510,10 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
 
   const handleWheel = useCallback(
     (e: WheelEvent) => {
+      // Fully zoomed out, scrolling on carries the page along instead of trapping it.
+      if (e.deltaY > 0 && !e.ctrlKey && liveViewRef.current.k <= 1.001) return;
       e.preventDefault();
+      stopAnimation();
       const canvas = canvasRef.current;
       if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
@@ -478,19 +525,14 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
       // reports much larger deltaY per physical gesture than wheel spin.
       const sensitivity = e.ctrlKey ? 0.02 : 0.0025;
       const factor = Math.pow(2, -e.deltaY * sensitivity);
-      const nextView = clampView(
-        zoomAtPoint(liveViewRef.current, factor, x, y),
-        width,
-        height,
-        sphereBoundsRef.current
-      );
+      const nextView = zoomClamped(liveViewRef.current, factor, x, y, width, height, sphereBoundsRef.current);
       liveViewRef.current = nextView;
       setViewK(nextView.k);
       requestComposite();
       scheduleSettle();
       noteZoomUsed(nextView.k);
     },
-    [requestComposite, scheduleSettle, noteZoomUsed]
+    [requestComposite, scheduleSettle, noteZoomUsed, stopAnimation]
   );
   const handleWheelRef = useRef(handleWheel);
   handleWheelRef.current = handleWheel;
@@ -527,6 +569,9 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
     };
   }, []);
 
+  const moveCursorRef = useRef<(key: string, degrees: number) => void>(() => {});
+  const paintAtCursorRef = useRef<() => void>(() => {});
+
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -535,7 +580,7 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
         (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
       if (typing) return;
 
-      if (e.code === "Space" && !e.repeat) {
+      if (e.code === "Space" && !e.repeat && target?.tagName !== "BUTTON") {
         setSpaceHeld(true);
       }
 
@@ -550,6 +595,14 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
       } else if (e.key === "0") {
         e.preventDefault();
         resetView();
+      } else if (e.key.startsWith("Arrow")) {
+        e.preventDefault();
+        moveCursorRef.current(e.key, e.shiftKey ? 10 : 2);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        paintAtCursorRef.current();
+      } else if (e.code === "Space") {
+        e.preventDefault();
       }
     },
     [zoomByStep, resetView]
@@ -609,9 +662,9 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
 
       let statusKey: "landLabel" | "oceanLabel" | "hoverHit" | "hoverOver" | "hoverMissed" =
         landMask[idx] === 1 ? "landLabel" : "oceanLabel";
-      if (isSolved) {
+      if (truth) {
         const u = userMask[idx] === 1;
-        const g = groundTruthMask[idx] === 1;
+        const g = truth[idx] === 1;
         if (u && g) statusKey = "hoverHit";
         else if (u && !g) statusKey = "hoverOver";
         else if (!u && g) statusKey = "hoverMissed";
@@ -623,7 +676,7 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
         status: getTranslation(lang, statusKey),
       };
     },
-    [isSolved, userMask, groundTruthMask, landMask, lang]
+    [truth, userMask, lang]
   );
 
   const paintAt = useCallback(
@@ -648,11 +701,11 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
         lat,
         brushRadiusKm,
         paintVal,
-        paintableLandMask,
-        snapToLand && species.realm !== "Marine"
+        paintableFor(realm),
+        stayInRealm
       );
     },
-    [tool, brushRadiusKm, paintableLandMask, snapToLand, species.realm]
+    [tool, brushRadiusKm, stayInRealm, realm]
   );
 
   /**
@@ -679,9 +732,42 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
     [brushRadiusKm]
   );
 
+  // Keyboard play: arrows move the brush over the map, Enter paints.
+  moveCursorRef.current = (key, degrees) => {
+    const from = hoverLonLatRef.current ?? { lon: 0, lat: 20 };
+    const step = Math.max(1, degrees / Math.sqrt(liveViewRef.current.k));
+    const lon = from.lon + (key === "ArrowRight" ? step : key === "ArrowLeft" ? -step : 0);
+    const lat = from.lat + (key === "ArrowUp" ? step : key === "ArrowDown" ? -step : 0);
+    const next = { lon: ((lon + 540) % 360) - 180, lat: Math.max(-89, Math.min(89, lat)) };
+    const base = baseProjectionRef.current && lonLatToScreen(baseProjectionRef.current, next.lon, next.lat);
+    if (!base) return;
+    const { width, height } = dimensionsRef.current;
+    const { k, tx, ty } = liveViewRef.current;
+    const x = base[0] * k + tx;
+    const y = base[1] * k + ty;
+    const margin = 40;
+    if (x < margin || x > width - margin || y < margin || y > height - margin) {
+      liveViewRef.current = clampView(panBy(liveViewRef.current, width / 2 - x, height / 2 - y), width, height, sphereBoundsRef.current);
+      scheduleSettle();
+    }
+    hoverLonLatRef.current = next;
+    const view = liveViewRef.current;
+    setHoverInfo(computeHoverInfo(base[0] * view.k + view.tx, base[1] * view.k + view.ty));
+    requestComposite();
+  };
+  paintAtCursorRef.current = () => {
+    const cursor = hoverLonLatRef.current;
+    if (!cursor || isSolved || tool === "pan") return;
+    const next = new Uint8Array(userMask);
+    paintGeodesicCircle(next, cursor.lon, cursor.lat, brushRadiusKm, tool === "brush" ? 1 : 0, paintableFor(realm), stayInRealm);
+    playPaintTick();
+    onUpdateMask(next);
+  };
+
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    stopAnimation();
     try {
       (e.target as HTMLElement).setPointerCapture(e.pointerId);
     } catch {}
@@ -710,7 +796,7 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
       return;
     }
 
-    const wantsPan = tool === "pan" || e.button === 1 || spaceHeld;
+    const wantsPan = isSolved || tool === "pan" || e.button === 1 || spaceHeld;
     if (wantsPan) {
       modeRef.current = "pan";
       setInteractionMode("pan");
@@ -864,55 +950,19 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
   const showResetButton = viewK > 1.01;
 
   let cursorStyle: string;
-  if (isSolved) cursorStyle = "default";
-  else if (interactionMode === "pan") cursorStyle = "grabbing";
+  if (interactionMode === "pan") cursorStyle = "grabbing";
   else if (interactionMode === "pinch") cursorStyle = "default";
-  else if (tool === "pan" || spaceHeld) cursorStyle = "grab";
+  else if (isSolved || tool === "pan" || spaceHeld) cursorStyle = "grab";
   else if (tool === "eraser") cursorStyle = "cell";
   else cursorStyle = "crosshair";
 
-  const ariaLabel = useMemo(() => {
-    const zoomPart = viewK > 1.01 ? ` · ${Math.round(viewK * 10) / 10}×` : "";
-    if (isSolved) {
-      return `${getTranslation(lang, "projectionStamp")}. ${getTranslation(lang, "overlapLegend")}, ${getTranslation(
-        lang,
-        "overestimateLegend"
-      )}, ${getTranslation(lang, "missedLegend")}.${zoomPart}`;
-    }
-    const hoverPart = hoverInfo ? ` ${hoverInfo.status}.` : "";
-    return `${getTranslation(lang, "paintingHintShort")}.${hoverPart}${zoomPart}`;
-  }, [isSolved, lang, viewK, hoverInfo]);
+  const ariaLabel = getTranslation(lang, isSolved ? "mapResult" : "mapKeys");
 
   return (
     <div
       ref={containerRef}
       className="relative w-full overflow-hidden rounded-lg border border-rule-strong bg-paper-raised shadow-paper"
     >
-      {/* Top Legend / Status Bar */}
-      <div className="absolute top-3 left-3 z-10 flex flex-wrap items-center gap-2 text-[12px] font-semibold pointer-events-none">
-        {!isSolved ? (
-          <div className="flex items-center gap-1.5 rounded-md bg-paper-raised/90 border border-rule px-2.5 py-1 text-ink-700 backdrop-blur-sm">
-            <span className="h-2 w-2 rounded-full bg-accent animate-pulse-subtle" />
-            <span>{getTranslation(lang, "paintingHintShort")}</span>
-          </div>
-        ) : (
-          <div className="flex flex-wrap items-center gap-2 rounded-md bg-paper-raised/90 border border-rule p-1.5 backdrop-blur-sm">
-            <div className="flex items-center gap-1 px-1.5 text-paint-overlapInk">
-              <span className="h-2.5 w-2.5 rounded-sm bg-paint-overlap" />
-              <span>{getTranslation(lang, "overlapLegend")}</span>
-            </div>
-            <div className="flex items-center gap-1 px-1.5 text-paint-overestimateInk">
-              <span className="h-2.5 w-2.5 rounded-sm bg-paint-overestimate" />
-              <span>{getTranslation(lang, "overestimateLegend")}</span>
-            </div>
-            <div className="flex items-center gap-1 px-1.5 text-paint-missedInk">
-              <span className="h-2.5 w-2.5 rounded-sm bg-paint-missed" />
-              <span>{getTranslation(lang, "missedLegend")}</span>
-            </div>
-          </div>
-        )}
-      </div>
-
       {/* Transient low-zoom fine-brush hint */}
       {showZoomHint && (
         <div className="absolute top-3 left-1/2 z-10 -translate-x-1/2 rounded-md border border-rule bg-paper-raised/92 px-3 py-1.5 text-[12px] font-medium text-ink-700 shadow-paper pointer-events-none">
@@ -922,25 +972,23 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
 
       {/* Hover Coordinates & Diagnostic Tag */}
       {hoverInfo && (
-        <div className="absolute bottom-3 left-3 z-10 flex max-w-[calc(100%-1.5rem)] items-center gap-2 whitespace-nowrap rounded-md bg-paper-raised/90 border border-rule px-2.5 py-1 text-[12px] font-mono text-ink-500 backdrop-blur-sm pointer-events-none overflow-hidden">
+        <div className="absolute bottom-3 left-3 z-10 flex max-w-[calc(100%-5rem)] items-center gap-2 whitespace-nowrap rounded-md bg-paper-raised/90 border border-rule px-2.5 py-1 text-[12px] font-mono text-ink-500 backdrop-blur-sm pointer-events-none overflow-hidden">
           <span>
-            {hoverInfo.lat >= 0 ? `${hoverInfo.lat}°N` : `${Math.abs(hoverInfo.lat)}°S`},{" "}
-            {hoverInfo.lon >= 0 ? `${hoverInfo.lon}°E` : `${Math.abs(hoverInfo.lon)}°W`}
+            {coordinates(hoverInfo)}
           </span>
           <span className="text-rule-strong">·</span>
           <span className="truncate font-sans font-medium text-ink-700">{hoverInfo.status}</span>
         </div>
       )}
 
-      {/* Projection Name Stamp -- hidden on narrow viewports where it collides
-          with the hover coordinate readout / Antarctica (issue #5). */}
-      <div className="absolute bottom-3 right-3 z-10 hidden text-[12px] font-mono font-bold uppercase tracking-wider text-ink-500 select-none pointer-events-none sm:block">
-        {getTranslation(lang, "projectionStamp")}
+      {/* Announces keyboard cursor moves */}
+      <div aria-live="polite" className="sr-only">
+        {hoverInfo ? `${coordinates(hoverInfo)}: ${hoverInfo.status}` : ""}
       </div>
 
-      {/* Zoom chrome: compact 40x40 button cluster pinned bottom-right,
-          inside the map card, clearing the bottom-row chips above (bottom-16). */}
-      <div className="absolute bottom-16 right-3 z-10 flex flex-col items-center gap-1">
+      {/* Zoom chrome: a row in the map's bottom margin on phones,
+          a column on wider screens. */}
+      <div className="absolute bottom-1.5 right-1.5 z-10 flex flex-row items-center gap-1 sm:bottom-3 sm:right-3 sm:flex-col">
         {viewK > 1.01 && (
           <span className="rounded-md border border-rule bg-paper-raised/95 px-2 py-1 text-[12px] font-mono text-ink-700 shadow-paper">
             {(Math.round(viewK * 10) / 10).toFixed(1)}×
@@ -980,7 +1028,7 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
       {/* Canvas Element */}
       <canvas
         ref={canvasRef}
-        role="img"
+        role="application"
         aria-label={ariaLabel}
         tabIndex={0}
         onPointerDown={handlePointerDown}

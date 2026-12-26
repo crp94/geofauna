@@ -2,8 +2,12 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { evaluatePrediction } from "../lib/scoring";
-import { TOTAL_CELLS, GRID_WIDTH, decodeRle, lonLatToGrid } from "../lib/maskCompression";
-import { ScoreCalibration, Species } from "../types/species";
+import { GRID_WIDTH, TOTAL_CELLS, decodeRle, encodeRle, lonLatToGrid, paintGeodesicCircle } from "../lib/maskCompression";
+import { dilateMask } from "../lib/maskMath";
+import { DAILY_ERAS, dailySpeciesId, dayNumberFor } from "../lib/dailySchedule";
+import { bestSurvey, expeditionResult, isComplete, surveyFeedback, surveyPoints } from "../lib/survey";
+import { recordGameResult, getStoredStats, liveStreak, getFieldGuide, upgradeStats, getDefaultStats } from "../lib/storage";
+import type { PlaySpecies, SpeciesSummary } from "../types/species";
 
 const exactRange = new Uint8Array(TOTAL_CELLS);
 for (let i = 0; i < 100; i += 1) exactRange[i] = 1;
@@ -28,98 +32,129 @@ assert.ok(adjacent.iou === 0 && adjacent.score < 350, "a nearby zero-overlap gue
 assert.ok(adjacent.meanMissDistanceKm > 0, "near-miss feedback must report a positive distance");
 assert.ok(half.score > adjacent.score, "direct overlap must outrank an equally sized adjacent guess");
 
-// --- Calibration pass-through: perfect/empty predictions are unaffected ---
-const sampleCalibration: ScoreCalibration = {
-  version: 1,
-  baselineIoU: 0.2,
-  attainableIoU: 0.7,
-  baselines: {
-    bbox: 0.2,
-    continent: 0.2,
-    centroid250: 0.2,
-    centroid500: 0.2,
-    centroid1000: 0.2,
-    centroid2000: 0.2,
-  },
-};
+const readJson = (file: string) => JSON.parse(fs.readFileSync(path.resolve(__dirname, "../data", file), "utf8"));
+const index: SpeciesSummary[] = readJson("species-index.json");
+const load = (id: string): PlaySpecies => readJson(`species/${id}.json`);
 
-const perfectWithCalibration = evaluatePrediction(exactRange, exactRange, sampleCalibration);
-assert.equal(perfectWithCalibration.score, 1000, "an exact range must earn the full score even with calibration");
-assert.equal(perfectWithCalibration.grade, "S", "an exact range must earn S even with calibration");
-
-const emptyWithCalibration = evaluatePrediction(new Uint8Array(TOTAL_CELLS), exactRange, sampleCalibration);
-assert.equal(emptyWithCalibration.score, 0, "an empty prediction must not score even with calibration");
-assert.equal(emptyWithCalibration.grade, "D", "an empty prediction must receive D even with calibration");
-
-// --- Calibration must be able to raise a score relative to the raw IoU ---
-const smallGroundTruth = new Uint8Array(TOTAL_CELLS);
-for (let i = 0; i < 20; i += 1) smallGroundTruth[i] = 1;
-const partialGuess = new Uint8Array(TOTAL_CELLS);
-for (let i = 0; i < 10; i += 1) partialGuess[i] = 1;
-
-const favorableCalibration: ScoreCalibration = {
-  version: 1,
-  baselineIoU: 0.05,
-  attainableIoU: 0.5,
-  baselines: {
-    bbox: 0.05,
-    continent: 0.05,
-    centroid250: 0.05,
-    centroid500: 0.05,
-    centroid1000: 0.05,
-    centroid2000: 0.05,
-  },
-};
-
-const uncalibratedPartial = evaluatePrediction(partialGuess, smallGroundTruth);
-const calibratedPartial = evaluatePrediction(partialGuess, smallGroundTruth, favorableCalibration);
-assert.ok(
-  calibratedPartial.score > uncalibratedPartial.score,
-  "a favorable calibration must raise the score for an identical partial-overlap guess"
-);
-assert.ok(!uncalibratedPartial.calibrationApplied, "calibration must not be marked applied when omitted");
-assert.equal(calibratedPartial.calibrationApplied, true, "calibration must be marked applied when valid");
-
-// --- Catalog sweep: the trivial bbox-fill strategy must stay at/below mid-B ---
-// once a species carries build-time calibration anchors. Species without
-// range.calibration yet (the pipeline lands in a later wave) are skipped.
-const catalogPath = path.resolve(__dirname, "../data/curated-species.json");
-const catalog: Species[] = JSON.parse(fs.readFileSync(catalogPath, "utf-8"));
-
-let calibratedChecked = 0;
-let calibratedSkipped = 0;
-for (const species of catalog) {
-  const calibration = species.range.calibration;
-  if (!calibration) {
-    calibratedSkipped += 1;
-    continue;
-  }
-  calibratedChecked += 1;
-
-  const groundTruth = decodeRle(species.range.rleMask);
-  const [minLon, minLat, maxLon, maxLat] = species.range.bounds;
-  const [minX, maxY] = lonLatToGrid(minLon, minLat);
-  const [maxX, minY] = lonLatToGrid(maxLon, maxLat);
-  const xStart = Math.min(minX, maxX);
-  const xEnd = Math.max(minX, maxX);
-  const yStart = Math.min(minY, maxY);
-  const yEnd = Math.max(minY, maxY);
-
-  const bboxGuess = new Uint8Array(TOTAL_CELLS);
-  for (let y = yStart; y <= yEnd; y += 1) {
-    for (let x = xStart; x <= xEnd; x += 1) {
-      bboxGuess[y * GRID_WIDTH + x] = 1;
-    }
-  }
-
-  const bboxResult = evaluatePrediction(bboxGuess, groundTruth, calibration);
-  assert.ok(
-    bboxResult.score <= 600,
-    `bbox-baseline guess for "${species.id}" must stay at/below mid-B once calibrated (score=${bboxResult.score})`
-  );
+// --- Brush: strokes cross the 180° line and close over the poles ---
+{
+  const mask = new Uint8Array(TOTAL_CELLS);
+  paintGeodesicCircle(mask, 179.5, 0, 1000, 1);
+  let east = 0, west = 0;
+  mask.forEach((v, i) => { if (v) i % GRID_WIDTH >= 180 ? east++ : west++; });
+  assert.ok(west > 0.7 * east && west < 1.3 * east, `a dab on the 180° line must paint both sides (${east} / ${west})`);
+  const polar = new Uint8Array(TOTAL_CELLS);
+  paintGeodesicCircle(polar, 10, 88, 450, 1);
+  assert.equal(polar.slice(0, 360).every((v) => v === 1), true, "a dab at the pole must fill the polar row");
 }
-console.log(
-  `Catalog calibration sweep: checked ${calibratedChecked}, skipped ${calibratedSkipped} (no range.calibration yet) of ${catalog.length} species.`
-);
 
-console.log("Game-logic checks passed.");
+// --- Daily schedule: frozen. These ids were live; they must never change. ---
+{
+  assert.equal(dayNumberFor("2026-01-01"), 1);
+  assert.equal(dayNumberFor("2027-01-01"), 366, "the daily number carries on over new year");
+  assert.equal(dailySpeciesId(236), "richmond-birdwing");
+  assert.equal(dailySpeciesId(360), "greater-flamingo");
+  let hash = 2166136261;
+  for (let day = 1; day <= 1000; day++) for (const c of dailySpeciesId(day)) hash = Math.imul(hash ^ c.charCodeAt(0), 16777619);
+  assert.equal(hash >>> 0, 571657581, "the schedule for days 1-1000 changed: append an era instead of editing one");
+  const longer = [...DAILY_ERAS, { fromDay: 401, roster: [...DAILY_ERAS[0].roster, "new-species"] }];
+  for (let day = 1; day <= 400; day++) assert.equal(dailySpeciesId(day, longer), dailySpeciesId(day), "a new era must not touch earlier days");
+  const ids = new Set(index.map((s) => s.id));
+  for (const era of DAILY_ERAS) for (const id of era.roster) assert.ok(ids.has(id), `${id} is on the schedule but not in the catalogue`);
+}
+
+// --- Every species: playable, winnable, and not winnable by carpet-painting ---
+{
+  const masks = readJson("habitat-masks.json") as Record<"land" | "coast" | "sea", string>;
+  // Coastlines that cross 180° must not leave a stripe around the globe: these points are deep inland or mid-ocean.
+  const cellAt = (lon: number, lat: number) => Math.floor(90 - lat) * 360 + Math.floor(lon + 180);
+  for (const [lon, lat] of [[-55, -15.5], [25, -16.5], [100, 65.5]]) assert.equal(decodeRle(masks.coast)[cellAt(lon, lat)], 0, `${lon},${lat} is not coast`);
+  for (const [lon, lat] of [[-20, -16.5], [80, -16.5]]) assert.equal(decodeRle(masks.land)[cellAt(lon, lat)], 0, `${lon},${lat} is not land`);
+  // Zoo, museum and escaped-pet records must stay out of the playable ranges (speciesRangeOverrides.ts).
+  const notWild: Array<[string, number, number]> = [
+    ["wild-yak", 2.5, 51.5], ["giant-panda", 13.5, 52.5], ["okapi", -117.5, 32.5], ["fossa", 7.5, 51.5], ["red-panda", -122.5, 47.5],
+    ["snow-leopard", -106.5, 35.5], ["panther-chameleon", -81.5, 27.5], ["gray-wolf", 136.5, -28.5],
+  ];
+  const rangeOf = (id: string) => decodeRle(readJson(`species/${id}.json`).range.rleMask);
+  for (const [id, lon, lat] of notWild) assert.equal(rangeOf(id)[cellAt(lon, lat)], 0, `${id} is not wild at ${lon},${lat}`);
+  assert.equal(rangeOf("gray-wolf")[cellAt(23.5, 46.5)], 1, "gray wolves live in the Carpathians");
+  const paintable = { Terrestrial: decodeRle(masks.land), Freshwater: decodeRle(masks.land), Coastal: decodeRle(masks.coast), Marine: decodeRle(masks.sea) };
+  const world = new Uint8Array(TOTAL_CELLS).fill(1);
+  for (const { id } of index) {
+    const species = load(id);
+    const truth = decodeRle(species.range.rleMask);
+    assert.ok(truth.some((v, i) => v && paintable[species.realm][i]) && truth.every((v, i) => !v || paintable[species.realm][i]), `${id}: part of the range cannot be painted`);
+    assert.ok(evaluatePrediction(world, truth).score < 350, `${id}: painting the whole world must stay a D`);
+    const near = evaluatePrediction(dilateMask(truth, 120), truth);
+    assert.ok(near.score >= 550, `${id}: the right place with a loose 120 km border must reach B (got ${near.score})`);
+    for (const [lon, lat] of species.sightings) {
+      const [x, y] = lonLatToGrid(lon, lat);
+      assert.equal(truth[y * GRID_WIDTH + x], 1, `${id}: a sighting lies outside the range`);
+    }
+    assert.ok(species.habitat.length >= 3, `${id}: too few habitat clues`);
+  }
+}
+
+// --- Surveys ---
+{
+  assert.equal(surveyPoints(800, 0), 800);
+  assert.equal(surveyPoints(800, 2), 640);
+  assert.equal(bestSurvey([700, 720]), 0, "a slightly better second survey must not cost points");
+  assert.equal(bestSurvey([300, 700, 750]), 1);
+  assert.equal(isComplete([400]), false);
+  assert.equal(isComplete([950]), true);
+  assert.equal(isComplete([1, 2, 3]), true);
+
+  const truth = new Uint8Array(TOTAL_CELLS);
+  paintGeodesicCircle(truth, 20, 45, 800, 1);
+  const south = new Uint8Array(TOTAL_CELLS);
+  paintGeodesicCircle(south, 20, 5, 800, 1);
+  const miss = surveyFeedback(south, truth);
+  assert.deepEqual(miss, { found: "none", stray: "most", heading: { direction: "n", distance: "far" } });
+  assert.deepEqual(surveyFeedback(truth, truth), { found: "nearlyAll", stray: "little", heading: null });
+  // Across the 180° line the short way round is east, not west.
+  const chukotka = new Uint8Array(TOTAL_CELLS), alaska = new Uint8Array(TOTAL_CELLS);
+  paintGeodesicCircle(chukotka, 170, 50, 400, 1);
+  paintGeodesicCircle(alaska, -165, 50, 400, 1);
+  assert.match(surveyFeedback(chukotka, alaska).heading!.direction, /e/);
+
+  const { result, best } = expeditionResult([south, truth], truth);
+  assert.equal(best, 1);
+  assert.equal(result.score, 900);
+  assert.deepEqual(result.surveyScores, [0, 1000]);
+}
+
+// --- Saved progress survives the scoring change ---
+{
+  const store = new Map<string, string>();
+  (globalThis as { localStorage?: unknown }).localStorage = {
+    getItem: (k: string) => store.get(k) ?? null,
+    setItem: (k: string, v: string) => void store.set(k, v),
+  };
+  (globalThis as { window?: unknown }).window = globalThis;
+  const old = { ...perfect, score: 302, grade: "D" as const, scoringVersion: undefined };
+  store.set("geofauna_stats_v2", JSON.stringify({
+    ...getDefaultStats(), gamesPlayed: 5, gamesCompleted: 5, currentStreak: 4, maxStreak: 9, averageScore: 302,
+    gradeCounts: { S: 0, A: 0, B: 1, C: 1, D: 3 },
+    dailyHistory: { "2026-12-25": { dayNumber: 4, dateKey: "2026-12-25", speciesId: "koala", completed: true, scoreResult: old, timestamp: 1 } },
+  }));
+  const migrated = getStoredStats();
+  assert.equal(migrated.currentStreak, 4);
+  assert.deepEqual(migrated.legacy, { gamesCompleted: 5, averageScore: 302, gradeCounts: { S: 0, A: 0, B: 1, C: 1, D: 3 } });
+  assert.deepEqual(upgradeStats(migrated), migrated, "upgrading twice must change nothing");
+  assert.deepEqual([getFieldGuide().koala.plays, getFieldGuide().koala.best], [1, null], "past dailies are in the guide, without their old-formula scores");
+
+  const after = recordGameResult("2026-12-26", "greater-flamingo", { ...perfect, score: 800 }, encodeRle(exactRange), true);
+  assert.equal(after.currentStreak, 5, "the streak carries over the scoring change");
+  assert.equal(after.averageScore, 800, "the new average holds only new results");
+  assert.equal(after.gamesCompleted, 6);
+  assert.equal(recordGameResult("2026-12-26", "greater-flamingo", perfect, "", true).gamesCompleted, 6, "a day counts once");
+  recordGameResult("2026-12-26", "koala", { ...perfect, score: 600, grade: "B" }, "", false);
+  assert.equal(getStoredStats().averageScore, 700);
+  assert.equal(getStoredStats().currentStreak, 5, "unlimited play leaves the streak alone");
+  assert.equal(liveStreak(getStoredStats(), new Date(2026, 11, 27, 9)), 5, "yesterday's streak is still alive");
+  assert.equal(liveStreak(getStoredStats(), new Date(2026, 11, 28, 9)), 0, "a missed day ends the streak on display");
+  assert.deepEqual([getFieldGuide().koala.plays, getFieldGuide().koala.best], [2, 600]);
+}
+
+console.log(`Game-logic checks passed (${index.length} species).`);
