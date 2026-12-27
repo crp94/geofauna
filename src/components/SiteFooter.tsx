@@ -37,10 +37,12 @@ export function SiteFooter({ lang }: { lang: Language }) {
         </p>
         <p className="flex flex-wrap justify-center gap-x-4 gap-y-1">
           <span className="font-semibold">{t("moreGames")}</span>
+          <External href="https://architectle.carlosrodriguezpardo.es">Architectle</External>
           <External href="https://cityle.carlosrodriguezpardo.es">Cityle</External>
           <External href="https://climatle.carlosrodriguezpardo.es">Climatle</External>
           <External href="https://phackle.carlosrodriguezpardo.es">P-hackle</External>
-          <External href="https://atletixi.carlosrodriguezpardo.es">Atletixi</External>
+          <External href="https://tileable.carlosrodriguezpardo.es">Tileable</External>
+          <External href="https://atletixi.carlosrodriguezpardo.es">Partido a Partido</External>
         </p>
         <p className="flex justify-center gap-4">
           <External href="https://carlosrodriguezpardo.es">Carlos Rodríguez-Pardo</External>
