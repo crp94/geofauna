@@ -41,6 +41,7 @@ export function SiteFooter({ lang }: { lang: Language }) {
           <External href="https://cityle.carlosrodriguezpardo.es">Cityle</External>
           <External href="https://climatle.carlosrodriguezpardo.es">Climatle</External>
           <External href="https://phackle.carlosrodriguezpardo.es">P-hackle</External>
+          <External href="https://slice.carlosrodriguezpardo.es">Slice</External>
           <External href="https://tileable.carlosrodriguezpardo.es">Tileable</External>
           <External href="https://atletixi.carlosrodriguezpardo.es">Partido a Partido</External>
         </p>
